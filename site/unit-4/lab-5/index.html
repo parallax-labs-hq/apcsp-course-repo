@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 5 · Data Audit · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-4/lab-5/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Lab 5 · Data Audit · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/" aria-current="page">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+        <h1>Lab 5 · Data Audit</h1>
+        
+      </header>
+      <article class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>4 · Making Data-Driven Decisions Using the Internet and AI</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>2 periods (after Lesson 4.7)</td>
+</tr>
+<tr>
+<td><strong>CB topics / practices</strong></td>
+<td>4.7 (4.7.B); practice 5.C</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td><a href="https://parallax-labs.org/ai-edu/cte-ap-csp/#csp-2--data-accuracy-and-bias-cb" rel="noopener">CSP-2</a> — <strong>assessed</strong> (<a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-2--data-accuracy-and-bias" rel="noopener">rubric</a>)</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>No-code model trainer (the same one as Lab 4)</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>Do Part A only, then do Part B with the printed &quot;human classifier&quot; cards</td>
+</tr>
+<tr>
+<td><strong>College Board AI lab</strong></td>
+<td>If an AP Classroom AI lab covers data and bias in machine learning, use it in place of this lab or alongside it</td>
+</tr>
+</tbody></table>
+<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2>
+<p>Students audit a training set for who or what is missing, predict the effect, test it, and design and test a fix.</p>
+<h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
+<ul>
+<li><strong>Objects only</strong> in the hands-on part (same rules as Lab 4).</li>
+<li>The people-focused case in Part A uses a made-up summary table only.</li>
+</ul>
+<h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2>
+<p><strong>Part A · Audit a people-focused data set (Day 1, paper)</strong></p>
+<p>Read the made-up case: <em>a school district is testing a speech-to-text tool so students can dictate assignments. Its training data summary shows the recordings came mostly from adult speakers of one regional accent, recorded in quiet rooms.</em></p>
+<ol>
+<li>Who or what is missing or under-represented?</li>
+<li>Predict who the tool will work poorly for, and the effect on those students.</li>
+<li>Trace the problem to a specific data decision (sampling, labeling or recording conditions).</li>
+<li>How could a diverse team have caught it before launch? (Lesson 1.3.)</li>
+<li>Propose a fix and a test that would show whether it worked.</li>
+</ol>
+<p><strong>Part B · Test a fix with your own model (Day 1–2, hands-on)</strong></p>
+<ol start="6">
+<li>Start from your Lab 4 &quot;clean only&quot; model, which has a known gap: it fails on crumpled or unusual items.</li>
+<li><strong>Audit:</strong> list exactly what&#39;s missing from its training data.</li>
+<li><strong>Design a fix:</strong> decide what to add, and how many images, so the gap is covered without unbalancing the classes.</li>
+<li><strong>Test:</strong> retrain and rerun the same test set from Lab 4. Did accuracy improve for the items that failed? Did anything get worse?</li>
+<li><strong>Report:</strong> a half-page summary connecting Part B to Part A. What does fixing your recycling model teach about fixing the speech-to-text tool?</li>
+</ol>
+<h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before fix</th>
+<th>After fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accuracy on crumpled or unusual test items</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Overall accuracy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Training images per class</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2>
+<p>Score Parts A and B together with the <strong>CSP-2 rubric</strong>. <strong>Proficient:</strong> traces a specific accuracy or bias problem to a training-data decision, names who is affected, and explains how a diverse team could have caught it. <strong>Advanced:</strong> designs and tests a fix (Part B) and reports whether it worked.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

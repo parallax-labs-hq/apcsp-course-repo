@@ -1,5 +1,7 @@
 # AP Computer Science Principles — Course Repository
 
+**Students:** everything for the course is on the student site, <https://ap-csp.parallax-labs.org>.
+
 The full AP Computer Science Principles (AP CSP) course for the Digital Technology pathway (AP CSP → AP Networking → AP Cybersecurity): units, lessons, labs, projects and handouts.
 
 | | |
@@ -46,6 +48,8 @@ The full calendar is in [pacing](course-guide/pacing.md). The [standards map](co
 
 ```
 README.md                 this file
+site-src/                 builds the student site (ap-csp.parallax-labs.org)
+site/                     the built student site (published by Spacefast)
 CLAUDE.md                 rules for editing this repo
 course-guide/
   pacing.md               year calendar

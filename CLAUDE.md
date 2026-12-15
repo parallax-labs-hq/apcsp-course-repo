@@ -11,3 +11,10 @@ This repo follows the rules in the AI Education guide's [`CLAUDE.md`](https://gi
 - **Language.** Python.
 - **Sensitive topics.** Deepfakes and voice cloning are taught as detection and harms only; students do not create them.
 - **Keep the maps current.** When a lesson is added or moved, update `course-guide/standards-map.md`.
+
+## Student site (ap-csp.parallax-labs.org)
+
+- `site-src/build.mjs` builds the student site from this repo's Markdown into `site/`, which Spacefast publishes (Space "AP CSP", output directory `site`). **Rebuild and commit `site/` whenever course Markdown changes:** `cd site-src`, `npm install`, `npm run build`.
+- `site-src/course.json` holds this course's settings; `build.mjs` is shared with the other course repos, so copy fixes between them unchanged.
+- Student-facing only. Any `## ` section whose heading contains "teacher" is left off the site, and files named `teacher-*` are skipped. Answer keys belong on the instructor site, not here.
+- Lesson plans are not on the student site; links to them point at the AI Education curriculum (parallax-labs.org/ai-edu/ap-csp-course/).

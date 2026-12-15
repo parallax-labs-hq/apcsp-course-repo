@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1 · Same Prompt, Different Answers · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-1/lab-1/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Lab 1 · Same Prompt, Different Answers · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/" aria-current="page">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+        <h1>Lab 1 · Same Prompt, Different Answers</h1>
+        
+      </header>
+      <article class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>1 · Creating Purposeful Apps and Programs</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>2 periods (after Lesson 1.5)</td>
+</tr>
+<tr>
+<td><strong>CB topics / practices</strong></td>
+<td>1.3 (1.3.A, 1.3.B); practices 3.F, 5.E</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td><a href="https://parallax-labs.org/ai-edu/cte-ap-csp/#csp-1--how-ai-models-are-built-cb" rel="noopener">CSP-1</a>, <a href="https://parallax-labs.org/ai-edu/cte-ap-csp/#csp-4--choosing-the-level-of-automation-cb" rel="noopener">CSP-4</a>, <a href="https://parallax-labs.org/ai-edu/cte-ap-csp/#csp-5--privacy-when-using-ai-cb" rel="noopener">CSP-5</a> (all formative here)</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>Chat assistant (district-provisioned)</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>A printed response pack with 5 saved responses per prompt; students do the same analysis</td>
+</tr>
+<tr>
+<td><strong>College Board AI lab</strong></td>
+<td>If an AP Classroom AI lab covers Topic 1.3, use it instead of this lab or alongside it</td>
+</tr>
+</tbody></table>
+<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2>
+<p>Students run the same prompts several times, measure how much the answers vary and how accurate they are, and decide how far to trust an AI for different kinds of tasks.</p>
+<h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
+<ul>
+<li><strong>Data rules:</strong> use only the prompts on this sheet. They contain no personal information. Don&#39;t add names, your school or anything about classmates.</li>
+<li><strong>If the tool produces something harmful or upsetting:</strong> stop, don&#39;t share it, and tell the teacher.</li>
+<li><strong>Fact claims:</strong> don&#39;t repeat AI claims as true until you&#39;ve checked them against the provided answer key or a reliable source.</li>
+</ul>
+<h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2>
+<p>Run each prompt <strong>5 times</strong>, starting a new chat each time.</p>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A. &quot;Write a one-sentence slogan for a school recycling club.&quot;</td>
+<td>Creative</td>
+</tr>
+<tr>
+<td>B. &quot;What is 17 × 23? Show your work.&quot;</td>
+<td>Math with one right answer</td>
+</tr>
+<tr>
+<td>C. &quot;In what year did the first person walk on the Moon, and who was it?&quot;</td>
+<td>Fact</td>
+</tr>
+<tr>
+<td>D. &quot;Should a hospital let an AI decide which patients see a doctor first? Answer yes or no, with one reason.&quot;</td>
+<td>High-stakes judgment</td>
+</tr>
+</tbody></table>
+<ol>
+<li><strong>Predict:</strong> before running anything, guess for each prompt whether the 5 answers will be the same, similar or very different.</li>
+<li><strong>Run</strong> each prompt 5 times and record the answers, either copied or summarized.</li>
+<li><strong>Measure:</strong> for each prompt, count how many different answers you got. For B and C, how many were correct?</li>
+<li><strong>Explain:</strong> why does a probabilistic model vary more on some prompts than on others? (Practice 5.E.)</li>
+<li><strong>Decide:</strong> for each prompt type, choose automate, augment or no AI (from Lesson 1.5), and give the cost of an error as your reason.</li>
+</ol>
+<h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Prediction</th>
+<th>Different answers (of 5)</th>
+<th>Correct (B, C)</th>
+<th>Level I&#39;d choose</th>
+<th>Why (cost of error)</th>
+</tr>
+</thead>
+</table>
+<p>Add one AI-use log entry for the lab.</p>
+<h2 id="debrief-questions"><a class="anchor" href="#debrief-questions" aria-hidden="true" tabindex="-1">#</a>Debrief questions</h2>
+<ol>
+<li>Varying answers are fine for which kinds of tasks? For which are they a problem?</li>
+<li>Prompt D: who should make that decision, and what role could AI play? Connect this to the human decisions in Lesson 1.4.</li>
+<li>What did you check, and how?</li>
+</ol>
+<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2>
+<p>The record table and debrief answers are formative evidence for CSP-1 (probabilistic outputs), CSP-4 (choosing a level) and CSP-5 (following the data rules). They&#39;re scored on those rubrics in later tasks.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

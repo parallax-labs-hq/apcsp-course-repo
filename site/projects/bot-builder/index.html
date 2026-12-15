@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bot Builder · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/projects/bot-builder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Bot Builder · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/" aria-current="page">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow">Student Guide · team project</p>
+        <h1>Bot Builder</h1>
+        
+      </header>
+      <div class="project-head">
+      <ul class="stats"><li><b>24</b><span>parts to build from</span></li><li><b>512</b><span>possible bots</span></li><li><b>3</b><span>class periods</span></li><li><b>1</b><span>card per person at a time</span></li></ul>
+      <a class="button" href="/projects/bot-builder/bot-builder.pdf" download>Download the printable guide (PDF)</a>
+    </div>
+    <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Build a Python app that makes a <strong>random robot</strong> from 24 parts. Every bot has one <strong>head</strong>, one <strong>body</strong> and one <strong>base</strong>, stacked into one picture, and a list of its parts (its <strong>traits</strong>).</p>
+<p>The bigger mission: build it <strong>as a team</strong>. Nobody builds the whole app. Your team decides how to break it into pieces, everyone owns a piece, and a Kanban board shows where every piece stands.</p>
+</blockquote>
+<h2 id="the-parts"><a class="anchor" href="#the-parts" aria-hidden="true" tabindex="-1">#</a>The parts</h2>
+<p>All 24 parts are see-through pictures at the same scale. Your app loads them from their web addresses, so every team uses the same files. Open the <a href="https://github.com/parallax-labs-hq/apcsp-course-repo/tree/main/projects/bot-builder/parts" rel="noopener">parts folder</a> to see each one full size.</p>
+<pre><code class="language-text">https://raw.githubusercontent.com/k0b41t/apcsp-course-repo/main/projects/bot-builder/parts/
+    FOLDER/NAME.png
+
+FOLDER: heads | bodies | bases     NAME: head-1 … head-8, body-1 … body-8, base-1 … base-8
+</code></pre>
+<p><img src="/files/projects/bot-builder/images/parts-overview.png" alt="Figure 1. The 24 parts. Stack them bottom to top: base, then body, then head."></p>
+<h2 id="team-rules"><a class="anchor" href="#team-rules" aria-hidden="true" tabindex="-1">#</a>Team rules</h2>
+<ul>
+<li><strong>Plan before code.</strong> Before anyone writes code, your team writes its task list and a <strong>contract</strong>: the name of each function, what goes in and what comes out.</li>
+<li><strong>One card, one owner.</strong> Every task is a card with one person&#39;s name on it.</li>
+<li><strong>One card in Doing per person.</strong> Finish or move a card before starting another.</li>
+<li><strong>Done means a teammate tested it.</strong> You move your own card to Review, not to Done.</li>
+<li><strong>Bugs become cards.</strong> When something breaks, it goes on the board with an owner.</li>
+</ul>
+<p><img src="/files/projects/bot-builder/images/kanban-board.png" alt="Figure 2. A board in the middle of period 2. Your board has the same five columns; use your class's Kanban board app."></p>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Test your part before your teammates are done: call your function with made-up input that matches the contract, like <code>build_bot({&quot;head&quot;: &quot;head-2&quot;, ...})</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Don&#39;t download and rename the parts. If your app uses its own copies, it won&#39;t match the other teams&#39; bots, and your teacher can&#39;t check your traits.</p>
+</blockquote>
+<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>By the end of the period</th>
+<th>Show your teacher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Plan</td>
+<td>Your app is broken into tasks, every task is a card with one owner, and your contract is written at the top of your main file.</td>
+<td>Board and contract</td>
+</tr>
+<tr>
+<td>2 · Build</td>
+<td>Every member&#39;s part runs <strong>on its own</strong>, tested with made-up input that matches the contract. Cards are in Review or Done.</td>
+<td>Board; each part running</td>
+</tr>
+<tr>
+<td>3 · Put it together</td>
+<td>The whole app makes <strong>10 different bots</strong> with no repeats.</td>
+<td>3 favorite bots and their traits</td>
+</tr>
+</tbody></table>
+<h2 id="questions-to-plan-with"><a class="anchor" href="#questions-to-plan-with" aria-hidden="true" tabindex="-1">#</a>Questions to plan with</h2>
+<ol>
+<li>What are the app&#39;s inputs and outputs?</li>
+<li>What separate jobs does the app have to do? Could each job be one function?</li>
+<li>Which jobs can be built at the same time, and which need another job&#39;s result?</li>
+<li>How will one function hand its result to the next? That&#39;s your contract.</li>
+<li>How can you test your part before your teammates&#39; parts are done?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<p>Look these up when you need them. You won&#39;t need all of them, and you may find others.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>random.choice(a_list)</code></td>
+<td>Pick one item at random</td>
+</tr>
+<tr>
+<td>f-strings and loops</td>
+<td>Build many web addresses from one pattern</td>
+</tr>
+<tr>
+<td><code>urllib.request.urlopen</code>, <code>io.BytesIO</code></td>
+<td>Open a picture from a web address</td>
+</tr>
+<tr>
+<td><code>Image.new(&quot;RGBA&quot;, size)</code></td>
+<td>Make a see-through canvas (Pillow)</td>
+</tr>
+<tr>
+<td><code>canvas.alpha_composite(part, (x, y))</code></td>
+<td>Paste a part and keep see-through areas see-through</td>
+</tr>
+<tr>
+<td><code>picture.save(&quot;bot-1.png&quot;)</code></td>
+<td>Save a finished bot</td>
+</tr>
+<tr>
+<td>Sets and tuples</td>
+<td>Remember which combinations you already made</td>
+</tr>
+</tbody></table>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your team&#39;s code, with each function&#39;s owner in a comment above it. Credit any AI help in a comment.</li>
+<li><input disabled="" type="checkbox"> A screenshot of your board at the end of each period (3 in all).</li>
+<li><input disabled="" type="checkbox"> Three bots your app made, with their traits.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<ol>
+<li>Which card did you own, and how did the contract help you build it without waiting?</li>
+<li>Where did your team get stuck, and how did the board show it?</li>
+<li>Is this app AI? Explain why or why not.</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Plan and contract</td>
+<td>No plan</td>
+<td>Tasks unclear or without owners</td>
+<td>Clear tasks; contract mostly matches</td>
+<td>Clear tasks, one owner each; contract matches the code</td>
+</tr>
+<tr>
+<td>Kanban board</td>
+<td>No board</td>
+<td>Set up but rarely updated</td>
+<td>Cards move most periods</td>
+<td>Cards move every period; bugs added; one card in Doing</td>
+</tr>
+<tr>
+<td>My part</td>
+<td>Not finished</td>
+<td>Works with help</td>
+<td>Works and commented</td>
+<td>Works, tested by a teammate, commented</td>
+</tr>
+<tr>
+<td>Putting it together</td>
+<td>Parts don&#39;t connect</td>
+<td>One bot</td>
+<td>Bots, repeats possible</td>
+<td>10 unique bots</td>
+</tr>
+<tr>
+<td>Reflection</td>
+<td>Missing</td>
+<td>General statements</td>
+<td>Some examples</td>
+<td>Specific examples from the board and the build</td>
+</tr>
+</tbody></table>
+<p>The parts were made by your teacher for this course and are shared under the MIT License. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">parallax-labs.org/ai-edu</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

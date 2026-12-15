@@ -1,0 +1,32 @@
+{
+  "name": "AP CSP",
+  "host": "https://ap-csp.parallax-labs.org",
+  "repo": "parallax-labs-hq/apcsp-course-repo",
+  "curriculum": "https://parallax-labs.org/ai-edu/ap-csp-course/",
+  "aiEd": "https://parallax-labs.org/ai-edu/",
+  "velaCourse": null,
+  "lean": "--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);",
+  "eyebrow": "Student site · Digital Technology pathway, course 1",
+  "lede": "Everything you need for AP Computer Science Principles in one place: units, labs, projects, handouts and tools. Build programs in Python, learn how AI really works, and make an AI app for real users.",
+  "facts": ["Course", "Grade band", "Length", "Programming language"],
+  "footerNote": "",
+  "startCard": "AI ground rules and how we use AI in this course.",
+  "startLede": "Read these in week 1. They apply to every lesson, lab and project.",
+  "startToc": [],
+  "start": [
+    { "heading": "AI ground rules", "file": "units/01-purposeful-apps/handouts/ai-ground-rules.md" },
+    { "heading": "How we use AI", "file": "course-guide/ai-in-this-course.md" }
+  ],
+  "handoutsCard": "AI-use log, test plans, checklists and data sets.",
+  "tools": {
+    "title": "Tools",
+    "card": "Python, its documentation and the College Board pages.",
+    "lede": "The software you use in this course, with official links only. Install software only on devices your teacher approves.",
+    "links": [
+      ["Python", "https://www.python.org/downloads/", "Python documentation", "https://docs.python.org/3/"],
+      ["The Python tutorial", "https://docs.python.org/3/tutorial/", "", ""],
+      ["Pillow (images in Python)", "https://pillow.readthedocs.io/en/stable/", "Project site", "https://python-pillow.org/"],
+      ["AP Computer Science Principles (for students)", "https://apstudents.collegeboard.org/courses/ap-computer-science-principles", "", ""]
+    ]
+  }
+}

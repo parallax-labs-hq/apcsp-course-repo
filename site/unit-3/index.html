@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developing with Abstraction Using Lists and Procedures · AP CSP</title>
+  <meta name="description" content="You learn the two big tools for managing complex programs, lists and procedures. You also learn to use code other people wrote, and you take a first look inside an AI app by building a small one aroun">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-3/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Developing with Abstraction Using Lists and Procedures · AP CSP">
+  <meta property="og:description" content="You learn the two big tools for managing complex programs, lists and procedures. You also learn to use code other people wrote, and you take a first look inside an AI app by building a small one aroun">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/" aria-current="page">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow">Unit 3 · December–January · ~26 days</p>
+        <h1>Developing with Abstraction Using Lists and Procedures</h1>
+        <p class="lede">You learn the two big tools for managing complex programs, lists and procedures. You also learn to use code other people wrote, and you take a first look inside an AI app by building a small one around a classroom AI procedure.</p>
+      </header>
+      
+    <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
+      <li>store, change and traverse lists, including a linear search, and explain how lists manage complexity</li><li>define and call procedures with parameters and return values, and explain how procedural abstraction manages complexity</li><li>build programs with libraries and existing code, checking documentation, trustworthiness, licensing and compatibility, and testing what they reuse</li><li>describe the parts of an AI application and call an AI through a classroom procedure, with input and output checks</li><li>plan, build, test and document a program to the standard of the AI Create Project</li></ul></div></section>
+    <section><h2>Labs and project</h2><div class="grid quick">
+      <a class="panel card " href="/unit-3/classroom-ai-module/"><span class="panel-bar">Lab files</span><span class="card-body"><b>The Classroom AI Module (`classroom_ai.py`)</b></span></a><a class="panel card " href="/unit-3/lab-3/"><span class="panel-bar">Lab 3</span><span class="card-body"><b>Calling an AI</b></span></a>
+      <a class="panel card accent" href="/unit-3/project/"><span class="panel-bar">Unit project</span><span class="card-body"><b>Practice Project</b><span>Build a program a classmate could actually use, for a real user described by role. Then answer six written questions about it.</span></span></a>
+    </div></section>
+    <section><h2>Handouts</h2><div class="grid quick"><a class="panel card " href="/unit-3/handouts/library-checklist/"><span class="panel-bar">Handout</span><span class="card-body"><b>Checking a Library Before You Use It</b></span></a><a class="panel card " href="/unit-3/handouts/python-and-pseudocode-lists/"><span class="panel-bar">Handout</span><span class="card-body"><b>Python and Exam Pseudocode: Lists</b></span></a></div></section>
+    
+    <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
+      <summary><span class="num">3.1</span> Lists <span class="muted small">3.1 (3.1.A, 3.1.B, 3.1.D) · 3 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>store multiple related values in one variable using a list (3.1.A)</li>
+<li>access, change, add and remove list elements using zero-based indexes, and determine the result (3.1.B)</li>
+<li>explain how a list (data abstraction) manages complexity compared with many separate variables (3.1.D)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">3.2</span> Traversing lists and searching <span class="muted small">3.1 (3.1.C) · 3 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>traverse a list with <code>for item in a_list</code> and with an index loop, and determine the result (3.1.C)</li>
+<li>use accumulators while traversing: sum, count, max/min, building a new list (connecting to the patterns in Lesson 2.5)</li>
+<li>write a linear (sequential) search, stopping early with a partial traversal</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">3.3</span> Procedures and parameters <span class="muted small">3.2 (3.2.A, 3.2.B) · 3 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>define procedures with and without parameters (3.2.A)</li>
+<li>call procedures with arguments that match parameters by position, and determine the result of the calls (3.2.B)</li>
+<li>explain that a procedure runs only when it is called</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">3.4</span> Return values and procedural abstraction <span class="muted small">3.2 (3.2.B, 3.2.C) · 3 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>write procedures that return values, and use the returned value in an expression or assignment (3.2.B)</li>
+<li>explain the difference between printing a value and returning it</li>
+<li>explain how procedural abstraction manages complexity through modularity, reuse and descriptive names (3.2.C)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">3.5</span> Using existing code and libraries <span class="muted small">3.3 (3.3.A) · 3 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>build programs with libraries and existing code segments (3.3.A)</li>
+<li>read an API&#39;s documentation to find a procedure&#39;s inputs, outputs and side effects</li>
+<li>check reused code for trustworthiness, licensing and compatibility, and test it with typical and boundary inputs</li>
+<li>check a coding assistant&#39;s library suggestions before using them</li>
+</ul>
+
+    </details></section>
+    <section class="prose"><h2>AI in this unit</h2><table>
+<thead>
+<tr>
+<th>AI type</th>
+<th>Used in</th>
+<th>No-AI alternative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coding assistant (inside the approved editor)</td>
+<td>Lesson 3.5; practice project</td>
+<td>Printed AI suggestions to evaluate</td>
+</tr>
+<tr>
+<td>Chat assistant or local model, reached through the classroom <code>ask_ai()</code> procedure</td>
+<td>Lab 3; practice project (optional)</td>
+<td>The mock <code>ask_ai()</code> module, which returns saved responses with no live AI</td>
+</tr>
+</tbody></table>
+</section>
+    <section class="prose"><h2>How this unit is assessed</h2><ul>
+<li><strong>Formative:</strong> exit checks every lesson; Lab 3 record.</li>
+<li><strong>Scored on the AI target rubrics:</strong> <a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-3--code-with-and-without-ai" rel="noopener">CSP-3</a> in the practice project. CSP-6 is practiced here and assessed in the AI Create Project.</li>
+<li><strong>Summative:</strong> the practice project and the Unit 3 Progress Check.</li>
+</ul>
+<p><em>The practice codes in this unit are our alignment; the College Board framework does not pair learning objectives with practices. Codes come from the fall 2027 preview framework (last verified 2026-12-06).</em></p>
+</section>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>
