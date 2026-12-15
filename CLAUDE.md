@@ -6,7 +6,7 @@ This repo follows the rules in the AI Education guide's [`CLAUDE.md`](https://gi
 
 - **What vs. how.** This repo holds how the course is taught. AI targets, rationale and rubrics live in `k0b41t/ai-edu`; lessons link to them by target ID (CSP-1 to CSP-7) and never copy them.
 - **Templates.** Every unit, lesson, lab and project starts from `course-guide/templates/`. Each unit README opens with grade band, duration, learning objectives, materials and standards alignment.
-- **College Board.** Cite topic, learning objective and practice codes from the fall 2027 framework. Name College Board resources (AP Classroom, Progress Checks, AI labs) by topic; don't copy them.
+- **College Board.** Cite topic, learning objective and practice codes from the fall 2027 framework. Name College Board resources (AP Classroom, Progress Checks, AI labs) by topic; don't copy them. Never store or host College Board PDFs, documents or screenshots in this repo or on the student site: link to the public College Board page instead. If there's no public link, it isn't meant for students.
 - **AI.** Name AI by type, never by product. Students use only district-approved, district-provisioned tools. Every AI activity has a no-AI alternative and written safeguards. Students log and credit AI help (practice 4.C).
 - **Language.** Python.
 - **Sensitive topics.** Deepfakes and voice cloning are taught as detection and harms only; students do not create them.
