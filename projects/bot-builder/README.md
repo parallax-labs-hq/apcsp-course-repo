@@ -11,6 +11,8 @@
 
 **Student guide:** [Bot Builder student guide (PDF)](https://github.com/k0b41t/apcsp-course-repo/blob/main/projects/bot-builder/student-guide.pdf), with fillable reflection boxes; the same guide as a [web page](student-guide.md). Give it to each team. It states the mission, the parts, the rules, the checkpoints and the scoring, and leaves the plan to the team. The rest of this page is the teacher guide: a full walkthrough with hints you can give teams when they are stuck. To change the student guide, edit `student-guide.md` and regenerate the PDF with the AI Education guide's `resources/brand/documents/tools/md2pdf.py`.
 
+**Instructor resources:** [Bot Builder solution and Studio web app](https://instructor.parallax-labs.org/apcsp/bot-builder/), sign-in required, for instructors only. It holds the base Python solution, a desktop GUI version and a browser version of the Studio. Never share it with students.
+
 ## The task (student-facing)
 
 Your team will build a **Bot Builder**: a Python app that makes a random robot from 24 parts. Each bot gets one **head**, one **body** and one **base**, stacked into one picture, plus a list of its parts (its "traits"). With 8 of each, there are 8 × 8 × 8 = **512 different bots**.
