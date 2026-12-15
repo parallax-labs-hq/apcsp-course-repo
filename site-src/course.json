@@ -28,5 +28,6 @@
       ["Pillow (images in Python)", "https://pillow.readthedocs.io/en/stable/", "Project site", "https://python-pillow.org/"],
       ["AP Computer Science Principles (for students)", "https://apstudents.collegeboard.org/courses/ap-computer-science-principles", "", ""]
     ]
-  }
+  },
+  "apExam": {"file": "course-guide/ap-exam.md", "card": "Create task deadline, exam date, College Board links and how to get ready.", "lede": "The Create task deadline, exam date, College Board resources and how to get ready."}
 }
