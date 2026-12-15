@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallel Kitchen · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-5/parallel-kitchen/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Parallel Kitchen · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/" aria-current="page">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-5/">Unit 5</a> · Project 5.3 · parallel and distributed computing</p>
+        <h1>Parallel Kitchen</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>3</b><span>class periods</span></li><li><b>1</b><span>sandwich assembly line</span></li><li><b>1</b><span>speedup calculation per run</span></li><li><b>1</b><span>chart</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Run a paper &quot;kitchen&quot; that fills 20 orders: one cook working alone, then a crew splitting the work, then several kitchens sharing orders. Time every run, calculate the <strong>speedup</strong>, and find the step that keeps the crew from going faster.</p>
+<p>Your phone has several processor cores and the cloud has millions. This is how they share work.</p>
+</blockquote>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>If one person takes 20 minutes to fold 100 flyers, how long would 4 people take? Is it always that simple?</li>
+<li>What slows a group project down even when everyone works hard?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do <strong>sequential</strong>, <strong>parallel</strong> and <strong>distributed</strong> computing differ?</li>
+<li>How do you calculate <strong>speedup</strong>, and why does it stop growing as you add workers?</li>
+<li>When is distributed computing the only option?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>Sequential:</strong> one step at a time. <strong>Parallel:</strong> a program is split so parts run at the same time on several processors. <strong>Distributed:</strong> many computers work on a problem together.</li>
+<li>Time for a parallel solution = time of the sequential part + the <strong>longest</strong> of the parallel parts.</li>
+<li><strong>Speedup</strong> = sequential time ÷ parallel time.</li>
+<li>Some steps must wait for others, so adding workers eventually stops helping.</li>
+<li>Distributed computing handles problems too big for one computer (weather models, search engines) or too slow.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Run the kitchen: each &quot;order&quot; is 4 paper steps (cut, fill, fold, label). Time 1 cook, then 2, 4 and 6 with a split you design.</td>
+<td>Times recorded</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Calculate speedup for each run; find the bottleneck step; redesign and rerun</td>
+<td>Speedup table</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Chart speedup vs crew size; solve 3 exam-style timing problems on paper (sequential part + longest parallel part). Debrief.</td>
+<td>Chart and answers</td>
+</tr>
+</tbody></table>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your times and chart.</li>
+<li>Where in a real program would the &quot;fold&quot; bottleneck show up?</li>
+<li><strong>Impact:</strong> volunteer computing lets home computers help science projects. What should a volunteer check before joining?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<p>Timing table, speedup chart, worked problems, Debrief.</p>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topic 4.3 (parallel and distributed computing); practices 1, 4. AP Classroom topic questions: 4.3.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Making Data-Driven Decisions Using the Internet and AI · AP CSP</title>
-  <meta name="description" content="You learn how the Internet and your data work, train your own small AI model and see what goes wrong when its data is incomplete, and judge real AI systems for fairness and safety, including how to sp">
+  <title>Data: From Bits to Insight · AP CSP</title>
+  <meta name="description" content="You find out how a computer turns everything into 1s and 0s, build your own compression tool, and use code to find a real story in public data.">
   <meta name="theme-color" content="#0f1020">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-4/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AP CSP">
-  <meta property="og:title" content="Making Data-Driven Decisions Using the Internet and AI · AP CSP">
-  <meta property="og:description" content="You learn how the Internet and your data work, train your own small AI model and see what goes wrong when its data is incomplete, and judge real AI systems for fairness and safety, including how to sp">
+  <meta property="og:title" content="Data: From Bits to Insight · AP CSP">
+  <meta property="og:description" content="You find out how a computer turns everything into 1s and 0s, build your own compression tool, and use code to find a real story in public data.">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
@@ -47,123 +47,38 @@
     <nav class="side" aria-label="Course">
   <p class="side-head">Course</p>
   <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
-  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
-  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
-  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
-  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
-  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
-  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
-  <p class="side-head"><a href="/unit-4/" aria-current="page">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
-  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
-  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
-  <ul></ul>
-  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/" aria-current="page">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
 </nav>
     <main id="main">
       <header class="page-head">
-        <p class="eyebrow">Unit 4 · February to mid March · ~32 days</p>
-        <h1>Making Data-Driven Decisions Using the Internet and AI</h1>
-        <p class="lede">You learn how the Internet and your data work, train your own small AI model and see what goes wrong when its data is incomplete, and judge real AI systems for fairness and safety, including how to spot fake media and how AI is changing jobs.</p>
+        <p class="eyebrow">Unit 4 · February · ~22 days</p>
+        <h1>Data: From Bits to Insight</h1>
+        <p class="lede">You find out how a computer turns everything into 1s and 0s, build your own compression tool, and use code to find a real story in public data.</p>
       </header>
       
     <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
-      <li>explain how the Internet moves data in packets, scales and keeps working when parts fail</li><li>explain the benefits, harms and unintended effects of technology, including the digital divide</li><li>explain how personal data is collected and combined, how systems are attacked and how they&#39;re protected</li><li>analyze data and metadata with code</li><li>compare deterministic and probabilistic algorithms, and rule-based and trained systems</li><li>explain how training data and probabilistic algorithms shape what machine learning produces, including accuracy, privacy and bias</li><li>evaluate an AI system against ethical design criteria, and explain AI&#39;s effects on society, the economy, culture and computing careers</li></ul></div></section>
-    <section><h2>Labs and project</h2><div class="grid quick">
-      <a class="panel card " href="/unit-4/lab-4/"><span class="panel-bar">Lab 4</span><span class="card-body"><b>Train a Classifier</b></span></a><a class="panel card " href="/unit-4/lab-5/"><span class="panel-bar">Lab 5</span><span class="card-body"><b>Data Audit</b></span></a><a class="panel card " href="/unit-4/lab-6/"><span class="panel-bar">Lab 6</span><span class="card-body"><b>Prompt Privacy Rewrite</b></span></a>
+      <li>explain how bits represent numbers, text, colors and images, and convert between binary and decimal</li><li>explain overflow and round-off errors caused by a fixed number of bits</li><li>compare lossless and lossy compression and choose the right one for a job</li><li>clean, filter, combine and visualize a data set with a program, and use metadata</li><li>explain how the way data is collected can limit or bias what it shows</li></ul></div></section>
+    <section id="projects"><h2>Projects</h2><div class="grid quick">
       
+      <a class="panel card accent" href="/unit-4/pixel-painter/"><span class="panel-bar">Project 4.1</span><span class="card-body"><b>Pixel Painter</b><span>Build a pixel-art program that stores a picture as numbers and draws it, then make it show the bits behind every color. Finish with a team gallery and a &quot;bit budget&quot; challenge: the best picture with the fewest bits.</span></span></a><a class="panel card accent" href="/unit-4/squeeze-it/"><span class="panel-bar">Project 4.2</span><span class="card-body"><b>Squeeze It</b><span>Build a compressor and decompressor for text and pixel art using run-length encoding, measure how much it saves, then compare it with lossy compression on real photos and write a memo recommending which to use for five real jobs.</span></span></a><a class="panel card accent" href="/unit-4/data-detectives/"><span class="panel-bar">Project 4.3</span><span class="card-body"><b>Data Detectives</b><span>Pick a public open data set, ask three questions it can answer, and answer them with Python: clean it, filter it, combine it and chart it. Present a data story that&#39;s honest about what the data can&#39;t tell you.</span></span></a>
     </div></section>
-    <section><h2>Handouts</h2><div class="grid quick"><a class="panel card " href="/unit-4/handouts/cafeteria-data/"><span class="panel-bar">Handout</span><span class="card-body"><b>Cafeteria Data Set (made-up)</b></span></a><a class="panel card " href="/unit-4/handouts/check-before-you-share/"><span class="panel-bar">Handout</span><span class="card-body"><b>Check Before You Share: AI-Generated Media</b></span></a><a class="panel card " href="/unit-4/handouts/ethical-design-criteria/"><span class="panel-bar">Handout</span><span class="card-body"><b>Ethical Design Criteria: AI System Evaluation (Lesson 4.8)</b></span></a></div></section>
     
-    <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
-      <summary><span class="num">4.1</span> How the Internet works <span class="muted small">4.1 (4.1.A–4.1.C) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>explain how the Internet exchanges data using open, standardized protocols, and how it scales with demand (4.1.A)</li>
-<li>explain how devices communicate in a network, and how bandwidth and latency affect communication and user experience (4.1.B)</li>
-<li>explain how network failures happen, and how packets, dynamic routing and redundancy keep communication working (4.1.C)</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.2</span> Effects of technology <span class="muted small">4.2 (4.2.A, 4.2.B) · 2 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>explain how a technology&#39;s effects can be both beneficial and harmful, depending on context and values (4.2.A)</li>
-<li>explain how technology can have effects beyond its intended purpose (4.2.B)</li>
-<li>explain the digital divide, and how developers can reduce barriers to access</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.3</span> Privacy and security <span class="muted small">4.3 (4.3.A–4.3.C) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>explain how personal data is collected, tracked (with cookies and identifiers) and aggregated, and the privacy risks this creates, including for personally identifiable information (PII) (4.3.A)</li>
-<li>explain how systems and information are compromised: breaches, password reuse, phishing, malware (4.3.B)</li>
-<li>explain how systems and information are protected: multi-factor authentication (MFA), encryption including end-to-end, updates, malware scanning, limited permissions (4.3.C)</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.4</span> Data analysis <span class="muted small">4.4 (4.4.A–4.4.C) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>determine what people can learn from analyzing data: cleaning, filtering, aggregating and visualizing to find patterns (4.4.A)</li>
-<li>determine what people can learn from metadata (4.4.B)</li>
-<li>write algorithms and code that analyze data: traverse, apply conditions, update accumulators and check results (4.4.C)</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.5</span> AI algorithm development <span class="muted small">4.5 (4.5.A, 4.5.B) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>describe the differences between deterministic algorithms (same input, same output, testable against fixed expected results) and probabilistic algorithms (likelihood-based guesses that need broad testing) (4.5.A)</li>
-<li>compare the strengths and limits of rule-based systems (predictable but brittle) and models trained on data (handle complexity, but depend on data quality and are harder to explain) (4.5.B)</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.6</span> Machine learning: training and testing <span class="muted small">4.7 (4.7.A) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>explain how data and probabilistic algorithms shape what machine learning produces (4.7.A)</li>
-<li>explain why data is split into training, validation and test sets, so models are checked on data they haven&#39;t seen</li>
-<li>explain overfitting (a model that doesn&#39;t generalize)</li>
-<li>explain how a threshold trades false positives against false negatives</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.7</span> Data, bias and privacy in machine learning <span class="muted small">4.7 (4.7.B) · 2 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>explain how training data decisions (what&#39;s sampled, how it&#39;s labeled, who&#39;s included) affect a model&#39;s accuracy, privacy and bias (4.7.B)</li>
-<li>evaluate a data set for privacy and bias risks (practice 5.C)</li>
-<li>explain how personal data in training sets creates privacy risks</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.8</span> Ethics and effects of AI <span class="muted small">4.6 (4.6.A, 4.6.B) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>evaluate how an AI system is put into use, against ethical design criteria: fairness, transparency, privacy, safety and accountability, including testing across groups and monitoring for model drift (4.6.A)</li>
-<li>explain how AI affects society, the economy and culture, and how its effects grow with scale (4.6.B)</li>
-<li>recognize AI-generated media (deepfakes and voice clones), explain the harms they cause, and know what to do before sharing</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">4.9</span> AI and computing jobs <span class="muted small">4.6 (4.6.B) · 2 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>explain how AI is changing one computing job: the tasks AI now automates or augments, the tasks that stay human, and the new skills needed</li>
-<li>support claims with current, reliable sources and date them</li>
-<li>connect the job to the Digital Technology pathway (AP Networking, AP Cybersecurity)</li>
-</ul>
-
-    </details></section>
+    
+    
     <section class="prose"><h2>AI in this unit</h2><table>
 <thead>
 <tr>
@@ -173,35 +88,16 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>No-code model trainer (browser-based, runs on the device, no student account)</td>
-<td>Labs 4 and 5</td>
-<td>Card-sort &quot;human classifier&quot; with printed image cards</td>
-</tr>
-<tr>
-<td>Chat assistant</td>
-<td>Lessons 4.5, 4.7; Lab 6</td>
-<td>Printed saved responses</td>
-</tr>
-<tr>
-<td>Notebook assistant (source-grounded, with teacher-chosen sources)</td>
-<td>Lessons 4.8, 4.9</td>
-<td>A teacher-curated reading packet</td>
+<td>Coding assistant (district-provisioned)</td>
+<td>Data Detectives: explain a library error or suggest a chart, then verify</td>
+<td>Library docs and a teammate</td>
 </tr>
 </tbody></table>
-<p><strong>Age terms:</strong> confirm the model trainer&#39;s terms allow classroom use by students 13 and older with no student account. Choose a trainer that keeps images on the device.</p>
 </section>
     <section class="prose"><h2>How this unit is assessed</h2><ul>
-<li><strong>Formative:</strong> exit checks every lesson.</li>
-<li><strong>Scored on the AI target rubrics:</strong><ul>
-<li><a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-1--how-ai-models-are-built" rel="noopener">CSP-1</a> in Lab 4</li>
-<li><a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-2--data-accuracy-and-bias" rel="noopener">CSP-2</a> in Lab 5</li>
-<li><a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-5--privacy-when-using-ai" rel="noopener">CSP-5</a> in Lab 6</li>
-<li><a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-7--ethics-and-effects-of-ai" rel="noopener">CSP-7</a> in the Lesson 4.8 system evaluation and the Lesson 4.9 careers note</li>
+<li><strong>Formative:</strong> AP Classroom topic questions for 2.1–2.4; binary warm-ups.</li>
+<li><strong>Summative:</strong> the three projects and the progress check.</li>
 </ul>
-</li>
-<li><strong>Summative:</strong> the Unit 4 Progress Check.</li>
-</ul>
-<p><em>The practice codes in this unit are our alignment; the College Board framework does not pair learning objectives with practices. Codes come from the fall 2027 preview framework (last verified 2026-12-06).</em></p>
 </section>
     </main>
   </div>

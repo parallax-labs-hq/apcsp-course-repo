@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playlist Manager · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-3/playlist-manager/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Playlist Manager · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/" aria-current="page">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-3/">Unit 3</a> · Project 3.1 · lists</p>
+        <h1>Playlist Manager</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>6</b><span>class periods</span></li><li><b>5</b><span>list operations or more</span></li><li><b>1</b><span>list traversal per feature</span></li><li><b>0</b><span>real accounts needed</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Build a <strong>playlist manager</strong> for a school event: add, remove, move and search songs, show the total running time, and build a &quot;shuffle&quot; that never plays the same artist twice in a row.</p>
+<p>Without lists, you&#39;d need a separate variable for every song. With one list, the same code works for 3 songs or 3,000.</p>
+</blockquote>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>How would you store 200 songs if each one needed its own variable? What would break?</li>
+<li>When you shuffle a playlist, what makes a shuffle feel &quot;good&quot;?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How does a <strong>list</strong> manage complexity compared with separate variables?</li>
+<li>How do you <strong>traverse</strong> a list to find, count, total or filter items?</li>
+<li>What can go wrong when you change a list while you loop through it?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li>A <strong>list</strong> holds many values in order: <code>songs = [&quot;Song A&quot;, &quot;Song B&quot;]</code>. Each item has an <strong>index</strong>. Python starts at 0; the exam&#39;s pseudocode starts at 1.</li>
+<li><strong>Operations:</strong> <code>songs.append(x)</code>, <code>songs.insert(i, x)</code>, <code>songs.remove(x)</code> or <code>songs.pop(i)</code>, <code>len(songs)</code>, <code>x in songs</code>.</li>
+<li><strong>Traversal:</strong> <code>for song in songs:</code> visits every item. Use <code>for i in range(len(songs)):</code> when you need the position.</li>
+<li><strong>Parallel lists</strong> or <strong>lists of lists</strong> keep related data together: <code>[&quot;Song A&quot;, &quot;Artist 1&quot;, 210]</code> (title, artist, seconds).</li>
+<li><strong>Data abstraction:</strong> a list gives a collection one name, so you can work with it without managing every item separately.</li>
+<li>Official help: <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists" rel="noopener">lists</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Plan the data: what each song needs (title, artist, length). Make up 15 songs. Split features across the team.</td>
+<td>Data and feature cards</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>Features: add, remove, move up or down, search by title or artist, total and average length</td>
+<td>Each feature tested by a teammate</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Filter: build a new list of songs under 4 minutes, or by one artist</td>
+<td>Filter works on an empty list too</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Smart shuffle: no artist twice in a row (or explain why it&#39;s impossible for some playlists)</td>
+<td>Tested on tricky lists</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Menu, polish, Debrief</td>
+<td>Another team uses it without help</td>
+</tr>
+</tbody></table>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>One or more lists that store all the playlist data.</li>
+<li>At least 5 different list operations.</li>
+<li>At least 3 traversals: search, total, filter.</li>
+<li>Handles an empty playlist and a song that isn&#39;t there.</li>
+</ul>
+<h2 id="create-task-connection"><a class="anchor" href="#create-task-connection" aria-hidden="true" tabindex="-1">#</a>Create task connection</h2>
+<p>The Create task requires a <strong>list that manages complexity</strong> in your program, and the written response asks how. Practice now: write 2–3 sentences on how your playlist code would change if you couldn&#39;t use a list.</p>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your code.</li>
+<li>Trace your search on paper using exam pseudocode with indexes starting at 1.</li>
+<li><strong>Impact:</strong> streaming apps use your listening history to build playlists. What data does that need, and who owns it?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<p>Program, test notes, Debrief.</p>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lists</td>
+<td>Separate variables</td>
+<td>List used for storage only</td>
+<td>5+ operations and 3+ traversals</td>
+<td>Clean structure for songs (list of lists or parallel lists)</td>
+</tr>
+<tr>
+<td>Edge cases</td>
+<td>Crashes</td>
+<td>Some handled</td>
+<td>Empty list and missing song handled</td>
+<td>Smart shuffle explains impossible cases</td>
+</tr>
+<tr>
+<td>Teamwork</td>
+<td>One builder</td>
+<td>Uneven</td>
+<td>Every feature has an owner and a tester</td>
+<td>Features merged smoothly</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 3.2 (data abstraction), 3.10 (lists); practices 2, 3, 4. AP Classroom topic questions: 3.2, 3.10.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

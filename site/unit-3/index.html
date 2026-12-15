@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Developing with Abstraction Using Lists and Procedures · AP CSP</title>
-  <meta name="description" content="You learn the two big tools for managing complex programs, lists and procedures. You also learn to use code other people wrote, and you take a first look inside an AI app by building a small one aroun">
+  <title>Lists, Procedures and Bigger Programs · AP CSP</title>
+  <meta name="description" content="You learn the two tools that make big programs possible, lists and procedures. You build a playlist manager, race search algorithms, build a robot generator as a team, and finish with a practice Creat">
   <meta name="theme-color" content="#0f1020">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-3/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AP CSP">
-  <meta property="og:title" content="Developing with Abstraction Using Lists and Procedures · AP CSP">
-  <meta property="og:description" content="You learn the two big tools for managing complex programs, lists and procedures. You also learn to use code other people wrote, and you take a first look inside an AI app by building a small one aroun">
+  <meta property="og:title" content="Lists, Procedures and Bigger Programs · AP CSP">
+  <meta property="og:description" content="You learn the two tools that make big programs possible, lists and procedures. You build a playlist manager, race search algorithms, build a robot generator as a team, and finish with a practice Creat">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
@@ -47,84 +47,38 @@
     <nav class="side" aria-label="Course">
   <p class="side-head">Course</p>
   <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
-  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
-  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
-  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
-  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
-  <p class="side-head"><a href="/unit-3/" aria-current="page">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
-  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
-  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
-  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
-  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
-  <ul></ul>
-  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/" aria-current="page">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
 </nav>
     <main id="main">
       <header class="page-head">
-        <p class="eyebrow">Unit 3 · December–January · ~26 days</p>
-        <h1>Developing with Abstraction Using Lists and Procedures</h1>
-        <p class="lede">You learn the two big tools for managing complex programs, lists and procedures. You also learn to use code other people wrote, and you take a first look inside an AI app by building a small one around a classroom AI procedure.</p>
+        <p class="eyebrow">Unit 3 · December–January · ~30 days</p>
+        <h1>Lists, Procedures and Bigger Programs</h1>
+        <p class="lede">You learn the two tools that make big programs possible, lists and procedures. You build a playlist manager, race search algorithms, build a robot generator as a team, and finish with a practice Create task.</p>
       </header>
       
     <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
-      <li>store, change and traverse lists, including a linear search, and explain how lists manage complexity</li><li>define and call procedures with parameters and return values, and explain how procedural abstraction manages complexity</li><li>build programs with libraries and existing code, checking documentation, trustworthiness, licensing and compatibility, and testing what they reuse</li><li>describe the parts of an AI application and call an AI through a classroom procedure, with input and output checks</li><li>plan, build, test and document a program to the standard of the AI Create Project</li></ul></div></section>
-    <section><h2>Labs and project</h2><div class="grid quick">
-      <a class="panel card " href="/unit-3/classroom-ai-module/"><span class="panel-bar">Lab files</span><span class="card-body"><b>The Classroom AI Module (`classroom_ai.py`)</b></span></a><a class="panel card " href="/unit-3/lab-3/"><span class="panel-bar">Lab 3</span><span class="card-body"><b>Calling an AI</b></span></a>
-      <a class="panel card accent" href="/unit-3/project/"><span class="panel-bar">Unit project</span><span class="card-body"><b>Practice Project</b><span>Build a program a classmate could actually use, for a real user described by role. Then answer six written questions about it.</span></span></a>
+      <li>store data in lists, change lists, and traverse them with loops</li><li>explain how lists and procedures manage complexity (data and procedural abstraction)</li><li>write procedures with parameters and return values, and call procedures written by others, including library procedures</li><li>compare linear and binary search, and judge whether an algorithm runs in a reasonable time</li><li>explain why some problems can&#39;t be solved by any algorithm, and when a heuristic is the right choice</li><li>build a small program that meets every Create task program requirement</li></ul></div></section>
+    <section id="projects"><h2>Projects</h2><div class="grid quick">
+      
+      <a class="panel card accent" href="/unit-3/playlist-manager/"><span class="panel-bar">Project 3.1</span><span class="card-body"><b>Playlist Manager</b><span>Build a playlist manager for a school event: add, remove, move and search songs, show the total running time, and build a &quot;shuffle&quot; that never plays the same artist twice in a row.</span></span></a><a class="panel card accent" href="/unit-3/search-race/"><span class="panel-bar">Project 3.2</span><span class="card-body"><b>Search Race</b><span>Race two search algorithms. First by hand with a deck of numbered cards, then in code on lists of up to a million items. Count the steps each one takes, graph the results, and explain when the faster one can and can&#39;t be used.</span></span></a><a class="panel card accent" href="/unit-3/bot-builder/"><span class="panel-bar">Project 3.3</span><span class="card-body"><b>Bot Builder</b><span>Build a Python app that makes a random robot from 24 parts, as a team: break the app into tasks, put every task on a Kanban board with one owner, build your part, and put the parts together.</span></span></a><a class="panel card accent" href="/unit-3/team-toolkit/"><span class="panel-bar">Project 3.4</span><span class="card-body"><b>Team Toolkit</b><span>Build a library of procedures other programmers can use without reading your code: text tools, list tools and number tools, each with a clear description (an API doc). Then trade libraries with another team and build a small app using only their library and its docs.</span></span></a><a class="panel card accent" href="/unit-3/impossible-requests/"><span class="panel-bar">Project 3.5</span><span class="card-body"><b>Impossible Requests</b><span>Your team is a software consulting firm. Five clients send requests. Some are easy, some would take longer than the age of the universe, and one is impossible for any computer. Sort them, build a heuristic for the slow one, and write a consulting report that tells each client the truth.</span></span></a><a class="panel card accent" href="/unit-3/mini-create/"><span class="panel-bar">Project 3.6</span><span class="card-body"><b>Mini Create</b><span>On your own, build a small program that meets every Create task program requirement, then make a practice video and a practice Personalized Project Reference, and answer practice written-response prompts about your own code.</span></span></a>
     </div></section>
-    <section><h2>Handouts</h2><div class="grid quick"><a class="panel card " href="/unit-3/handouts/library-checklist/"><span class="panel-bar">Handout</span><span class="card-body"><b>Checking a Library Before You Use It</b></span></a><a class="panel card " href="/unit-3/handouts/python-and-pseudocode-lists/"><span class="panel-bar">Handout</span><span class="card-body"><b>Python and Exam Pseudocode: Lists</b></span></a></div></section>
     
-    <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
-      <summary><span class="num">3.1</span> Lists <span class="muted small">3.1 (3.1.A, 3.1.B, 3.1.D) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>store multiple related values in one variable using a list (3.1.A)</li>
-<li>access, change, add and remove list elements using zero-based indexes, and determine the result (3.1.B)</li>
-<li>explain how a list (data abstraction) manages complexity compared with many separate variables (3.1.D)</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">3.2</span> Traversing lists and searching <span class="muted small">3.1 (3.1.C) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>traverse a list with <code>for item in a_list</code> and with an index loop, and determine the result (3.1.C)</li>
-<li>use accumulators while traversing: sum, count, max/min, building a new list (connecting to the patterns in Lesson 2.5)</li>
-<li>write a linear (sequential) search, stopping early with a partial traversal</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">3.3</span> Procedures and parameters <span class="muted small">3.2 (3.2.A, 3.2.B) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>define procedures with and without parameters (3.2.A)</li>
-<li>call procedures with arguments that match parameters by position, and determine the result of the calls (3.2.B)</li>
-<li>explain that a procedure runs only when it is called</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">3.4</span> Return values and procedural abstraction <span class="muted small">3.2 (3.2.B, 3.2.C) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>write procedures that return values, and use the returned value in an expression or assignment (3.2.B)</li>
-<li>explain the difference between printing a value and returning it</li>
-<li>explain how procedural abstraction manages complexity through modularity, reuse and descriptive names (3.2.C)</li>
-</ul>
-
-    </details>
-<details class="lesson">
-      <summary><span class="num">3.5</span> Using existing code and libraries <span class="muted small">3.3 (3.3.A) · 3 days</span></summary>
-      <p>Students will be able to:</p>
-<ul>
-<li>build programs with libraries and existing code segments (3.3.A)</li>
-<li>read an API&#39;s documentation to find a procedure&#39;s inputs, outputs and side effects</li>
-<li>check reused code for trustworthiness, licensing and compatibility, and test it with typical and boundary inputs</li>
-<li>check a coding assistant&#39;s library suggestions before using them</li>
-</ul>
-
-    </details></section>
+    
+    
     <section class="prose"><h2>AI in this unit</h2><table>
 <thead>
 <tr>
@@ -134,23 +88,16 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Coding assistant (inside the approved editor)</td>
-<td>Lesson 3.5; practice project</td>
-<td>Printed AI suggestions to evaluate</td>
-</tr>
-<tr>
-<td>Chat assistant or local model, reached through the classroom <code>ask_ai()</code> procedure</td>
-<td>Lab 3; practice project (optional)</td>
-<td>The mock <code>ask_ai()</code> module, which returns saved responses with no live AI</td>
+<td>Coding assistant (district-provisioned)</td>
+<td>Team Toolkit (explain library docs); Mini Create, following the College Board&#39;s <a href="https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/exam-policies/artificial-intelligence-tools" rel="noopener">policy on AI tools</a></td>
+<td>Read the official docs with a teammate</td>
 </tr>
 </tbody></table>
 </section>
     <section class="prose"><h2>How this unit is assessed</h2><ul>
-<li><strong>Formative:</strong> exit checks every lesson; Lab 3 record.</li>
-<li><strong>Scored on the AI target rubrics:</strong> <a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-3--code-with-and-without-ai" rel="noopener">CSP-3</a> in the practice project. CSP-6 is practiced here and assessed in the AI Create Project.</li>
-<li><strong>Summative:</strong> the practice project and the Unit 3 Progress Check.</li>
+<li><strong>Formative:</strong> AP Classroom topic questions for each topic; pseudocode trace warm-ups (lists start at 1 on the exam).</li>
+<li><strong>Summative:</strong> the projects, the Mini Create scored against the Create task checklist, and the progress check.</li>
 </ul>
-<p><em>The practice codes in this unit are our alignment; the College Board framework does not pair learning objectives with practices. Codes come from the fall 2027 preview framework (last verified 2026-12-06).</em></p>
 </section>
     </main>
   </div>

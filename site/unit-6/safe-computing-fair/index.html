@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Computing Fair · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-6/safe-computing-fair/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Safe Computing Fair · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/" aria-current="page">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-6/">Unit 6</a> · Project 6.3 · safe computing</p>
+        <h1>Safe Computing Fair</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>5</b><span>class periods</span></li><li><b>1</b><span>fair booth per team</span></li><li><b>1</b><span>cipher program</span></li><li><b>1</b><span>password strength checker</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Run a booth at a <strong>Safe Computing Fair</strong> for another class. Your booth teaches one big idea (phishing, passwords and multifactor authentication, encryption, or what your phone knows about you) with a <strong>demo program</strong> you build, like a cipher machine or a password strength checker.</p>
+<p>You protect your own data best when you can explain to someone else how it gets stolen. This is also where AP Cybersecurity begins.</p>
+</blockquote>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>What personal information about you could a stranger find online in 10 minutes? (Think about it; don&#39;t search yourself in class.)</li>
+<li>Have you ever gotten a message that looked real but felt off? What gave it away?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>What is <strong>personally identifiable information (PII)</strong>, and how is it collected, combined and used?</li>
+<li>How do <strong>phishing</strong>, <strong>malware</strong> and <strong>keylogging</strong> work, and what defends against them?</li>
+<li>How do <strong>encryption</strong> and <strong>multifactor authentication</strong> protect data?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>PII</strong> identifies a person (name, address, birthday, face). Small pieces combined can identify someone even without a name. Apps collect data through accounts, location, cookies and sensors.</li>
+<li><strong>Phishing</strong> tricks you into giving up information; <strong>malware</strong> is harmful software; a <strong>keylogger</strong> records keystrokes; a <strong>rogue access point</strong> is a fake Wi-Fi network.</li>
+<li><strong>Defenses:</strong> strong unique passwords and a password manager, <strong>multifactor authentication</strong> (something you know, have, or are), software updates, antivirus, checking links before clicking.</li>
+<li><strong>Encryption</strong> scrambles data so only someone with the key can read it. <strong>Symmetric</strong> encryption uses one shared key; <strong>public key</strong> encryption uses a public key to lock and a private key to unlock. A <strong>Caesar cipher</strong> is a simple (and weak) symmetric cipher.</li>
+<li><strong>Certificate authorities</strong> vouch that a website is who it says it is (the lock icon).</li>
+<li>Official reading: <a href="https://www.cisa.gov/secure-our-world" rel="noopener">CISA Secure Our World</a>, <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" rel="noopener">FTC: recognize and avoid phishing</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Choose your booth topic; plan the demo and a 3-minute talk</td>
+<td>Plan approved</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>Build the demo program. Cipher booths: <code>encrypt(text, key)</code> and <code>decrypt(text, key)</code> with a list or string of letters. Password booths: <code>strength(password)</code> that scores length, variety and common-password matches, and never stores or prints what was typed.</td>
+<td>Demo tested by another team</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rehearse; make a one-page handout with official links</td>
+<td>Handout reviewed</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Run the fair; collect one question from each visitor. Debrief.</td>
+<td>Visitor questions</td>
+</tr>
+</tbody></table>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>A working demo program with procedures and tests.</li>
+<li>A handout in your own words with official links.</li>
+<li>No real passwords, ever: visitors type made-up ones.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your booth and visitors&#39; questions.</li>
+<li>Break your own cipher: how would an attacker decrypt a Caesar cipher without the key?</li>
+<li><strong>Impact:</strong> stronger encryption protects everyone&#39;s privacy, and also hides criminals. Who should decide how strong it can be?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<p>Demo program, handout, visitor questions, Debrief.</p>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topic 5.6 (safe computing); practices 2, 5, 6. AP Classroom topic questions: 5.6.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

@@ -6,14 +6,23 @@ The full AP Computer Science Principles (AP CSP) course for the Digital Technolo
 
 | | |
 |---|---|
-| **Course** | AP Computer Science Principles, redesigned course (College Board, effective fall 2027) |
-| **First taught** | 2027–28 school year |
+| **Course** | AP Computer Science Principles. This year (2026–27): the current framework and the Create performance task, as a [project-based track](ced-2026/pacing.md). Next year: the redesigned course (College Board, effective fall 2027), ready in this repo. |
+| **This year's exam** | Create task due April 30, 2027; exam May 14, 2027 ([AP Exam page](course-guide/ap-exam.md)) |
 | **Grade band** | 9–12 (usually taken in grade 9 or 10) |
 | **Length** | Full year, about 175 instructional days |
 | **Prerequisites** | None. Algebra 1 or concurrent enrollment helps. |
 | **Programming language** | Python. Check it against the College Board's approved text-based language list (due summer 2027). |
 | **AI tools** | District-approved, district-provisioned tools only, named by type (see [AI in this course](course-guide/ai-in-this-course.md)) |
 | **License** | MIT (see `LICENSE`) |
+
+## Two tracks: this year and next
+
+| Track | Where | Status |
+|---|---|---|
+| **2026–27: current framework + Create performance task** | [`ced-2026/`](ced-2026/): 7 units, 24 team projects, Create task support, [pacing](ced-2026/pacing.md), [standards map](ced-2026/standards-map.md) | **Live on the student site** |
+| 2027–28: redesigned course + AI Create Project | `units/`, `projects/ai-create-project/`, `course-guide/` (below) | Ready for next year |
+
+The student site shows whichever track `site-src/course.json` points at (`unitsDir`, `projects`, `pacing`). Switching is a settings change and a rebuild; nothing is deleted.
 
 ## How this repo fits with the AI Education guide
 

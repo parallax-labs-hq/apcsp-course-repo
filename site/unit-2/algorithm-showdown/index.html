@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithm Showdown · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-2/algorithm-showdown/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Algorithm Showdown · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/" aria-current="page">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-2/">Unit 2</a> · Project 2.4 · compare algorithms</p>
+        <h1>Algorithm Showdown</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>3</b><span>challenges</span></li><li><b>2</b><span>algorithms per challenge or more</span></li><li><b>1</b><span>showdown</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Three challenges, many possible solutions. Your team writes <strong>at least two different algorithms</strong> for each challenge, proves they give the same results, and decides which is better and why. Then face another team in the showdown.</p>
+<p>There is rarely one right algorithm. Programmers choose between correct ones by clarity, speed and how easy they are to change.</p>
+</blockquote>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>Give two different ways to find the tallest person in the room.</li>
+<li>What makes one set of directions to your house better than another, if both get you there?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>What are the building blocks every algorithm is made of?</li>
+<li>How can two different algorithms give the same result, and how do you prove it?</li>
+<li>How do you decide which of two correct algorithms is better?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li>Every algorithm can be built from <strong>sequencing</strong> (steps in order), <strong>selection</strong> (choosing) and <strong>iteration</strong> (repeating).</li>
+<li>Many algorithms reuse common patterns: finding a <strong>maximum or minimum</strong>, computing a <strong>sum or average</strong>, checking <strong>divisibility</strong> with <code>%</code>, counting matches.</li>
+<li>Algorithms in different languages can express the same idea; pseudocode and flowcharts describe an algorithm without a language.</li>
+<li><strong>Efficiency</strong> is about how much work an algorithm does as the input grows. More on this in Unit 3.</li>
+</ul>
+<h2 id="the-challenges"><a class="anchor" href="#the-challenges" aria-hidden="true" tabindex="-1">#</a>The challenges</h2>
+<ol>
+<li><strong>Max and average:</strong> given 10 numbers typed by the user, print the largest and the average.</li>
+<li><strong>Leap years:</strong> decide whether a year is a leap year (divisible by 4, except century years, unless divisible by 400).</li>
+<li><strong>FizzBuzz plus:</strong> print 1 to 100, replacing multiples of 3, 5 and both with words your team chooses.</li>
+</ol>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Write each challenge&#39;s first algorithm in pseudocode or a flowchart, then Python</td>
+<td>Challenge 1 works</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write a second, <strong>different</strong> algorithm for each (different conditions, a different loop, a different order of checks)</td>
+<td>Two versions each</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Prove they match: the same test inputs through both, outputs compared in a table. Decide which is better and why.</td>
+<td>Comparison table</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Showdown: teams swap, try to break each other&#39;s algorithms with tricky inputs (1900, 2000, negative numbers). Debrief.</td>
+<td>Breaks recorded</td>
+</tr>
+</tbody></table>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>Two working, different algorithms for each challenge.</li>
+<li>A comparison table with at least 5 inputs per challenge.</li>
+<li>For each challenge, a short judgment: which algorithm is better, judged by clarity, number of steps or ease of change.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your comparison tables.</li>
+<li>Which tricky input broke someone&#39;s algorithm, and why?</li>
+<li><strong>Impact:</strong> when two algorithms give the same answer but one uses much more energy, does that matter? To whom?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<p>Both versions of each challenge, comparison tables, judgments, Debrief.</p>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Algorithms</td>
+<td>One version only</td>
+<td>Two versions, not really different</td>
+<td>Two truly different correct versions</td>
+<td>Three or more, with a clear best</td>
+</tr>
+<tr>
+<td>Proof of match</td>
+<td>None</td>
+<td>A few tests</td>
+<td>5+ tests in a comparison table</td>
+<td>Tests include every edge case</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>None</td>
+<td>Opinion only</td>
+<td>Justified by clarity, steps or change</td>
+<td>Counts steps to compare efficiency</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topic 3.9 (developing algorithms), intro to 3.17 (algorithmic efficiency); practices 1, 2, 4. AP Classroom topic questions: 3.9.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit Converter Kiosk · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-1/converter-kiosk/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Unit Converter Kiosk · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/" aria-current="page">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-1/">Unit 1</a> · Project 1.3 · math in code</p>
+        <h1>Unit Converter Kiosk</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>5</b><span>class periods</span></li><li><b>4</b><span>conversions or more</span></li><li><b>8</b><span>test cases or more</span></li><li><b>1</b><span>kiosk client</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>A client (your school&#39;s science department, a cooking class or a coach) wants a <strong>converter kiosk</strong>: a program that converts measurements they use every day. Build it with correct math, test it hard, and prove its answers are right.</p>
+<p>When code does math, a small mistake can produce a confident wrong answer. Your job is to make sure it doesn&#39;t.</p>
+</blockquote>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>How many minutes are in 3.5 hours? Write the steps you used.</li>
+<li>Why might a computer give 0.30000000000000004 for 0.1 + 0.2?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do arithmetic operators and the order of operations work in code?</li>
+<li>How can a program&#39;s output look right and still be wrong?</li>
+<li>What test cases prove a calculation is correct?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>Operators:</strong> <code>+ - * /</code>, <code>//</code> (whole-number division), <code>%</code> (remainder, also called MOD), <code>**</code> (power). Python follows the usual order of operations; use parentheses to be clear.</li>
+<li><code>%</code> is handy: <code>125 % 60</code> is 5, so 125 minutes is 2 hours and 5 minutes (<code>125 // 60</code> is 2).</li>
+<li><strong>Rounding:</strong> <code>round(x, 2)</code>. Computers store some decimals approximately, so print rounded values.</li>
+<li><strong>Converting input:</strong> <code>float(input(&quot;Inches? &quot;))</code> turns typed text into a number. If the user types a word, the program crashes with a runtime error. You&#39;ll fix that in the Bug Bounty.</li>
+<li><strong>The exam&#39;s pseudocode</strong> writes remainder as <code>MOD</code> and assignment as an arrow (←). See the <a href="https://apcentral.collegeboard.org/pdf/ap-csp-student-task-directions.pdf" rel="noopener">official reference sheet</a> and compare with Python.</li>
+<li>Official help: <a href="https://docs.python.org/3/tutorial/introduction.html#numbers" rel="noopener">Python numbers</a>, <a href="https://docs.python.org/3/library/functions.html#round" rel="noopener">round()</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Meet your client (a teacher or a teammate playing one). List the 4 conversions they need, with the formula for each from a trustworthy source.</td>
+<td>Client approves the list</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write the <strong>test plan first</strong>: 2 tests per conversion, worked out by hand or with a calculator, including one awkward value (0, a decimal, a big number)</td>
+<td>8 or more tests</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Build: a menu that asks which conversion, then the value, then prints the answer with units</td>
+<td>Each conversion passes its tests</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Add one conversion that uses <code>//</code> and <code>%</code> (for example minutes to hours and minutes, or inches to feet and inches)</td>
+<td>Tests pass</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Client demo, fixes, Debrief</td>
+<td>Client signs off</td>
+</tr>
+</tbody></table>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>A menu with 4 or more conversions, chosen by typed number or name.</li>
+<li>At least one use each of <code>*</code> or <code>/</code>, <code>//</code> and <code>%</code>.</li>
+<li>Answers rounded sensibly, with units.</li>
+<li>A test table: input, expected output, actual output, pass or fail.</li>
+</ul>
+<h2 id="create-task-connection"><a class="anchor" href="#create-task-connection" aria-hidden="true" tabindex="-1">#</a>Create task connection</h2>
+<p>The Create task written response asks how you tested your program. Your test table is exactly that kind of evidence. Practice describing one test: the input, what you expected, and what it showed.</p>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your test table.</li>
+<li>Which test caught a real bug?</li>
+<li><strong>Impact:</strong> in 1999 a spacecraft was lost partly because two teams used different units. What does that say about testing and teamwork?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<p>Program, test table, client sign-off, Debrief.</p>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Correct math</td>
+<td>Wrong answers</td>
+<td>Some conversions wrong</td>
+<td>All conversions right and rounded</td>
+<td>Handles negative or zero input sensibly</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>No test plan</td>
+<td>Tests written after coding</td>
+<td>Test plan written first; 8+ tests run</td>
+<td>Tests caught and fixed a real bug</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Not consulted</td>
+<td>Consulted once</td>
+<td>List approved and demo signed off</td>
+<td>Client asked for a change and got it</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 1.3 (design and development), 1.4 (identifying and correcting errors), 3.3 (mathematical expressions); practices 2, 4. AP Classroom topic questions: 3.3.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>

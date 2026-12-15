@@ -5,17 +5,41 @@
   "curriculum": "https://parallax-labs.org/ai-edu/ap-csp-course/",
   "aiEd": "https://parallax-labs.org/ai-edu/",
   "velaCourse": null,
+  "unitsDir": "ced-2026/units",
+  "projects": [
+    "ced-2026/projects/create-task",
+    "projects/bot-builder"
+  ],
+  "pacing": "ced-2026/pacing.md",
+  "calendarEyebrow": "2026–27",
+  "handouts": [
+    "units/01-purposeful-apps/handouts/ai-use-log.md",
+    "units/02-selection-and-iteration/handouts/user-stories-and-test-plan.md",
+    "units/02-selection-and-iteration/handouts/reuse-and-attribution-guide.md",
+    "units/03-lists-and-procedures/handouts/library-checklist.md"
+  ],
   "lean": "--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);",
   "eyebrow": "Student site · Digital Technology pathway, course 1",
-  "lede": "Everything you need for AP Computer Science Principles in one place: units, labs, projects, handouts and tools. Build programs in Python, learn how AI really works, and make an AI app for real users.",
-  "facts": ["Course", "Grade band", "Length", "Programming language"],
+  "lede": "Everything you need for AP Computer Science Principles in one place: team projects for every unit, handouts, tools and the Create performance task. Learn Python, data, the Internet and the impact of computing by building real things for real users.",
+  "facts": [
+    "Course",
+    "Grade band",
+    "Length",
+    "Programming language"
+  ],
   "footerNote": "",
   "startCard": "AI ground rules and how we use AI in this course.",
   "startLede": "Read these in week 1. They apply to every lesson, lab and project.",
   "startToc": [],
   "start": [
-    { "heading": "AI ground rules", "file": "units/01-purposeful-apps/handouts/ai-ground-rules.md" },
-    { "heading": "How we use AI", "file": "course-guide/ai-in-this-course.md" }
+    {
+      "heading": "AI ground rules",
+      "file": "units/01-purposeful-apps/handouts/ai-ground-rules.md"
+    },
+    {
+      "heading": "How we use AI",
+      "file": "course-guide/ai-in-this-course.md"
+    }
   ],
   "handoutsCard": "AI-use log, test plans, checklists and data sets.",
   "tools": {
@@ -23,11 +47,35 @@
     "card": "Python, its documentation and the College Board pages.",
     "lede": "The software you use in this course, with official links only. Install software only on devices your teacher approves.",
     "links": [
-      ["Python", "https://www.python.org/downloads/", "Python documentation", "https://docs.python.org/3/"],
-      ["The Python tutorial", "https://docs.python.org/3/tutorial/", "", ""],
-      ["Pillow (images in Python)", "https://pillow.readthedocs.io/en/stable/", "Project site", "https://python-pillow.org/"],
-      ["AP Computer Science Principles (for students)", "https://apstudents.collegeboard.org/courses/ap-computer-science-principles", "", ""]
+      [
+        "Python",
+        "https://www.python.org/downloads/",
+        "Python documentation",
+        "https://docs.python.org/3/"
+      ],
+      [
+        "The Python tutorial",
+        "https://docs.python.org/3/tutorial/",
+        "",
+        ""
+      ],
+      [
+        "Pillow (images in Python)",
+        "https://pillow.readthedocs.io/en/stable/",
+        "Project site",
+        "https://python-pillow.org/"
+      ],
+      [
+        "AP Computer Science Principles (for students)",
+        "https://apstudents.collegeboard.org/courses/ap-computer-science-principles",
+        "",
+        ""
+      ]
     ]
   },
-  "apExam": {"file": "course-guide/ap-exam.md", "card": "Create task deadline, exam date, College Board links and how to get ready.", "lede": "The Create task deadline, exam date, College Board resources and how to get ready."}
+  "apExam": {
+    "file": "course-guide/ap-exam.md",
+    "card": "Create task deadline, exam date, College Board links and how to get ready.",
+    "lede": "The Create task deadline, exam date, College Board resources and how to get ready."
+  }
 }

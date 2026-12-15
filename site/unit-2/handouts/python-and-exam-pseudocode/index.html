@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python and the Exam Pseudocode · AP CSP</title>
+  <meta name="description" content="AP CSP: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-2/handouts/python-and-exam-pseudocode/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CSP">
+  <meta property="og:title" content="Python and the Exam Pseudocode · AP CSP">
+  <meta property="og:description" content="AP CSP: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa, #f472d0);}</style>
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP CSP home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP CSP</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Build It Together</a></p>
+  <ul><li><a href="/unit-1/team-launch/">Project · Team Launch</a></li><li><a href="/unit-1/story-machine/">Project · Story Machine</a></li><li><a href="/unit-1/converter-kiosk/">Project · Unit Converter Kiosk</a></li><li><a href="/unit-1/bug-bounty/">Project · Bug Bounty</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Programs That Decide</a></p>
+  <ul><li><a href="/unit-2/choose-your-path/">Project · Choose Your Path</a></li><li><a href="/unit-2/game-night/">Project · Game Night</a></li><li><a href="/unit-2/dice-lab/">Project · Dice Lab</a></li><li><a href="/unit-2/algorithm-showdown/">Project · Algorithm Showdown</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Lists, Procedures and Bigger Programs</a></p>
+  <ul><li><a href="/unit-3/playlist-manager/">Project · Playlist Manager</a></li><li><a href="/unit-3/search-race/">Project · Search Race</a></li><li><a href="/unit-3/bot-builder/">Project · Bot Builder</a></li><li><a href="/unit-3/team-toolkit/">Project · Team Toolkit</a></li><li><a href="/unit-3/impossible-requests/">Project · Impossible Requests</a></li><li><a href="/unit-3/mini-create/">Project · Mini Create</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Data: From Bits to Insight</a></p>
+  <ul><li><a href="/unit-4/pixel-painter/">Project · Pixel Painter</a></li><li><a href="/unit-4/squeeze-it/">Project · Squeeze It</a></li><li><a href="/unit-4/data-detectives/">Project · Data Detectives</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · How the Internet Works</a></p>
+  <ul><li><a href="/unit-5/packet-post-office/">Project · Packet Post Office</a></li><li><a href="/unit-5/break-the-network/">Project · Break the Network</a></li><li><a href="/unit-5/parallel-kitchen/">Project · Parallel Kitchen</a></li></ul>
+  <p class="side-head"><a href="/unit-6/">Unit 6 · Computing and Society</a></p>
+  <ul><li><a href="/unit-6/innovation-investigation/">Project · Innovation Investigation</a></li><li><a href="/unit-6/crowd-power/">Project · Crowd Power</a></li><li><a href="/unit-6/safe-computing-fair/">Project · Safe Computing Fair</a></li></ul>
+  <p class="side-head"><a href="/unit-7/">Unit 7 · Pathway Capstone</a></p>
+  <ul><li><a href="/unit-7/project/">Project · Ship It</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/create-task/">Create Performance Task</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-2/">Unit 2</a> · <a href="/handouts/">Handouts</a></p>
+        <h1>Python and the Exam Pseudocode</h1>
+        
+      </header>
+      <p class="no-print"><button class="button" type="button" data-print>Print this handout</button></p><article class="prose handout"><p>The AP exam doesn&#39;t use Python. It uses the College Board&#39;s own pseudocode, printed on the <strong>exam reference sheet</strong> that you get during the exam. Get the official sheet from the <a href="https://apcentral.collegeboard.org/pdf/ap-csp-student-task-directions.pdf" rel="noopener">AP CSP student handouts</a> (it&#39;s at the back) and keep it next to this page.</p>
+<p>This page doesn&#39;t copy the sheet. It lists the places where Python and the exam pseudocode <strong>behave differently</strong>, because that&#39;s where exam questions catch people.</p>
+<h2 id="watch-out-for-these"><a class="anchor" href="#watch-out-for-these" aria-hidden="true" tabindex="-1">#</a>Watch out for these</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>In Python</th>
+<th>What to check on the reference sheet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Assignment</td>
+<td><code>x = 5</code></td>
+<td>Assignment uses an arrow, and a single equals sign means &quot;is equal to&quot;</td>
+</tr>
+<tr>
+<td>Equal to</td>
+<td><code>==</code></td>
+<td>Equality is a single <code>=</code> in the pseudocode</td>
+</tr>
+<tr>
+<td>Remainder</td>
+<td><code>%</code></td>
+<td>Called <code>MOD</code></td>
+</tr>
+<tr>
+<td>Repeat a set number of times</td>
+<td><code>for i in range(n):</code></td>
+<td>A <code>REPEAT n TIMES</code> block</td>
+</tr>
+<tr>
+<td>Repeat until</td>
+<td><code>while not done:</code></td>
+<td><code>REPEAT UNTIL (condition)</code> stops when the condition becomes <strong>true</strong>, the opposite of a <code>while</code> loop</td>
+</tr>
+<tr>
+<td>List positions</td>
+<td>First item is <code>my_list[0]</code></td>
+<td>Lists start at index <strong>1</strong> on this exam</td>
+</tr>
+<tr>
+<td>Random numbers</td>
+<td><code>random.randint(1, 6)</code></td>
+<td>A <code>RANDOM(a, b)</code> procedure that includes both ends</td>
+</tr>
+<tr>
+<td>Logical operators</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+<td>Written in capitals</td>
+</tr>
+<tr>
+<td>Procedures</td>
+<td><code>def name(param):</code></td>
+<td>A <code>PROCEDURE</code> block; <code>RETURN</code> sends a value back</td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code>print()</code></td>
+<td><code>DISPLAY</code></td>
+</tr>
+</tbody></table>
+<h2 id="practice"><a class="anchor" href="#practice" aria-hidden="true" tabindex="-1">#</a>Practice</h2>
+<ol>
+<li>Rewrite one loop from Game Night as a <code>REPEAT UNTIL</code> loop. Is the condition the same or the opposite?</li>
+<li>A list holds 5 names. Which index is the last name in Python? On the exam?</li>
+<li>Do the AP Classroom topic questions for the topic you just finished. They use this pseudocode.</li>
+</ol>
+<blockquote>
+<p>Next year (2027–28) the College Board is redesigning the course and its pseudocode. This page is for the May 2027 exam.</p>
+</blockquote>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project.</p>
+  </footer>
+</body>
+</html>
