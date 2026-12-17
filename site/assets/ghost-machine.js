@@ -12,6 +12,7 @@
 //     shape: "face",                             // "face", "none" (lines + glitch only) or function (u, v, m) -> depth 0..0.7
 //     maps: null,                                // or depth images [calm, scream] (white near, black far); they replace shape
 //     sequence: null,                            // or a depth film strip { src, frames, use }: frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
+//     depth: 0.32,                               // how far a depth map lifts the lines (sequence/maps)
 //     every: null,                               // seconds between shows for trigger "loop" (default 14, or 22 with a sequence)
 //     size: 0.42,                                // shape half-height as a share of the screen height
 //     eyes: [],                                  // optional glowing points on the shape, e.g. [[-0.29, -0.13], [0.29, -0.13]]
@@ -70,6 +71,7 @@
     var host = o.host;
     if (!host || !window.HTMLCanvasElement || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return NOOP;
     var mode = o.mode === "dots" ? "dots" : "lines";
+    var MAPZ = o.depth || 0.32, shakeCols = 0;
     var maps = o.maps || null, mapData = [], seq = o.sequence || null, seqCache = [], seqK = -1;               // depth maps: [calm, scream] image URLs, white = near, black = far
     var shape = typeof o.shape === "function" ? o.shape : o.shape === "none" ? function () { return 0; } : faceDepth;
     function mapDepth(k) {                                  // sample a loaded depth map, fitted to the shape box
@@ -77,7 +79,7 @@
       return function (u, v) {
         var x = Math.round((u / (2 * d.ar) + 0.5) * (d.w - 1)), y = Math.round((v / 2 + 0.5) * (d.h - 1));
         if (x < 0 || y < 0 || x >= d.w || y >= d.h) return 0;
-        return d.px[y * d.w + x] * 0.32;
+        return d.px[y * d.w + x] * MAPZ;
       };
     }
     var eyes = o.eyes || [];
@@ -94,7 +96,7 @@
     host.appendChild(c);
     var g = c.getContext("2d"), W, H, R, S, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var COLS, ROWS, Z, SH, Z0, Z1, SH0, SH1, lastM = -1, vis = true, alive = true;
-    var tl = -1, jit = [], TL_END = seq ? 13.6 : 6.8, LOOP = o.every || (seq ? 22 : 14), loopT = LOOP - 3;   // tl < 0 = idle; first show 3 s after load
+    var tl = -1, jit = [], TL_END = seq ? 11.5 : 6.8, LOOP = o.every || (seq ? 20 : 14), loopT = LOOP - 3;   // tl < 0 = idle; first show 3 s after load
 
     function build() {
       W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -181,12 +183,14 @@
       if (tl >= 0) { tl += dt; if (tl > TL_END) tl = -1; }
       var T = tl < 0 ? -1 : tl, gl = T > 0 && T < 0.4 ? Math.sin(Math.PI * T / 0.4) : 0, LP, E, M = 0;
       if (seq) {
-        // glitch burst 0-0.4 s | lines brighten 0.3-1.8 | calm face rises 1.8-4.3 | scream builds 4.3-6.8 | held to 7.8
-        // | back to calm 7.8-10.3 | held to 11 | face sinks flat 11-12.2 | lines fade back to rest 12.2-13.6
-        LP = T < 0 ? 0 : T < 12.2 ? ease((T - 0.3) / 1.5) : 1 - ease((T - 12.2) / 1.4);
-        E = T < 0 ? 0 : T < 11 ? ease((T - 1.8) / 2.5) : 1 - ease((T - 11) / 1.2);
+        // glitch burst 0-0.4 s | lines brighten 0.3-1.8 | calm face rises 1.8-4.3 | scream builds 4.3-6.8
+        // | peak 6.8-7.6, the head shakes | quickly back to calm 7.6-8.4 | held to 8.9 | sinks flat 8.9-10.1 | lines fade 10.1-11.5
+        LP = T < 0 ? 0 : T < 10.1 ? ease((T - 0.3) / 1.5) : 1 - ease((T - 10.1) / 1.4);
+        E = T < 0 ? 0 : T < 8.9 ? ease((T - 1.8) / 2.5) : 1 - ease((T - 8.9) / 1.2);
+        var shk = T > 6.2 && T < 7.9 ? Math.sin(Math.PI * (T - 6.2) / 1.7) : 0;   // shake fades in and out around the peak
+        shakeCols = Math.round(shk * (Math.sin(T * 38) * 2.2 + Math.sin(T * 61) * 1.2) * COLS / 160);
         if (mapData.length) {
-          var use = seq.use || mapData.length, ph = T < 4.3 ? 0 : T < 6.8 ? (T - 4.3) / 2.5 : T < 7.8 ? 1 : T < 10.3 ? 1 - (T - 7.8) / 2.5 : 0;
+          var use = seq.use || mapData.length, ph = T < 4.3 ? 0 : T < 6.8 ? (T - 4.3) / 2.5 : T < 7.6 ? 1 : T < 8.4 ? 1 - (T - 7.6) / 0.8 : 0;
           var kk = Math.round(ease(ph) * (use - 1));
           if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
           if (T < 0) for (var pre = 0; pre < use; pre++) if (!seqCache[pre]) { seqField(pre); break; }   // warm the cache while idle
@@ -240,9 +244,9 @@
           var P0 = null, P1 = null, stops = [];
           g.beginPath();
           for (i = 0; i < COLS; i++) {
-            var z = Z[r * COLS + i], P = proj(R.x + (R.w * i) / (COLS - 1) + dj, py, z);
+            var si = Math.max(0, Math.min(COLS - 1, i - shakeCols)), z = Z[r * COLS + si], P = proj(R.x + (R.w * i) / (COLS - 1) + dj, py, z);
             if (i === 0) { g.moveTo(P[0], P[1]); P0 = P; } else g.lineTo(P[0], P[1]);
-            if (i % 3 === 0 || i === COLS - 1) stops.push([P[0], i / (COLS - 1), z, SH[r * COLS + i]]);
+            if (i % 3 === 0 || i === COLS - 1) stops.push([P[0], i / (COLS - 1), z, SH[r * COLS + si]]);
             P1 = P;
           }
           var grad = g.createLinearGradient(P0[0], 0, P1[0], 0), span = P1[0] - P0[0] || 1, lastT = 0;
@@ -273,7 +277,7 @@
     }
     requestAnimationFrame(frame);
     return {
-      show: function () { if (tl < 0) tl = 0; }, hide: function () { var cut = seq ? 11 : 5.2; if (tl >= 0 && tl < cut) tl = cut; },
+      show: function () { if (tl < 0) tl = 0; }, hide: function () { var cut = seq ? 8.9 : 5.2; if (tl >= 0 && tl < cut) tl = cut; },
       destroy: function () { alive = false; window.removeEventListener("resize", build); if (io) io.disconnect(); host.style.removeProperty("--ghost"); c.remove(); }
     };
   };
