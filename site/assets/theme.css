@@ -84,3 +84,9 @@
 
 @media (prefers-reduced-motion: reduce) { .theme-csp .divider .d-a::before, .theme-csp .divider .packet, .theme-csp .divider .d-b, .theme-csp .divider .d-c, .theme-csp .page-head h1::after { animation: none; } }
 @media print { .csp-net, .csp-ring, .csp-done-btn, .csp-bot-fab, .csp-bot { display: none !important; } .theme-csp { background: none; } }
+
+/* TEMPORARY gradient trials (remove once a gradient is picked) */
+.grad-trials { padding: 2rem 1.5rem; display: grid; gap: 2rem; background: #08080f; border-bottom: 1px solid var(--line); }
+.grad-trial { display: grid; grid-template-columns: 11rem 1fr 22rem; align-items: center; gap: 1rem; font: 600 0.78rem var(--font-mono); color: #c9c9d6; }
+.grad-trial .bar { height: 3px; border-radius: 2px; }
+.grad-trial .hex { opacity: 0.7; font-weight: 400; }
