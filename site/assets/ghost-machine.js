@@ -11,7 +11,8 @@
 //     mode: "lines",                             // "lines" (scan lines) or "dots" (point grid)
 //     shape: "face",                             // "face", "none" (lines + glitch only) or function (u, v, m) -> depth 0..0.7
 //     maps: null,                                // or depth images [calm, scream] (white near, black far); they replace shape
-//     sequence: null,                            // or a depth film strip { src, frames, use, start, dur }: frames stacked vertically, played from start (s) over dur (s)
+//     sequence: null,                            // or a depth film strip { src, frames, use }: frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
+//     every: null,                               // seconds between shows for trigger "loop" (default 14, or 22 with a sequence)
 //     size: 0.42,                                // shape half-height as a share of the screen height
 //     eyes: [],                                  // optional glowing points on the shape, e.g. [[-0.29, -0.13], [0.29, -0.13]]
 //     colors: ["#22d3ee", "#6366f1", "#e0fbff"], // line color left, right, eye glow
@@ -93,7 +94,7 @@
     host.appendChild(c);
     var g = c.getContext("2d"), W, H, R, S, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var COLS, ROWS, Z, SH, Z0, Z1, SH0, SH1, lastM = -1, vis = true, alive = true;
-    var tl = -1, loopT = 11, jit = [], TL_END = 6.8;   // tl < 0 = idle
+    var tl = -1, jit = [], TL_END = seq ? 13.6 : 6.8, LOOP = o.every || (seq ? 22 : 14), loopT = LOOP - 3;   // tl < 0 = idle; first show 3 s after load
 
     function build() {
       W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -176,24 +177,30 @@
       requestAnimationFrame(frame);
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!vis || document.hidden) return;
-      if (trigger === "loop") { loopT += dt; if (loopT > 14) { loopT = 0; if (tl < 0) tl = 0; } }   // a show every 14 s
+      if (trigger === "loop") { loopT += dt; if (loopT > LOOP) { loopT = 0; if (tl < 0) tl = 0; } }   // a show every LOOP s
       if (tl >= 0) { tl += dt; if (tl > TL_END) tl = -1; }
-      var T = tl < 0 ? -1 : tl;
-      // glitch burst 0-0.4 s | lines brighten 0.3-1.6 | face rises 1.6-3.8 | scream 3.8-4.3, held with a shudder to 5.2
-      // | snaps flat 5.2-5.45 | lines fade back to rest 5.45-6.8
-      var gl = T > 0 && T < 0.4 ? Math.sin(Math.PI * T / 0.4) : 0;
-      var LP = T < 0 ? 0 : T < 5.45 ? ease((T - 0.3) / 1.3) : 1 - ease((T - 5.45) / 1.35);
-      var E = T < 0 ? 0 : T < 5.2 ? ease((T - 1.6) / 2.2) : 1 - Math.min(1, (T - 5.2) / 0.25);
-      var M = scream && T >= 3.8 ? ease((T - 3.8) / 0.5) : 0;
-      if (M > 0 && T < 5.2) E *= 1 + Math.sin(T * 90) * 0.035 * M;   // shudder
-      var fade = LP;
-      if (seq && mapData.length) {
-        var n2 = mapData.length, use = seq.use || n2;
-        var kk = T < 0 ? 0 : Math.round(Math.max(0, Math.min(1, (T - (seq.start || 3.2)) / (seq.dur || 1.8))) * (use - 1));
-        if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
-        if (T < 0) for (var pre = 0; pre < use; pre++) if (!seqCache[pre]) { seqField(pre); break; }   // warm the cache while idle
+      var T = tl < 0 ? -1 : tl, gl = T > 0 && T < 0.4 ? Math.sin(Math.PI * T / 0.4) : 0, LP, E, M = 0;
+      if (seq) {
+        // glitch burst 0-0.4 s | lines brighten 0.3-1.8 | calm face rises 1.8-4.3 | scream builds 4.3-6.8 | held to 7.8
+        // | back to calm 7.8-10.3 | held to 11 | face sinks flat 11-12.2 | lines fade back to rest 12.2-13.6
+        LP = T < 0 ? 0 : T < 12.2 ? ease((T - 0.3) / 1.5) : 1 - ease((T - 12.2) / 1.4);
+        E = T < 0 ? 0 : T < 11 ? ease((T - 1.8) / 2.5) : 1 - ease((T - 11) / 1.2);
+        if (mapData.length) {
+          var use = seq.use || mapData.length, ph = T < 4.3 ? 0 : T < 6.8 ? (T - 4.3) / 2.5 : T < 7.8 ? 1 : T < 10.3 ? 1 - (T - 7.8) / 2.5 : 0;
+          var kk = Math.round(ease(ph) * (use - 1));
+          if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
+          if (T < 0) for (var pre = 0; pre < use; pre++) if (!seqCache[pre]) { seqField(pre); break; }   // warm the cache while idle
+        }
+      } else {
+        // glitch burst 0-0.4 s | lines brighten 0.3-1.6 | face rises 1.6-3.8 | scream 3.8-4.3, held with a shudder to 5.2
+        // | snaps flat 5.2-5.45 | lines fade back to rest 5.45-6.8
+        LP = T < 0 ? 0 : T < 5.45 ? ease((T - 0.3) / 1.3) : 1 - ease((T - 5.45) / 1.35);
+        E = T < 0 ? 0 : T < 5.2 ? ease((T - 1.6) / 2.2) : 1 - Math.min(1, (T - 5.2) / 0.25);
+        M = scream && T >= 3.8 ? ease((T - 3.8) / 0.5) : 0;
+        if (M > 0 && T < 5.2) E *= 1 + Math.sin(T * 90) * 0.035 * M;   // shudder
+        if (M !== lastM) { var qm = Math.round(M * 20) / 20; if (qm !== lastM) { lastM = qm; for (var zi = 0; zi < Z.length; zi++) { Z[zi] = Z0[zi] + (Z1[zi] - Z0[zi]) * qm; SH[zi] = SH0[zi] + (SH1[zi] - SH0[zi]) * qm; } } }
       }
-      if (M !== lastM) { var qm = Math.round(M * 20) / 20; if (qm !== lastM) { lastM = qm; for (var zi = 0; zi < Z.length; zi++) { Z[zi] = Z0[zi] + (Z1[zi] - Z0[zi]) * qm; SH[zi] = SH0[zi] + (SH1[zi] - SH0[zi]) * qm; } } }
+      var fade = LP;
       if (gl > 0.15) host.setAttribute("data-ghost", "glitch"); else host.removeAttribute("data-ghost");
       host.style.setProperty("--ghost", Math.min(1, LP * 0.7 + E * 0.3).toFixed(3));
       g.clearRect(0, 0, W, H);
@@ -266,7 +273,7 @@
     }
     requestAnimationFrame(frame);
     return {
-      show: function () { if (tl < 0) tl = 0; }, hide: function () { if (tl >= 0 && tl < 5.2) tl = 5.2; },
+      show: function () { if (tl < 0) tl = 0; }, hide: function () { var cut = seq ? 11 : 5.2; if (tl >= 0 && tl < cut) tl = cut; },
       destroy: function () { alive = false; window.removeEventListener("resize", build); if (io) io.disconnect(); host.style.removeProperty("--ghost"); c.remove(); }
     };
   };

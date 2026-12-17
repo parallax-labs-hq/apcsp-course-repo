@@ -22,7 +22,7 @@
         layer: "over",
         rect: function (w, h, el) { var bar = el.querySelector(".panel-bar"), top = bar ? bar.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
         mode: /ghost=dots/.test(location.search) ? "dots" : "lines",
-        sequence: { src: "/assets/art/ghost-scream-seq.webp", frames: 25, use: 15, start: 3.2, dur: 1.8 }, // depth film strip from parallax's calm-to-scream video
+        sequence: { src: "/assets/art/ghost-scream-seq.webp", frames: 25, use: 10 }, // depth film strip from parallax's calm-to-scream video
         colors: ["#00d4f0", "#5b4cff", "#e0fbff"],
         size: 0.44,
         lines: 4,
