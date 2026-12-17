@@ -16,7 +16,9 @@
   if (monitor && !reduce) {
     var gmScript = document.createElement("script");
     gmScript.src = "/assets/ghost-machine.js";
-    gmScript.onload = function () {
+    var lab = /[?&]ghostlab/.test(location.search);   // ?ghostlab = parallax's review page: 16 numbered ghost versions, one after another
+    if (lab) gmScript.addEventListener("load", function () { var ls = document.createElement("script"); ls.src = "/assets/ghost-lab.js"; document.head.appendChild(ls); });
+    else gmScript.onload = function () {
       window.PxGhostMachine({
         host: monitor,
         layer: "over",

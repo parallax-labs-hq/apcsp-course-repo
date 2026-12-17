@@ -14,3 +14,4 @@ The site uses the edited copies in `site-src/assets/art/`.
 | originals/ghost-face-calm.png | site-src/assets/art/ghost-calm.webp (depth map for the Course monitor ghost: MiDaS small depth + head dome + shading detail, 512x512 grayscale) |
 | originals/ghost-face-scream.png | site-src/assets/art/ghost-scream.webp (same recipe, aligned to the calm head by width and top; mouth forced recessed) |
 | originals/ghost-face-morph.mp4 | site-src/assets/art/ghost-scream-seq.webp (25 depth frames, every 5th video frame, 256x256 each stacked vertically; same depth recipe; the site plays frames 0-14). Replaces ghost-calm/ghost-scream.webp |
+| originals/ghost-face-clip-1.mp4 .. ghost-face-clip-4.mp4 | site-src/assets/art/ghost-lab-01..16.webp (review versions for ?ghostlab: 192x192 depth frames from all five clips mixed, mouth smoothed into a slime sag with no tongue or teeth; recipe ghost-lab-*.py in project files website/course-art/). Temporary until one is picked |
