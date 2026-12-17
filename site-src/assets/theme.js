@@ -1,4 +1,4 @@
-// AP CSP theme: ghost-autocomplete hero, project progress rings and CSP-bot (a rule-based helper).
+// AP CSP theme: ghost-in-the-machine hero, project progress rings and CSP-bot (a rule-based helper).
 // Only this course loads this file. Everything here is extra: the site works without it.
 (function () {
   var body = document.body;
@@ -9,72 +9,24 @@
   function load() { return pages ? Promise.resolve(pages) : fetch("/assets/search.json").then(function (r) { return r.json(); }).then(function (d) { pages = d; return d; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // ---------- Ghost autocomplete over the hero: Python types itself, an AI-style helper suggests ----------
-  // Each line: [typed, ghost suggestion, "a" accept (Tab) | "r" reject (Esc, then retype), replacement]
-  var SNIPPETS = [
-    [["def average(scores):"], ["    total = ", "0", "a"], ["    for s in ", "scores:", "a"], ["        ", "total += s", "a"], ["    return total / ", "100", "r", "len(scores)"]],
-    [["greetings = [\"hi\", \"hello\", \"hey\"]"], ["def is_greeting(word):"], ["    if word.lower() in ", "greetings:", "a"], ["        return ", "True", "a"], ["    return ", "None", "r", "False"]],
-    [["import random"], ["sixes = 0"], ["for i in range(", "100):", "a"], ["    if random.randint(1, 6) == ", "1:", "r", "6:"], ["        sixes += ", "1", "a"], ["print(", "sixes / 100)", "a"]],
-    [["def next_word(word, pairs):"], ["    best = ", "None", "a"], ["    for pair in pairs:"], ["        if pair[0] == ", "pair[1]:", "r", "word:"], ["            best = ", "pair[1]", "a"], ["    return best"]]
-  ];
   var hero = document.querySelector(".hero");
-  if (hero && !reduce) {
-    var box = document.createElement("div");
-    box.className = "csp-ghost"; box.setAttribute("aria-hidden", "true");
-    box.innerHTML = '<pre class="csp-ghost-code"></pre><span class="csp-ghost-key"></span>';
-    var shade = hero.querySelector(".hero-shade");
-    hero.insertBefore(box, shade ? shade.nextSibling : hero.firstChild);
-    var pre = box.firstChild, key = box.lastChild;
-    var KW = /\b(def|return|for|in|if|import|True|False|None|print|range|len)\b/g;
-    function hl(t) { return esc(t).replace(/(&quot;[^&]*&quot;)/g, '<i class="s">$1</i>').replace(KW, '<b>$1</b>').replace(/\b(\d+)\b/g, '<i class="n">$1</i>'); }
-    var done2 = [], cur = "", ghost = "", gstate = "", sn = 0;
-    function paint() {
-      pre.innerHTML = done2.map(hl).join("\n") + (done2.length ? "\n" : "") + hl(cur) + '<span class="caret"></span>' + (ghost ? '<span class="ghost ' + gstate + '">' + esc(ghost) + "</span>" : "");
-    }
-    function flash(label, cls) { key.textContent = label; key.className = "csp-ghost-key on " + cls; setTimeout(function () { key.className = "csp-ghost-key"; }, 700); }
-    var visible = true;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
-    function wait(ms) { return new Promise(function (r) { (function tick() { if (!visible || document.hidden) return setTimeout(tick, 400); setTimeout(r, ms); })(); }); }
-    function type(text) {
-      var i = 0;
-      return new Promise(function (r) { (function step() { if (i >= text.length) return r(); cur += text[i++]; paint(); wait(45 + Math.random() * 70).then(step); })(); });
-    }
-    function line(L) {
-      return type(L[0]).then(function () {
-        if (!L[1]) return;
-        return wait(350).then(function () { ghost = L[1]; gstate = ""; paint(); return wait(1100); }).then(function () {
-          if (L[2] === "a") { flash("Tab \u21E5 accept", "ok"); gstate = "take"; paint(); return wait(250).then(function () { cur += ghost; ghost = ""; paint(); }); }
-          flash("Esc \u2715 reject", "no"); gstate = "drop"; paint();
-          return wait(450).then(function () { ghost = ""; paint(); return wait(300); }).then(function () { return type(L[3]); });
-        });
-      }).then(function () { return wait(250); }).then(function () { done2.push(cur); cur = ""; paint(); });
-    }
-    function run() {
-      var S = SNIPPETS[sn % SNIPPETS.length]; sn++;
-      done2 = []; cur = ""; ghost = ""; box.classList.remove("out"); paint();
-      return S.reduce(function (p, L) { return p.then(function () { return line(L); }); }, wait(600))
-        .then(function () { return wait(3200); }).then(function () { box.classList.add("out"); return wait(900); }).then(run);
-    }
-    run();
-  }
 
-  // ---------- Ghost in the machine: scan lines warp into an abstract machine face (ghost-machine.js, reusable) ----------
-  if (hero && !reduce) {
+  // ---------- Ghost in the machine: the course monitor's scan lines stretch like plastic as a face pushes through (ghost-machine.js, reusable) ----------
+  var monitor = hero && hero.querySelector(".console");
+  if (monitor && !reduce) {
     var gmScript = document.createElement("script");
     gmScript.src = "/assets/ghost-machine.js";
     gmScript.onload = function () {
       window.PxGhostMachine({
-        host: hero,
-        before: hero.querySelector(".hero-grid"),
+        host: monitor,
+        layer: "over",
+        rect: function (w, h, el) { var bar = el.querySelector(".panel-bar"), top = bar ? bar.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
         mode: /ghost=dots/.test(location.search) ? "dots" : "lines",
-        colors: ["#22d3ee", "#6366f1", "#e0fbff"],
+        colors: ["#00d4f0", "#5b4cff", "#e0fbff"],
+        size: 0.4,
+        lines: 4,
         intensity: 1,
-        trigger: "loop",
-        place: function (w, h, el) {
-          var hb = el.getBoundingClientRect(), mon = el.querySelector(".console"), t = el.querySelector(".hero-title-art img");
-          if (w > 1100 && mon && t) { var mb = mon.getBoundingClientRect(), tb = t.getBoundingClientRect(); return { x: (tb.right + mb.left) / 2 - hb.left, y: mb.top + mb.height * 0.42 - hb.top, s: Math.min(mb.height * 0.42, 210) }; }
-          return { x: w * 0.72, y: h * 0.32, s: Math.min(h * 0.24, 150) };
-        }
+        trigger: "loop"
       });
     };
     document.head.appendChild(gmScript);
@@ -184,25 +136,4 @@
   chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) ask(b.textContent); });
   panel.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); input.value = ""; ask(q); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); } });
-})();
-
-// ---------- TEMPORARY gradient trials (parallax 2026-12-17): saturation pass ----------
-// Line 1 = what the site uses now; line 2 = the saturated version. Remove once one is picked.
-(function () {
-  var top = document.querySelector(".top");
-  if (!top) return;
-  var TRIALS = [
-    ["now", "#22d3ee", "#38bdf8 50%", "#6366f1"],
-    ["saturated", "#00d4f0", "#1aa8ff 50%", "#5b4cff"]
-  ];
-  var pct = function (s, i, n) { return /%/.test(s) ? s : s + " (" + (i === 0 ? 0 : i === n - 1 ? 100 : 50) + "%)"; };
-  var box = document.createElement("div");
-  box.style.cssText = "padding:2rem 1.5rem;display:grid;gap:2rem;background:#08080f;border-bottom:1px solid var(--line)";
-  box.innerHTML = TRIALS.map(function (t, i) {
-    var s = t.slice(1);
-    var g = "linear-gradient(90deg, " + s.join(", ") + ")";
-    var label = s.map(function (x, j) { return pct(x, j, s.length).replace(/ (\d+%)$/, " ($1)").replace(/\(\((\d+%)\)\)/, "($1)"); }).join(" &rarr; ");
-    return '<div style="display:grid;grid-template-columns:11rem 1fr 26rem;align-items:center;gap:1rem;font:600 0.78rem var(--font-mono);color:#c9c9d6"><span>' + (i + 1) + " (" + t[0] + ')</span><span style="height:3px;border-radius:2px;background:' + g + '"></span><span style="opacity:.7;font-weight:400">' + label + "</span></div>";
-  }).join("");
-  top.parentNode.insertBefore(box, top.nextSibling);
 })();

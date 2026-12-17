@@ -19,7 +19,7 @@
     "units/03-lists-and-procedures/handouts/library-checklist.md"
   ],
   "theme": "csp",
-  "lean": "--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #22d3ee, #38bdf8 50%, #6366f1);",
+  "lean": "--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);",
   "icons": {"tools": "terminal", "labs": "terminal"},
   "eyebrow": "Student site · Digital Technology pathway, course 1",
   "lede": "Everything you need for AP CS Principles in one place: team projects for every unit, handouts, tools and the Create performance task. Learn Python, data, the Internet and the impact of computing by building real things for real users.",

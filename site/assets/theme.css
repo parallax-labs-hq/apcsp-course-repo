@@ -35,23 +35,8 @@
 @keyframes csp-signal { 0% { left: 4px; opacity: 0; } 4% { opacity: 1; } 75% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
 
 /* Neural network over the hero (theme.js). */
-/* Hero: ghost autocomplete. Python types itself; a dim AI-style suggestion runs ahead of the caret, then is accepted (Tab) or rejected (Esc). */
-.csp-ghost { position: absolute; z-index: -1; top: 0.8rem; left: 1.5rem; width: min(56%, 52rem); height: 7rem; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; pointer-events: none; transition: opacity 0.8s; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%); mask-image: linear-gradient(to bottom, transparent, #000 40%); }
-.csp-ghost.out { opacity: 0; }
-.csp-ghost-code { margin: 0; padding: 0; background: none; border: 0; font: 500 0.85rem/1.6 var(--font-mono); color: rgba(207, 250, 254, 0.62); white-space: pre; overflow: hidden; text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.9); }
-.csp-ghost-code b { font-weight: 600; color: rgba(34, 211, 238, 0.85); }
-.csp-ghost-code .s { font-style: normal; color: rgba(129, 140, 248, 0.85); }
-.csp-ghost-code .n { font-style: normal; color: rgba(56, 189, 248, 0.85); }
-.csp-ghost-code .ghost { color: rgba(148, 163, 184, 0.45); font-style: italic; transition: color 0.25s, opacity 0.4s; }
-.csp-ghost-code .ghost.take { color: rgba(103, 232, 249, 0.95); text-shadow: 0 0 10px rgba(34, 211, 238, 0.8); }
-.csp-ghost-code .ghost.drop { color: rgba(244, 114, 182, 0.55); text-decoration: line-through; opacity: 0.4; }
-.csp-ghost-code .caret { display: inline-block; width: 0.55em; height: 1.1em; margin-bottom: -0.2em; background: rgba(34, 211, 238, 0.75); animation: csp-blink 1s steps(1) infinite; }
-.csp-ghost-key { position: absolute; right: 0; bottom: 0.2rem; font: 600 0.7rem var(--font-mono); letter-spacing: 0.06em; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid transparent; opacity: 0; transition: opacity 0.2s; }
-.csp-ghost-key.on { opacity: 1; }
-.csp-ghost-key.ok { color: #cffafe; border-color: rgba(34, 211, 238, 0.7); background: rgba(34, 211, 238, 0.15); box-shadow: 0 0 14px rgba(34, 211, 238, 0.45); }
-.csp-ghost-key.no { color: #c7d2fe; border-color: rgba(99, 102, 241, 0.7); background: rgba(99, 102, 241, 0.15); }
-@media (max-width: 1100px) { .csp-ghost { width: 90%; opacity: 0.6; } }
-@media (max-width: 700px) { .csp-ghost, .px-ghost-machine { display: none; } }
+.theme-csp .hero .console .panel-body { opacity: calc(1 - var(--ghost, 0) * 0.9); transition: opacity 0.2s; }
+@media (max-width: 700px) { .px-ghost-machine { display: none; } .theme-csp .hero .console .panel-body { opacity: 1; } }
 
 /* Cards: a soft lift with a cyan glow. */
 .theme-csp .unit, .theme-csp .card { border-radius: 12px; overflow: hidden; }
@@ -99,4 +84,4 @@
 .csp-bot form button { border: 0; border-radius: 999px; padding: 0 1rem; background: var(--lean); color: #03202a; font: 700 0.9rem var(--font-display); cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { .theme-csp .divider .d-a::before, .theme-csp .divider .packet, .theme-csp .divider .d-b, .theme-csp .divider .d-c, .theme-csp .page-head h1::after { animation: none; } }
-@media print { .csp-ghost, .px-ghost-machine, .csp-ring, .csp-done-btn, .csp-bot-fab, .csp-bot { display: none !important; } .theme-csp { background: none; } }
+@media print { .px-ghost-machine, .csp-ring, .csp-done-btn, .csp-bot-fab, .csp-bot { display: none !important; } .theme-csp { background: none; } }
