@@ -175,25 +175,3 @@
   panel.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); input.value = ""; ask(q); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); } });
 })();
-
-// ---------- TEMPORARY gradient trials (parallax 2026-12-17): six numbered lines under the navbar ----------
-// Line 1 = what the site uses now; lines 2-6 = candidates. Remove once a gradient is picked.
-(function () {
-  var top = document.querySelector(".top");
-  if (!top) return;
-  var TRIALS = [
-    ["#22d3ee", "#3b82f6"],
-    ["#67e8f9", "#22d3ee 50%", "#38bdf8"],
-    ["#22d3ee", "#38bdf8 50%", "#6366f1"],
-    ["#2dd4bf", "#22d3ee 45%", "#3b82f6"],
-    ["#22d3ee", "#0ea5e9 60%", "#60a5fa"],
-    ["#06b6d4", "#22d3ee 40%", "#818cf8"]
-  ];
-  var box = document.createElement("div");
-  box.className = "grad-trials";
-  box.innerHTML = TRIALS.map(function (s, i) {
-    var g = "linear-gradient(90deg, " + s.join(", ") + ")";
-    return '<div class="grad-trial"><span class="n">' + (i + 1) + (i === 0 ? " (site now)" : "") + '</span><span class="bar" style="background:' + g + '"></span><span class="hex">' + s.join(" &rarr; ") + "</span></div>";
-  }).join("");
-  top.parentNode.insertBefore(box, top.nextSibling);
-})();
