@@ -27,6 +27,7 @@
         colors: ["#00d4f0", "#5b4cff", "#e0fbff"],
         size: 0.44,
         lines: 4,
+        grid: /lines=h/.test(location.search) ? 0 : 9,   // mesh (vertical + horizontal); ?lines=h previews horizontal only
         intensity: 1,
         trigger: "loop"
       });

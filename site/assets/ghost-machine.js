@@ -12,6 +12,7 @@
 //     shape: "face",                             // "face", "none" (lines + glitch only) or function (u, v, m) -> depth 0..0.7
 //     maps: null,                                // or depth images [calm, scream] (white near, black far); they replace shape
 //     sequence: null,                            // or a depth film strip { src, frames, use }: frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
+//     grid: 0,                                   // px between vertical lines for a mesh look (0 = horizontal only)
 //     depth: 0.32,                               // how far a depth map lifts the lines (sequence/maps)
 //     every: null,                               // seconds between shows for trigger "loop" (default 14, or 22 with a sequence)
 //     size: 0.42,                                // shape half-height as a share of the screen height
@@ -71,7 +72,7 @@
     var host = o.host;
     if (!host || !window.HTMLCanvasElement || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return NOOP;
     var mode = o.mode === "dots" ? "dots" : "lines";
-    var MAPZ = o.depth || 0.32, shakeCols = 0;
+    var MAPZ = o.depth || 0.32, shakeCols = 0, GRID = o.grid || 0;   // grid: px between vertical lines (0 = horizontal lines only)
     var maps = o.maps || null, mapData = [], seq = o.sequence || null, seqCache = [], seqK = -1;               // depth maps: [calm, scream] image URLs, white = near, black = far
     var shape = typeof o.shape === "function" ? o.shape : o.shape === "none" ? function () { return 0; } : faceDepth;
     function mapDepth(k) {                                  // sample a loaded depth map, fitted to the shape box
@@ -226,6 +227,10 @@
           var ry = Math.round(R.y + (R.h * rr0) / (ROWS - 1)) + 0.5;
           g.globalAlpha = ra; g.beginPath(); g.moveTo(R.x, ry); g.lineTo(R.x + R.w, ry); g.stroke();
         }
+        if (GRID) for (var vx = R.x + GRID / 2; vx < R.x + R.w; vx += GRID) {
+          var va = REST * (1 - LP); if (va <= 0.002) break;
+          g.globalAlpha = va; g.beginPath(); g.moveTo(Math.round(vx) + 0.5, R.y); g.lineTo(Math.round(vx) + 0.5, R.y + R.h); g.stroke();
+        }
         g.globalAlpha = 1;
       }
       if (fade < 0.01) return;
@@ -264,6 +269,23 @@
             var ad = rowA * (base + E * K * (zd > 0.01 ? 0.12 + SH[r * COLS + i] * 0.75 : 0)), rad = 1 + zd * E * 2;
             g.fillStyle = "rgba(" + md.join(",") + "," + Math.min(1, ad).toFixed(3) + ")"; g.fillRect(Q[0] - rad / 2, Q[1] - rad / 2, rad, rad);
           }
+        }
+      }
+      if (GRID && mode === "lines") {                          // vertical lines: same lift, so the face reads as a mesh
+        for (var vx2 = R.x + GRID / 2; vx2 < R.x + R.w; vx2 += GRID) {
+          var ci = Math.max(0, Math.min(COLS - 1, Math.round(((vx2 - R.x) / R.w) * (COLS - 1)))), cs = Math.max(0, Math.min(COLS - 1, ci - shakeCols));
+          var tcol = ci / (COLS - 1), mcol = [0, 1, 2].map(function (j) { return Math.round(col[0][j] + (col[1][j] - col[0][j]) * tcol); }).join(",");
+          var vg = g.createLinearGradient(0, R.y, 0, R.y + R.h), Q0 = null;
+          g.beginPath();
+          for (var vr = 0; vr < ROWS; vr++) {
+            var vpy = R.y + (R.h * vr) / (ROWS - 1), vz = Z[vr * COLS + cs], Q2 = proj(vx2, vpy, vz);
+            if (vr === 0) g.moveTo(Q2[0], Q2[1]); else g.lineTo(Q2[0], Q2[1]);
+            if (vr % 3 === 0 || vr === ROWS - 1) {
+              var va2 = fade * (base * 0.8 + E * K * (vz > 0.01 ? (0.1 + SH[vr * COLS + cs] * 0.6) * Math.min(1, vz * 6) : 0));
+              vg.addColorStop(vr / (ROWS - 1), "rgba(" + mcol + "," + Math.min(1, va2).toFixed(3) + ")");
+            }
+          }
+          g.strokeStyle = vg; g.lineWidth = 1; g.stroke();
         }
       }
       if (E > 0.4) eyes.forEach(function (ep) {
