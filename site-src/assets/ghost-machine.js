@@ -16,7 +16,8 @@
 //     intensity: 1,                              // 0.4 subtle .. 1.5 strong
 //     trigger: "loop",                           // "loop" | "hover" | "view" (once, scrolled in) | "manual"
 //     hoverTarget: null,                         // element for "hover" (default host)
-//     follow: true                               // the shape turns a little toward the pointer
+//     follow: true,                              // the shape turns a little toward the pointer
+//     rest: 0.07                                 // faint scan lines always on the screen at the same spacing (0 = none)
 //   });
 //
 // While it runs, host gets the CSS variable --ghost (0..1), so a page can dim the screen's own
@@ -65,7 +66,7 @@
     var eyes = o.eyes || (typeof o.shape === "function" ? [] : [[-0.29, -0.13], [0.29, -0.13]]);
     var col = (o.colors || ["#22d3ee", "#6366f1", "#e0fbff"]).map(hex);
     var K = o.intensity == null ? 1 : o.intensity, GAP = o.lines || 4.5, SIZE = o.size || 0.42;
-    var trigger = o.trigger || "loop", follow = o.follow !== false;
+    var trigger = o.trigger || "loop", follow = o.follow !== false, REST = o.rest == null ? 0.07 : o.rest;
     var rectFn = o.rect || function (w, h) { return { x: 0, y: 0, w: w, h: h }; };
 
     if (!document.getElementById("px-ghost-css")) { var st = document.createElement("style"); st.id = "px-ghost-css"; st.textContent = GLITCH_CSS; document.head.appendChild(st); }
@@ -116,7 +117,7 @@
       requestAnimationFrame(frame);
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!vis || document.hidden) return;
-      if (trigger === "loop") { loopT = (loopT + dt) % 18; goal = loopT < 11 ? 1 : 0; }
+      if (trigger === "loop") { loopT = (loopT + dt) % 20; goal = loopT > 3 && loopT < 14 ? 1 : 0; } // 3 s calm on load, then the show
       tl = Math.max(0, Math.min(TL_END, tl + dt * (goal ? 1 : -1.25)));
       // stage 1 glitch 0-1.2 s, stage 2 lines sweep in 1.0-2.6 s, stage 3 face 2.6-5.6 s (all reversible)
       var gl = tl > 0 && tl < 1.3 ? Math.sin(Math.PI * tl / 1.3) : 0;
@@ -132,6 +133,18 @@
           g.fillRect(bx, by, R.w * (0.1 + Math.random() * 0.5), bh);
         }
         if (Math.random() < 0.35 * gl) { g.fillStyle = "rgba(255,255,255," + (0.06 * gl).toFixed(3) + ")"; g.fillRect(R.x, R.y, R.w, R.h); }
+      }
+      var frontR = LP * ROWS * 1.08;
+      if (REST > 0) {                                          // resting scan lines: always there, the effect grows out of them
+        var rg = g.createLinearGradient(R.x, 0, R.x + R.w, 0);
+        rg.addColorStop(0, "rgb(" + col[0].join(",") + ")"); rg.addColorStop(1, "rgb(" + col[1].join(",") + ")");
+        g.strokeStyle = rg; g.lineWidth = 1;
+        for (var rr0 = 0; rr0 < ROWS; rr0++) {
+          var ra = REST * (1 - Math.max(0, Math.min(1, (frontR - rr0) / 3))); if (ra <= 0.002) continue;
+          var ry = Math.round(R.y + (R.h * rr0) / (ROWS - 1)) + 0.5;
+          g.globalAlpha = ra; g.beginPath(); g.moveTo(R.x, ry); g.lineTo(R.x + R.w, ry); g.stroke();
+        }
+        g.globalAlpha = 1;
       }
       if (fade < 0.01) return;
       var glitch = Math.max(gl, (1 - E) * 0.5), cx = R.x + R.w / 2, cy0 = R.y + R.h / 2, F = 1100, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
