@@ -1,5 +1,6 @@
-// Ghost in the machine: a screen's scan lines stretch like a sheet of plastic as a shape
-// (an abstract machine face by default) pushes up from underneath, then sinks back flat.
+// Ghost in the machine, in three stages: (1) the screen glitches (RGB split, row jitter, flicker),
+// (2) scan lines draw in over the whole screen, (3) a shape (an abstract machine face by default)
+// pushes up through the lines like a face under stretched plastic. Then it all plays back out.
 // Reusable across Parallax course sites: copy this file unchanged, then call it from theme.js:
 //
 //   PxGhostMachine({
@@ -18,8 +19,9 @@
 //     follow: true                               // the shape turns a little toward the pointer
 //   });
 //
-// While the shape is up, host gets the CSS variable --ghost (0..1), so a page can dim the
-// screen's own content: .console .panel-body { opacity: calc(1 - var(--ghost, 0) * 0.85); }
+// While it runs, host gets the CSS variable --ghost (0..1), so a page can dim the screen's own
+// content: .console .panel-body { opacity: calc(1 - var(--ghost, 0) * 0.85); }
+// During the glitch, host has data-ghost="glitch" (this file injects the jitter/RGB-split CSS).
 // Returns { show(), hide(), destroy() }. Does nothing under prefers-reduced-motion.
 (function () {
   function hex(c) { var m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(c); return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [34, 211, 238]; }
@@ -47,6 +49,11 @@
     }
     return out;
   }
+  var GLITCH_CSS = '[data-ghost="glitch"] > :not(.px-ghost-machine) { animation: pxg-jit 0.16s steps(1) infinite; }' +
+    '@keyframes pxg-jit { 0% { transform: translate(3px, 0); text-shadow: -2px 0 rgba(255,40,120,.75), 2px 0 rgba(0,220,255,.75); clip-path: inset(0 0 55% 0); opacity: .9; }' +
+    ' 25% { transform: translate(-4px, 1px); text-shadow: 2px 0 rgba(255,40,120,.75), -2px 0 rgba(0,220,255,.75); clip-path: inset(30% 0 10% 0); opacity: .6; }' +
+    ' 50% { transform: translate(1px, -1px); text-shadow: -3px 0 rgba(255,40,120,.6), 3px 0 rgba(0,220,255,.6); clip-path: none; opacity: 1; }' +
+    ' 75% { transform: translate(-2px, 0); text-shadow: 1px 0 rgba(255,40,120,.75), -1px 0 rgba(0,220,255,.75); clip-path: inset(60% 0 0 0); opacity: .3; } }';
   var NOOP = { show: function () {}, hide: function () {}, destroy: function () {} };
 
   window.PxGhostMachine = function (o) {
@@ -61,6 +68,7 @@
     var trigger = o.trigger || "loop", follow = o.follow !== false;
     var rectFn = o.rect || function (w, h) { return { x: 0, y: 0, w: w, h: h }; };
 
+    if (!document.getElementById("px-ghost-css")) { var st = document.createElement("style"); st.id = "px-ghost-css"; st.textContent = GLITCH_CSS; document.head.appendChild(st); }
     var c = document.createElement("canvas");
     c.className = "px-ghost-machine"; c.setAttribute("aria-hidden", "true");
     c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:" + (o.layer === "under" ? -1 : 5);
@@ -68,7 +76,7 @@
     host.appendChild(c);
     var g = c.getContext("2d"), W, H, R, S, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var COLS, ROWS, Z, SH, mouse = { x: 0, y: 0 }, yaw = 0, pitch = 0, vis = true, alive = true;
-    var fade = 0, e = 0, goal = 0, loopT = 0, jit = [];
+    var tl = 0, goal = 0, loopT = 0, jit = [], TL_END = 5.6;
 
     function build() {
       W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -108,25 +116,36 @@
       requestAnimationFrame(frame);
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!vis || document.hidden) return;
-      if (trigger === "loop") { loopT = (loopT + dt) % 18; goal = loopT > 1.5 && loopT < 11 ? 1 : 0; }
-      var on = goal > 0 || e > 0.02;
-      fade += ((on ? 1 : 0) - fade) * Math.min(1, dt * (on ? 1.8 : 1.4));
-      e += (goal - e) * Math.min(1, dt * (goal ? 0.85 : 0.75));
-      var E = ease(e);
-      host.style.setProperty("--ghost", Math.min(1, fade * 0.4 + E * 0.6).toFixed(3));
+      if (trigger === "loop") { loopT = (loopT + dt) % 18; goal = loopT < 11 ? 1 : 0; }
+      tl = Math.max(0, Math.min(TL_END, tl + dt * (goal ? 1 : -1.25)));
+      // stage 1 glitch 0-1.2 s, stage 2 lines sweep in 1.0-2.6 s, stage 3 face 2.6-5.6 s (all reversible)
+      var gl = tl > 0 && tl < 1.3 ? Math.sin(Math.PI * tl / 1.3) : 0;
+      var LP = ease((tl - 1.0) / 1.6), E = ease((tl - 2.6) / 3), fade = LP;
+      if (gl > 0.15) host.setAttribute("data-ghost", "glitch"); else host.removeAttribute("data-ghost");
+      host.style.setProperty("--ghost", Math.min(1, LP * 0.7 + E * 0.3).toFixed(3));
       if (follow) { yaw += ((mouse.x * 0.5 + Math.sin(now / 2600) * 0.06) - yaw) * 0.04; pitch += ((mouse.y * 0.3 + Math.sin(now / 3700) * 0.03) - pitch) * 0.04; }
       g.clearRect(0, 0, W, H);
+      if (gl > 0.02) {                                         // stage 1: glitch bars and noise over the screen
+        for (var gi = 0; gi < 10 * gl; gi++) {
+          var by = R.y + Math.random() * R.h, bh = 1 + Math.random() * 10, bx = R.x + Math.random() * R.w * 0.6;
+          g.fillStyle = "rgba(" + col[Math.random() < 0.5 ? 0 : 1].join(",") + "," + (0.25 * gl + Math.random() * 0.3 * gl).toFixed(3) + ")";
+          g.fillRect(bx, by, R.w * (0.1 + Math.random() * 0.5), bh);
+        }
+        if (Math.random() < 0.35 * gl) { g.fillStyle = "rgba(255,255,255," + (0.06 * gl).toFixed(3) + ")"; g.fillRect(R.x, R.y, R.w, R.h); }
+      }
       if (fade < 0.01) return;
-      var glitch = 1 - E, cx = R.x + R.w / 2, cy0 = R.y + R.h / 2, F = 1100, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var glitch = Math.max(gl, (1 - E) * 0.5), cx = R.x + R.w / 2, cy0 = R.y + R.h / 2, F = 1100, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       function proj(px, py, z) {
         var zz = z * S * 1.5 * E * K, x = px - cx, y = py - cy0 - zz * 0.45;   // lift by depth so the relief reads head-on
         var x2 = x * cyw + zz * syw, z2 = -x * syw + zz * cyw, y2 = y * cp - z2 * sp, z3 = y * sp + z2 * cp, k = F / (F - z3);
         return [cx + x2 * k, cy0 + y2 * k];
       }
-      g.save(); g.beginPath(); g.rect(R.x - 40, R.y - 60, R.w + 80, R.h + 120); g.clip();
-      var r, i, base = 0.16 * K;
+      g.save(); g.beginPath(); g.rect(R.x, R.y, R.w, R.h); g.clip();
+      var r, i, base = 0.22 * K, front = LP * ROWS * 1.08;
       for (r = 0; r < ROWS; r++) {
         var py = R.y + (R.h * r) / (ROWS - 1);
+        var rowA = Math.max(0, Math.min(1, (front - r) / 3)); if (rowA <= 0) continue;   // stage 2: lines sweep in from the top
+        var lead = front - r < 3 && LP < 1 ? 1 : 0;
         if (Math.random() < 0.05 * glitch) jit[r] = (Math.random() - 0.5) * 26;
         var dj = (jit[r] || 0) * glitch; if (jit[r]) jit[r] *= 0.86;
         if (mode === "lines") {
@@ -142,7 +161,7 @@
           stops.forEach(function (s) {
             var t = Math.max(lastT, Math.min(1, (s[0] - P0[0]) / span)); lastT = t;
             var m = [0, 1, 2].map(function (j) { return Math.round(col[0][j] + (col[1][j] - col[0][j]) * s[1]); });
-            var a = fade * (base + E * K * (s[2] * 0.9 + s[2] > 0.01 ? (0.12 + s[3] * 0.75) * Math.min(1, s[2] * 6) : 0));
+            var a = rowA * (lead ? 0.7 : base + E * K * (s[2] > 0.01 ? (0.12 + s[3] * 0.75) * Math.min(1, s[2] * 6) : 0));
             grad.addColorStop(t, "rgba(" + m.join(",") + "," + Math.min(1, a).toFixed(3) + ")");
           });
           g.strokeStyle = grad; g.lineWidth = 1; g.stroke();
@@ -150,7 +169,7 @@
           for (i = 0; i < COLS; i += 2) {
             var zd = Z[r * COLS + i], Q = proj(R.x + (R.w * i) / (COLS - 1) + dj, py, zd), t2 = i / (COLS - 1);
             var md = [0, 1, 2].map(function (j) { return Math.round(col[0][j] + (col[1][j] - col[0][j]) * t2); });
-            var ad = fade * (base + E * K * (zd > 0.01 ? 0.12 + SH[r * COLS + i] * 0.75 : 0)), rad = 1 + zd * E * 2;
+            var ad = rowA * (base + E * K * (zd > 0.01 ? 0.12 + SH[r * COLS + i] * 0.75 : 0)), rad = 1 + zd * E * 2;
             g.fillStyle = "rgba(" + md.join(",") + "," + Math.min(1, ad).toFixed(3) + ")"; g.fillRect(Q[0] - rad / 2, Q[1] - rad / 2, rad, rad);
           }
         }
