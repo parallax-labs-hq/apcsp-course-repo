@@ -1,6 +1,7 @@
 // Ghost in the machine, in three stages: (1) the screen glitches (RGB split, row jitter, flicker),
 // (2) scan lines draw in over the whole screen, (3) a shape (an abstract machine face by default)
-// pushes up through the lines like a face under stretched plastic. Then it all plays back out.
+// pushes up through the lines like a face under stretched plastic, screams, then snaps flat and
+// the lines fade back to rest. The lines never leave their rows; only their lift draws the face.
 // Reusable across Parallax course sites: copy this file unchanged, then call it from theme.js:
 //
 //   PxGhostMachine({
@@ -14,7 +15,8 @@
 //     colors: ["#22d3ee", "#6366f1", "#e0fbff"], // line color left, right, eye glow
 //     lines: 4.5,                                // px between scan lines (smaller = denser)
 //     intensity: 1,                              // 0.4 subtle .. 1.5 strong
-//     trigger: "loop",                           // "loop" | "hover" | "view" (once, scrolled in) | "manual"
+//     trigger: "loop",                           // "loop" (every 14 s) | "hover" | "view" (once, scrolled in) | "manual" (call show())
+//     scream: true,                              // built-in face: after rising it screams, then snaps flat
 //     hoverTarget: null,                         // element for "hover" (default host)
 //     rest: 0.07                                 // faint scan lines always on the screen at the same spacing (0 = none)
 //   });
@@ -26,17 +28,21 @@
 (function () {
   function hex(c) { var m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(c); return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [34, 211, 238]; }
   function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
-  function faceDepth(u, v) {
+  function faceDepth(u, v, m) {                       // m = 0 calm .. 1 screaming (jaw drops, mouth tears open)
+    m = m || 0;
+    if (v > 0.1) v = 0.1 + (v - 0.1) / (1 + 0.38 * m);    // the jaw stretches down
     var uu = v > 0 ? u / (1 - 0.32 * v) : u;
-    var r2 = (uu / 0.74) * (uu / 0.74) + v * v;
+    var r2 = (uu / (0.74 - 0.05 * m)) * (uu / (0.74 - 0.05 * m)) + v * v;
     if (r2 >= 1) return 0;
     var z = Math.sqrt(1 - r2) * 0.5;
-    z += 0.08 * Math.exp(-Math.pow((v + 0.3) / 0.08, 2)) * (Math.abs(u) < 0.55 ? 1 : 0);                 // brow
+    z += (0.08 + 0.04 * m) * Math.exp(-Math.pow((v + 0.3 + 0.05 * m) / 0.08, 2)) * (Math.abs(u) < 0.55 ? 1 : 0); // brow (raised in a scream)
     z += 0.24 * Math.max(0, 1 - Math.abs(u) / 0.12) * (v > -0.2 && v < 0.28 ? (v + 0.2) / 0.48 : 0);   // nose
-    [-0.29, 0.29].forEach(function (ex) { var d = Math.pow((u - ex) / 0.17, 2) + Math.pow((v + 0.13) / 0.08, 2); if (d < 1) z -= 0.1 * (1 - d); }); // eye sockets
-    z += 0.04 * Math.exp(-Math.pow((v - 0.42) / 0.05, 2)) * (Math.abs(u) < 0.2 ? 1 : 0);              // upper lip
-    z -= 0.05 * Math.exp(-Math.pow((v - 0.5) / 0.035, 2)) * (Math.abs(u) < 0.2 ? 1 : 0);              // mouth
-    z += 0.05 * Math.exp(-Math.pow((v - 0.6) / 0.06, 2)) * (Math.abs(u) < 0.17 ? 1 : 0);              // lower lip
+    [-0.29, 0.29].forEach(function (ex) { var d = Math.pow((u - ex) / (0.17 + 0.03 * m), 2) + Math.pow((v + 0.13) / (0.08 + 0.04 * m), 2); if (d < 1) z -= (0.1 + 0.12 * m) * (1 - d); }); // eye sockets
+    [-0.36, 0.36].forEach(function (ex) { var d = Math.pow((u - ex) / 0.14, 2) + Math.pow((v - 0.3) / 0.16, 2); if (d < 1) z -= 0.06 * m * (1 - d); }); // cheeks hollow
+    var md = Math.pow(u / (0.17 + 0.04 * m), 2) + Math.pow((v - 0.5) / (0.035 + 0.2 * m), 2);
+    if (md < 1) z -= (0.05 + 0.4 * m) * Math.sqrt(1 - md);                                          // mouth: a slit, then a deep open oval
+    z += 0.04 * (1 - m) * Math.exp(-Math.pow((v - 0.42) / 0.05, 2)) * (Math.abs(u) < 0.2 ? 1 : 0);      // upper lip
+    z += 0.05 * (1 - m) * Math.exp(-Math.pow((v - 0.6) / 0.06, 2)) * (Math.abs(u) < 0.17 ? 1 : 0);      // lower lip
     z += 0.04 * Math.exp(-Math.pow((v - 0.85) / 0.08, 2)) * (Math.abs(u) < 0.25 ? 1 : 0);             // chin
     return Math.max(0, z * (1 - Math.pow(r2, 6)));
   }
@@ -64,7 +70,7 @@
     var shape = typeof o.shape === "function" ? o.shape : faceDepth;
     var eyes = o.eyes || [];
     var col = (o.colors || ["#22d3ee", "#6366f1", "#e0fbff"]).map(hex);
-    var K = o.intensity == null ? 1 : o.intensity, GAP = o.lines || 4.5, SIZE = o.size || 0.42;
+    var scream = o.scream !== false && typeof o.shape !== "function", K = o.intensity == null ? 1 : o.intensity, GAP = o.lines || 4.5, SIZE = o.size || 0.42;
     var trigger = o.trigger || "loop", REST = o.rest == null ? 0.07 : o.rest;
     var rectFn = o.rect || function (w, h) { return { x: 0, y: 0, w: w, h: h }; };
 
@@ -75,38 +81,48 @@
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
     host.appendChild(c);
     var g = c.getContext("2d"), W, H, R, S, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var COLS, ROWS, Z, SH, vis = true, alive = true;
-    var tl = 0, goal = 0, loopT = 0, jit = [], TL_END = 4.6;
+    var COLS, ROWS, Z, SH, Z0, Z1, SH0, SH1, lastM = -1, vis = true, alive = true;
+    var tl = -1, loopT = 11, jit = [], TL_END = 6.8;   // tl < 0 = idle
 
     function build() {
       W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
       R = rectFn(W, H, host); S = R.h * SIZE;
       ROWS = Math.max(20, Math.round(R.h / GAP)); COLS = Math.max(40, Math.round(R.w / 4));
-      var face = new Float32Array(ROWS * COLS), r, i;
+      Z0 = field(0); Z1 = scream ? field(1) : Z0;
+      SH0 = shade(Z0); SH1 = scream ? shade(Z1) : SH0;
+      Z = new Float32Array(ROWS * COLS); SH = new Float32Array(ROWS * COLS); Z.set(Z0); SH.set(SH0);
+    }
+    function field(m) {
+      var face = new Float32Array(ROWS * COLS), r, i, out = new Float32Array(ROWS * COLS);
       for (r = 0; r < ROWS; r++) for (i = 0; i < COLS; i++) {
         var px = R.x + (R.w * i) / (COLS - 1), py = R.y + (R.h * r) / (ROWS - 1);
-        face[r * COLS + i] = shape((px - (R.x + R.w / 2)) / S, (py - (R.y + R.h / 2)) / S);
+        face[r * COLS + i] = shape((px - (R.x + R.w / 2)) / S, (py - (R.y + R.h / 2)) / S, m);
       }
       // the sheet: soft over the features, stretched in a wide tent around them, pinned at the screen edge
       var soft = blur(face, COLS, ROWS, Math.max(1, Math.round(COLS * 0.006)));
       var tent = blur(face, COLS, ROWS, Math.round(COLS * 0.09));
-      Z = new Float32Array(ROWS * COLS); SH = new Float32Array(ROWS * COLS);
       for (r = 0; r < ROWS; r++) for (i = 0; i < COLS; i++) {
         var ex = Math.min(i, COLS - 1 - i) / (COLS * 0.12), ey = Math.min(r, ROWS - 1 - r) / (ROWS * 0.12);
         var pin = ease(Math.min(1, ex)) * ease(Math.min(1, ey));
-        Z[r * COLS + i] = Math.max(soft[r * COLS + i], tent[r * COLS + i] * 1.25) * pin;
+        out[r * COLS + i] = Math.max(soft[r * COLS + i], tent[r * COLS + i] * 1.25) * pin;
       }
-      for (r = 0; r < ROWS; r++) for (i = 0; i < COLS; i++) {   // light from the upper left
-        var dzu = (Z[r * COLS + Math.min(COLS - 1, i + 1)] - Z[r * COLS + Math.max(0, i - 1)]) * COLS / (R.w / S) / 2;
-        var dzv = (Z[Math.min(ROWS - 1, r + 1) * COLS + i] - Z[Math.max(0, r - 1) * COLS + i]) * ROWS / (R.h / S) / 2;
-        SH[r * COLS + i] = Math.max(0, Math.min(1, 0.45 - dzu * 0.9 - dzv * 1.1));
+      return out;
+    }
+    function shade(Zf) {                                       // light from the upper left
+      var out = new Float32Array(ROWS * COLS), r, i;
+      for (r = 0; r < ROWS; r++) for (i = 0; i < COLS; i++) {
+        var dzu = (Zf[r * COLS + Math.min(COLS - 1, i + 1)] - Zf[r * COLS + Math.max(0, i - 1)]) * COLS / (R.w / S) / 2;
+        var dzv = (Zf[Math.min(ROWS - 1, r + 1) * COLS + i] - Zf[Math.max(0, r - 1) * COLS + i]) * ROWS / (R.h / S) / 2;
+        out[r * COLS + i] = Math.max(0, Math.min(1, 0.45 - dzu * 0.9 - dzv * 1.1));
       }
+      return out;
     }
     build(); window.addEventListener("resize", build);
-    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis && trigger === "view") goal = 1; }, { threshold: 0.35 }) : null;
-    if (io) io.observe(host); else if (trigger === "view") goal = 1;
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis && trigger === "view" && tl < 0 && !played) { played = true; tl = 0; } }, { threshold: 0.35 }) : null;
+    var played = false;
+    if (io) io.observe(host); else if (trigger === "view") tl = 0;
     var ht = o.hoverTarget || host;
-    if (trigger === "hover") { ht.addEventListener("mouseenter", function () { goal = 1; }); ht.addEventListener("mouseleave", function () { goal = 0; }); }
+    if (trigger === "hover") ht.addEventListener("mouseenter", function () { if (tl < 0) tl = 0; });
 
     var last = performance.now();
     function frame(now) {
@@ -114,11 +130,18 @@
       requestAnimationFrame(frame);
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!vis || document.hidden) return;
-      if (trigger === "loop") { loopT = (loopT + dt) % 20; goal = loopT > 3 && loopT < 14 ? 1 : 0; } // 3 s calm on load, then the show
-      tl = Math.max(0, Math.min(TL_END, tl + dt * (goal ? 1 : -1.25)));
-      // stage 1 glitch burst 0-0.4 s, stage 2 lines brighten 0.3-1.6 s, stage 3 face 1.6-4.6 s (all reversible)
-      var gl = tl > 0 && tl < 0.4 ? Math.sin(Math.PI * tl / 0.4) : 0;
-      var LP = ease((tl - 0.3) / 1.3), E = ease((tl - 1.6) / 3), fade = LP;
+      if (trigger === "loop") { loopT += dt; if (loopT > 14) { loopT = 0; if (tl < 0) tl = 0; } }   // a show every 14 s
+      if (tl >= 0) { tl += dt; if (tl > TL_END) tl = -1; }
+      var T = tl < 0 ? -1 : tl;
+      // glitch burst 0-0.4 s | lines brighten 0.3-1.6 | face rises 1.6-3.8 | scream 3.8-4.3, held with a shudder to 5.2
+      // | snaps flat 5.2-5.45 | lines fade back to rest 5.45-6.8
+      var gl = T > 0 && T < 0.4 ? Math.sin(Math.PI * T / 0.4) : 0;
+      var LP = T < 0 ? 0 : T < 5.45 ? ease((T - 0.3) / 1.3) : 1 - ease((T - 5.45) / 1.35);
+      var E = T < 0 ? 0 : T < 5.2 ? ease((T - 1.6) / 2.2) : 1 - Math.min(1, (T - 5.2) / 0.25);
+      var M = scream && T >= 3.8 ? ease((T - 3.8) / 0.5) : 0;
+      if (M > 0 && T < 5.2) E *= 1 + Math.sin(T * 90) * 0.035 * M;   // shudder
+      var fade = LP;
+      if (M !== lastM) { var qm = Math.round(M * 20) / 20; if (qm !== lastM) { lastM = qm; for (var zi = 0; zi < Z.length; zi++) { Z[zi] = Z0[zi] + (Z1[zi] - Z0[zi]) * qm; SH[zi] = SH0[zi] + (SH1[zi] - SH0[zi]) * qm; } } }
       if (gl > 0.15) host.setAttribute("data-ghost", "glitch"); else host.removeAttribute("data-ghost");
       host.style.setProperty("--ghost", Math.min(1, LP * 0.7 + E * 0.3).toFixed(3));
       g.clearRect(0, 0, W, H);
@@ -191,7 +214,7 @@
     }
     requestAnimationFrame(frame);
     return {
-      show: function () { goal = 1; }, hide: function () { goal = 0; },
+      show: function () { if (tl < 0) tl = 0; }, hide: function () { if (tl >= 0 && tl < 5.2) tl = 5.2; },
       destroy: function () { alive = false; window.removeEventListener("resize", build); if (io) io.disconnect(); host.style.removeProperty("--ghost"); c.remove(); }
     };
   };
