@@ -11,7 +11,7 @@
 //     mode: "lines",                             // "lines" (scan lines) or "dots" (point grid)
 //     shape: "face",                             // "face", "none" (lines + glitch only) or function (u, v, m) -> depth 0..0.7
 //     maps: null,                                // or depth images [calm, scream] (white near, black far); they replace shape
-//     sequence: null,                            // or a depth film strip { src, frames, use }: frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
+//     sequence: null,                            // or a depth film strip { src, frames, use, zero, throat } (zero = the gray that means flat; darker dives in, x throat): frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
 //     grid: 0,                                   // px between vertical lines for a mesh look (0 = horizontal only)
 //     depth: 0.32,                               // how far a depth map lifts the lines (sequence/maps)
 //     every: null,                               // seconds between shows for trigger "loop" (default 14, or 22 with a sequence)
@@ -72,6 +72,7 @@
     var host = o.host;
     if (!host || !window.HTMLCanvasElement || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return NOOP;
     var mode = o.mode === "dots" ? "dots" : "lines";
+    var ZERO = (o.sequence && o.sequence.zero) || 0, THROAT = (o.sequence && o.sequence.throat) || 1.5;   // strip encoding: ZERO = flat, darker = into the screen
     var MAPZ = o.depth || 0.32, shakeCols = 0, GRID = o.grid || 0;   // grid: px between vertical lines (0 = horizontal lines only)
     var maps = o.maps || null, mapData = [], seq = o.sequence || null, seqCache = [], seqK = -1;               // depth maps: [calm, scream] image URLs, white = near, black = far
     var shape = typeof o.shape === "function" ? o.shape : o.shape === "none" ? function () { return 0; } : faceDepth;
@@ -97,7 +98,7 @@
     host.appendChild(c);
     var g = c.getContext("2d"), W, H, R, S, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var COLS, ROWS, Z, SH, Z0, Z1, SH0, SH1, lastM = -1, vis = true, alive = true;
-    var tl = -1, jit = [], TL_END = seq ? 11.5 : 6.8, LOOP = o.every || (seq ? 20 : 14), loopT = LOOP - 3;   // tl < 0 = idle; first show 3 s after load
+    var tl = -1, jit = [], TL_END = seq ? 10.7 : 6.8, LOOP = o.every || (seq ? 20 : 14), loopT = LOOP - 3;   // tl < 0 = idle; first show 3 s after load
 
     function build() {
       W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -121,7 +122,7 @@
       for (r = 0; r < ROWS; r++) for (i = 0; i < COLS; i++) {
         var ex = Math.min(i, COLS - 1 - i) / (COLS * 0.12), ey = Math.min(r, ROWS - 1 - r) / (ROWS * 0.12);
         var pin = ease(Math.min(1, ex)) * ease(Math.min(1, ey));
-        out[r * COLS + i] = Math.max(soft[r * COLS + i], tent[r * COLS + i] * 1.25) * pin;
+        var sv = soft[r * COLS + i]; out[r * COLS + i] = (sv < 0 ? sv : Math.max(sv, tent[r * COLS + i] * 1.25)) * pin;   // negative = dives into the screen
       }
       return out;
     }
@@ -142,7 +143,7 @@
         var n = seq.frames, fw = 192, fh = Math.round(fw * (sim.height / n) / sim.width), cv = document.createElement("canvas"); cv.width = fw; cv.height = fh * n;
         var sx = cv.getContext("2d"); sx.drawImage(sim, 0, 0, fw, fh * n);
         var raw = sx.getImageData(0, 0, fw, fh * n).data;
-        for (var k = 0; k < n; k++) { var px = new Float32Array(fw * fh); for (var q = 0; q < fw * fh; q++) px[q] = Math.max(0, raw[(k * fw * fh + q) * 4] / 255 - 0.02); mapData[k] = { w: fw, h: fh, ar: fw / fh, px: px }; }
+        for (var k = 0; k < n; k++) { var px = new Float32Array(fw * fh); for (var q = 0; q < fw * fh; q++) { var v0 = raw[(k * fw * fh + q) * 4] / 255; px[q] = ZERO ? (v0 >= ZERO ? (v0 - ZERO) / (1 - ZERO) : (v0 - ZERO) / ZERO * THROAT) : Math.max(0, v0 - 0.02); } mapData[k] = { w: fw, h: fh, ar: fw / fh, px: px }; }
         build();
       };
       sim.src = seq.src;
@@ -185,13 +186,11 @@
       var T = tl < 0 ? -1 : tl, gl = T > 0 && T < 0.4 ? Math.sin(Math.PI * T / 0.4) : 0, LP, E, M = 0;
       if (seq) {
         // glitch burst 0-0.4 s | lines brighten 0.3-1.8 | calm face rises 1.8-4.3 | scream builds 4.3-6.8
-        // | peak 6.8-7.6, the head shakes | quickly back to calm 7.6-8.4 | held to 8.9 | sinks flat 8.9-10.1 | lines fade 10.1-11.5
-        LP = T < 0 ? 0 : T < 10.1 ? ease((T - 0.3) / 1.5) : 1 - ease((T - 10.1) / 1.4);
-        E = T < 0 ? 0 : T < 8.9 ? ease((T - 1.8) / 2.5) : 1 - ease((T - 8.9) / 1.2);
-        var shk = T > 6.2 && T < 7.9 ? Math.sin(Math.PI * (T - 6.2) / 1.7) : 0;   // shake fades in and out around the peak
-        shakeCols = Math.round(shk * (Math.sin(T * 38) * 2.2 + Math.sin(T * 61) * 1.2) * COLS / 160);
+        // | no hold: quickly back to calm 6.8-7.6 | held to 8.1 | sinks flat 8.1-9.3 | lines fade 9.3-10.7
+        LP = T < 0 ? 0 : T < 9.3 ? ease((T - 0.3) / 1.5) : 1 - ease((T - 9.3) / 1.4);
+        E = T < 0 ? 0 : T < 8.1 ? ease((T - 1.8) / 2.5) : 1 - ease((T - 8.1) / 1.2);
         if (mapData.length) {
-          var use = seq.use || mapData.length, ph = T < 4.3 ? 0 : T < 6.8 ? (T - 4.3) / 2.5 : T < 7.6 ? 1 : T < 8.4 ? 1 - (T - 7.6) / 0.8 : 0;
+          var use = seq.use || mapData.length, ph = T < 4.3 ? 0 : T < 6.8 ? (T - 4.3) / 2.5 : T < 7.6 ? 1 - (T - 6.8) / 0.8 : 0;
           var kk = Math.round(ease(ph) * (use - 1));
           if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
           if (T < 0) for (var pre = 0; pre < use; pre++) if (!seqCache[pre]) { seqField(pre); break; }   // warm the cache while idle
@@ -299,7 +298,7 @@
     }
     requestAnimationFrame(frame);
     return {
-      show: function () { if (tl < 0) tl = 0; }, hide: function () { var cut = seq ? 8.9 : 5.2; if (tl >= 0 && tl < cut) tl = cut; },
+      show: function () { if (tl < 0) tl = 0; }, hide: function () { var cut = seq ? 8.1 : 5.2; if (tl >= 0 && tl < cut) tl = cut; },
       destroy: function () { alive = false; window.removeEventListener("resize", build); if (io) io.disconnect(); host.style.removeProperty("--ghost"); c.remove(); }
     };
   };
