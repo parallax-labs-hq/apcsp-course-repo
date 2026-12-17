@@ -11,3 +11,6 @@ The site uses the edited copies in `site-src/assets/art/`.
 | originals/apcsp-tools-coding-lab-07.png | site-src/assets/art/tools.webp and card-tools.webp (center-cropped to 16:9, resized to 1280x720, WebP q72) |
 | originals/apcsp-title-neural.png | site-src/assets/art/title.webp since 2026-12-17 21:39Z (navbar + hero; already transparent; cut to content, letter band scaled to 226 px on a 270 px canvas, no squeeze) |
 | originals/apcsp-title-cyan-old.png | previous title.webp (recolored Midjourney wordmark), kept |
+| originals/ghost-face-calm.png | site-src/assets/art/ghost-calm.webp (depth map for the Course monitor ghost: MiDaS small depth + head dome + shading detail, 512x512 grayscale) |
+| originals/ghost-face-scream.png | site-src/assets/art/ghost-scream.webp (same recipe, aligned to the calm head by width and top; mouth forced recessed) |
+| originals/ghost-face-morph.mp4 | site-src/assets/art/ghost-scream-seq.webp (25 depth frames, every 5th video frame, 256x256 each stacked vertically; same depth recipe; the site plays frames 0-14). Replaces ghost-calm/ghost-scream.webp |

@@ -11,6 +11,7 @@
 //     mode: "lines",                             // "lines" (scan lines) or "dots" (point grid)
 //     shape: "face",                             // "face", "none" (lines + glitch only) or function (u, v, m) -> depth 0..0.7
 //     maps: null,                                // or depth images [calm, scream] (white near, black far); they replace shape
+//     sequence: null,                            // or a depth film strip { src, frames, use, start, dur }: frames stacked vertically, played from start (s) over dur (s)
 //     size: 0.42,                                // shape half-height as a share of the screen height
 //     eyes: [],                                  // optional glowing points on the shape, e.g. [[-0.29, -0.13], [0.29, -0.13]]
 //     colors: ["#22d3ee", "#6366f1", "#e0fbff"], // line color left, right, eye glow
@@ -68,14 +69,14 @@
     var host = o.host;
     if (!host || !window.HTMLCanvasElement || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return NOOP;
     var mode = o.mode === "dots" ? "dots" : "lines";
-    var maps = o.maps || null, mapData = [];               // depth maps: [calm, scream] image URLs, white = near, black = far
+    var maps = o.maps || null, mapData = [], seq = o.sequence || null, seqCache = [], seqK = -1;               // depth maps: [calm, scream] image URLs, white = near, black = far
     var shape = typeof o.shape === "function" ? o.shape : o.shape === "none" ? function () { return 0; } : faceDepth;
     function mapDepth(k) {                                  // sample a loaded depth map, fitted to the shape box
       var d = mapData[k] || mapData[0];
       return function (u, v) {
         var x = Math.round((u / (2 * d.ar) + 0.5) * (d.w - 1)), y = Math.round((v / 2 + 0.5) * (d.h - 1));
         if (x < 0 || y < 0 || x >= d.w || y >= d.h) return 0;
-        return d.px[y * d.w + x] * 0.6;
+        return d.px[y * d.w + x] * 0.32;
       };
     }
     var eyes = o.eyes || [];
@@ -99,15 +100,16 @@
       R = rectFn(W, H, host); S = R.h * SIZE;
       ROWS = Math.max(20, Math.round(R.h / GAP)); COLS = Math.max(40, Math.round(R.w / 4));
       if (maps) scream = mapData.length > 1;
+      if (seq) { scream = false; seqCache = []; seqK = -1; }
       Z0 = field(0); Z1 = scream ? field(1) : Z0;
       SH0 = shade(Z0); SH1 = scream ? shade(Z1) : SH0;
       Z = new Float32Array(ROWS * COLS); SH = new Float32Array(ROWS * COLS); Z.set(Z0); SH.set(SH0);
     }
-    function field(m) {
+    function field(m, k) {
       var face = new Float32Array(ROWS * COLS), r, i, out = new Float32Array(ROWS * COLS);
       for (r = 0; r < ROWS; r++) for (i = 0; i < COLS; i++) {
         var px = R.x + (R.w * i) / (COLS - 1), py = R.y + (R.h * r) / (ROWS - 1);
-        face[r * COLS + i] = (mapData.length ? mapDepth(m > 0.5 ? 1 : 0) : shape)((px - (R.x + R.w / 2)) / S, (py - (R.y + R.h / 2)) / S, m);
+        face[r * COLS + i] = (mapData.length ? mapDepth(k != null ? k : m > 0.5 ? 1 : 0) : shape)((px - (R.x + R.w / 2)) / S, (py - (R.y + R.h / 2)) / S, m);
       }
       // the sheet: soft over the features, stretched in a wide tent around them, pinned at the screen edge
       var soft = blur(face, COLS, ROWS, Math.max(1, Math.round(COLS * 0.006)));
@@ -129,6 +131,22 @@
       return out;
     }
     build(); window.addEventListener("resize", build);
+    if (seq) {                                              // a depth-map film strip: frames stacked top to bottom, played during the scream
+      shape = function () { return 0; }; build();
+      var sim = new Image();
+      sim.onload = function () {
+        var n = seq.frames, fw = 192, fh = Math.round(fw * (sim.height / n) / sim.width), cv = document.createElement("canvas"); cv.width = fw; cv.height = fh * n;
+        var sx = cv.getContext("2d"); sx.drawImage(sim, 0, 0, fw, fh * n);
+        var raw = sx.getImageData(0, 0, fw, fh * n).data;
+        for (var k = 0; k < n; k++) { var px = new Float32Array(fw * fh); for (var q = 0; q < fw * fh; q++) px[q] = Math.max(0, raw[(k * fw * fh + q) * 4] / 255 - 0.02); mapData[k] = { w: fw, h: fh, ar: fw / fh, px: px }; }
+        build();
+      };
+      sim.src = seq.src;
+    }
+    function seqField(k) {
+      if (!seqCache[k]) { var zf = field(0, k); seqCache[k] = { Z: zf, SH: shade(zf) }; }
+      return seqCache[k];
+    }
     if (maps) {                                             // load the maps, then rebuild with them (no face until they arrive)
       shape = function () { return 0; }; scream = false; build();
       var left = maps.length;
@@ -169,6 +187,12 @@
       var M = scream && T >= 3.8 ? ease((T - 3.8) / 0.5) : 0;
       if (M > 0 && T < 5.2) E *= 1 + Math.sin(T * 90) * 0.035 * M;   // shudder
       var fade = LP;
+      if (seq && mapData.length) {
+        var n2 = mapData.length, use = seq.use || n2;
+        var kk = T < 0 ? 0 : Math.round(Math.max(0, Math.min(1, (T - (seq.start || 3.2)) / (seq.dur || 1.8))) * (use - 1));
+        if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
+        if (T < 0) for (var pre = 0; pre < use; pre++) if (!seqCache[pre]) { seqField(pre); break; }   // warm the cache while idle
+      }
       if (M !== lastM) { var qm = Math.round(M * 20) / 20; if (qm !== lastM) { lastM = qm; for (var zi = 0; zi < Z.length; zi++) { Z[zi] = Z0[zi] + (Z1[zi] - Z0[zi]) * qm; SH[zi] = SH0[zi] + (SH1[zi] - SH0[zi]) * qm; } } }
       if (gl > 0.15) host.setAttribute("data-ghost", "glitch"); else host.removeAttribute("data-ghost");
       host.style.setProperty("--ghost", Math.min(1, LP * 0.7 + E * 0.3).toFixed(3));
