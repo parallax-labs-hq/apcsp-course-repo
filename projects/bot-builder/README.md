@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Unit** | Any time after Unit 3 (lists and procedures). Also works in Exploring Computer Science once students can write functions. |
+| **Unit** | Any time after Unit 3 (lists and procedures). Also works in Exploring CS once students can write functions. |
 | **Duration** | 3 class periods |
 | **CB topics / practices** | 1.2 Benefits of Collaboration; 3.1 Lists; 3.2 Procedures; 3.3 Using Existing Code and Libraries |
 | **AI targets** | None scored. Discussion link to [CSP-1](https://ai-ed.omegabluecs.com/cte-ap-csp/#csp-1--how-ai-models-are-built-cb): a random generator follows rules and chance; it doesn't learn. |

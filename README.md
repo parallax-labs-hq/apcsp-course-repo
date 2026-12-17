@@ -1,12 +1,12 @@
-# AP Computer Science Principles — Course Repository
+# AP CS Principles — Course Repository
 
 **Students:** everything for the course is on the student site, <https://ap-csp.parallax-labs.org>.
 
-The full AP Computer Science Principles (AP CSP) course for the Digital Technology pathway (AP CSP → AP Networking → AP Cybersecurity): units, lessons, labs, projects and handouts.
+The full AP CS Principles (AP CSP) course for the Digital Technology pathway (AP CSP → AP Networking → AP Cybersecurity): units, lessons, labs, projects and handouts.
 
 | | |
 |---|---|
-| **Course** | AP Computer Science Principles. This year (2026–27): the current framework and the Create performance task, as a [project-based track](ced-2026/pacing.md). Next year: the redesigned course (College Board, effective fall 2027), ready in this repo. |
+| **Course** | AP CS Principles. This year (2026–27): the current framework and the Create performance task, as a [project-based track](ced-2026/pacing.md). Next year: the redesigned course (College Board, effective fall 2027), ready in this repo. |
 | **This year's exam** | Create task due April 30, 2027; exam May 14, 2027 ([AP Exam page](course-guide/ap-exam.md)) |
 | **Grade band** | 9–12 (usually taken in grade 9 or 10) |
 | **Length** | Full year, about 175 instructional days |

@@ -1,6 +1,6 @@
 # AP CSP · Project track for the current framework (2026–27)
 
-This folder is the AP Computer Science Principles course as it is taught **this year**: the College Board's current course framework (five big ideas) and the **Create performance task**, for the exam on **May 14, 2027**. The student site (ap-csp.parallax-labs.org) shows this track.
+This folder is the AP CS Principles course as it is taught **this year**: the College Board's current course framework (five big ideas) and the **Create performance task**, for the exam on **May 14, 2027**. The student site (ap-csp.parallax-labs.org) shows this track.
 
 The course is **project-based**. Every topic in the framework is learned inside a team project, so a group of 5 to 8 students could work through the whole year from this repo, with short instructor mini-lessons where a class has an instructor. Teams are 3 or 4 students; a group of 5 to 8 runs as two teams that review each other's work.
 

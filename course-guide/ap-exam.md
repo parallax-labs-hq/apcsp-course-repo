@@ -1,6 +1,6 @@
 # AP Exam
 
-The AP Computer Science Principles score comes from two parts: the **Create performance task**, which you build during the year, and the **end-of-course exam** in May. Both count, so plan for both.
+The AP CS Principles score comes from two parts: the **Create performance task**, which you build during the year, and the **end-of-course exam** in May. Both count, so plan for both.
 
 ## Key dates (2026–27)
 

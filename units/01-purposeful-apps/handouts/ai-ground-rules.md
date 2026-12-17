@@ -1,4 +1,4 @@
-# AI Ground Rules — AP Computer Science Principles
+# AI Ground Rules — AP CS Principles
 
 In this class you'll use AI tools provided by the school to learn, code and build. These six rules keep you, your classmates and your work safe and honest.
 
