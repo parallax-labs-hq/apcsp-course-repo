@@ -22,6 +22,7 @@
         layer: "over",
         rect: function (w, h, el) { var bar = el.querySelector(".panel-bar"), top = bar ? bar.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
         mode: /ghost=dots/.test(location.search) ? "dots" : "lines",
+        shape: "none",          // face off until parallax's depth maps arrive (then: maps: ["/assets/art/ghost-calm.webp", "/assets/art/ghost-scream.webp"])
         colors: ["#00d4f0", "#5b4cff", "#e0fbff"],
         size: 0.4,
         lines: 4,
