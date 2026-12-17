@@ -1,0 +1,86 @@
+/* AP CSP theme: AI and code (cyan). Only this course loads this file. Shared look stays in
+   course.css; this adds the course's own type, code-stream divider, neural-network hero,
+   project progress rings and CSP-bot, a rule-based helper (theme.js). */
+
+@font-face { font-family: "Sora"; src: url("/assets/fonts/sora.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
+
+.theme-csp {
+  --font-display: "Sora", var(--font-heading);
+  --ok: #4ade80;
+  background-color: var(--room);
+  background-image: radial-gradient(ellipse 80% 50% at 70% -10%, rgba(34, 211, 238, 0.07), transparent 70%), radial-gradient(ellipse 60% 40% at 0% 100%, rgba(59, 130, 246, 0.05), transparent 70%);
+  background-attachment: fixed;
+}
+.theme-csp h1, .theme-csp h2, .theme-csp h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+.theme-csp h1 { font-weight: 800; }
+/* Eyebrows read like Python comments. */
+.theme-csp .section-head .eyebrow::before, .theme-csp .page-head .eyebrow::before { content: "# "; color: var(--lean); opacity: 0.8; }
+/* Code-cursor after page titles. */
+.theme-csp .page-head h1::after { content: "_"; margin-left: 0.08em; color: var(--lean); animation: csp-blink 1.1s steps(1) infinite; }
+@keyframes csp-blink { 50% { opacity: 0; } }
+
+/* Divider: a stream of binary flowing along a wire, three neurons, and a signal that lights them. */
+.theme-csp .divider { height: 26px; margin: 2.8rem 0; }
+.theme-csp .divider::before { left: 10px; top: 12px; height: 1px; background: linear-gradient(90deg, var(--lean), rgba(59, 130, 246, 0.6) 70%, transparent); }
+.theme-csp .divider .d-a { position: absolute; left: 24px; right: 0; top: 0; height: 11px; overflow: hidden; font: 600 9px/11px var(--font-mono); letter-spacing: 0.25em; color: var(--lean); opacity: 0.45; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 60%, transparent); }
+.theme-csp .divider .d-a::before { content: "01000001 01010000 00100000 01000011 01010011 01010000 00100000 01100011 01101111 01100100 01100101 00100000 01110100 01101111 01100111 01100101 01110100 01101000 01100101 01110010 00100000 01000001 01010000 00100000 01000011 01010011 01010000 00100000 01100011 01101111 01100100 01100101 00100000 01110100 01101111 01100111 01100101 01110100 01101000 01100101 01110010"; display: inline-block; animation: csp-stream 40s linear infinite; }
+@keyframes csp-stream { to { transform: translateX(-50%); } }
+.theme-csp .divider .jack, .theme-csp .divider .d-b, .theme-csp .divider .d-c { position: absolute; top: 6px; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--lean); background: var(--room); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.06); }
+.theme-csp .divider .jack { left: 0; }
+.theme-csp .divider .jack::after { display: none; }
+.theme-csp .divider .d-b { left: 46%; animation: csp-fire 6s ease-in-out infinite; animation-delay: 2.6s; }
+.theme-csp .divider .d-c { left: 80%; border-color: var(--lean-2); animation: csp-fire 6s ease-in-out infinite; animation-delay: 4.5s; }
+@keyframes csp-fire { 0%, 8%, 100% { background: var(--room); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.06); } 3% { background: var(--lean); box-shadow: 0 0 14px 4px var(--lean); } }
+.theme-csp .divider .packet { top: 9px; width: 8px; height: 8px; background: #e0fbff; box-shadow: 0 0 10px 3px var(--lean); animation: csp-signal 6s ease-in infinite; }
+@keyframes csp-signal { 0% { left: 4px; opacity: 0; } 4% { opacity: 1; } 75% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
+
+/* Neural network over the hero (theme.js). */
+.csp-net { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+
+/* Cards: a soft lift with a cyan glow. */
+.theme-csp .unit, .theme-csp .card { border-radius: 12px; overflow: hidden; }
+.theme-csp .unit:hover, .theme-csp .card.has-art:hover { border-color: var(--lean); box-shadow: 0 18px 40px -22px var(--lean); transform: translateY(-3px); }
+.theme-csp .unit { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+
+/* Progress rings: projects you marked done, per unit (saved in this browser). */
+.csp-ring { position: absolute; top: 10px; right: 10px; width: 52px; height: 52px; z-index: 2; }
+.csp-ring circle { fill: rgba(4, 10, 20, 0.72); stroke: rgba(255, 255, 255, 0.14); stroke-width: 4; }
+.csp-ring circle + circle { fill: none; stroke: var(--lean); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.8s ease; }
+.csp-ring text { fill: #fff; font: 700 12px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.theme-csp .unit { position: relative; }
+.csp-done-btn { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.92rem var(--font-display); color: var(--text); background: rgba(34, 211, 238, 0.08); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.5rem 1rem; cursor: pointer; margin: 0 0 1.2rem; }
+.csp-done-btn .box { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--lean); display: grid; place-items: center; }
+.csp-done-btn[aria-pressed="true"] { border-color: var(--ok); background: rgba(74, 222, 128, 0.1); }
+.csp-done-btn[aria-pressed="true"] .box { border-color: var(--ok); background: var(--ok); }
+.csp-done-btn[aria-pressed="true"] .box::after { content: "✓"; color: #052e16; font: 800 12px/1 sans-serif; }
+
+/* CSP-bot: a rule-based helper in the corner. */
+.csp-bot-fab { position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 30; display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 1rem 0.55rem 0.6rem; border-radius: 999px; border: 1px solid var(--lean); background: #061018; color: var(--text); font: 600 0.92rem var(--font-display); cursor: pointer; box-shadow: 0 10px 30px -10px var(--lean); }
+.csp-bot-fab:hover { box-shadow: 0 10px 40px -6px var(--lean); }
+.csp-bot-face { width: 30px; height: 30px; flex: none; }
+.csp-bot { position: fixed; right: 1.4rem; bottom: 5.2rem; z-index: 31; width: min(400px, calc(100vw - 2rem)); height: min(560px, calc(100vh - 8rem)); display: flex; flex-direction: column; border: 1px solid var(--lean); border-radius: 16px; background: #050c14; box-shadow: 0 30px 80px -24px var(--lean); overflow: hidden; transform-origin: 100% 100%; animation: csp-pop 0.25s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.csp-bot[hidden] { display: none; }
+@keyframes csp-pop { from { opacity: 0; transform: scale(0.85) translateY(10px); } }
+.csp-bot header { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(34, 211, 238, 0.12), transparent); }
+.csp-bot header b { font: 700 1rem var(--font-display); display: block; }
+.csp-bot header small { color: var(--muted); font-size: 0.78rem; }
+.csp-bot header button { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+.csp-bot .log { flex: 1; overflow: auto; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.csp-bot .msg { max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 14px; font-size: 0.94rem; line-height: 1.45; }
+.csp-bot .msg.bot { align-self: flex-start; background: #0d1a26; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.csp-bot .msg.me { align-self: flex-end; background: var(--lean); color: #03202a; border-bottom-right-radius: 4px; font-weight: 600; }
+.csp-bot .msg a { color: var(--lean); }
+.csp-bot .msg code { font-size: 0.82em; }
+.csp-bot .typing span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--lean); animation: csp-dot 1s infinite; }
+.csp-bot .typing span:nth-child(2) { animation-delay: 0.15s; }
+.csp-bot .typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes csp-dot { 50% { transform: translateY(-4px); opacity: 0.4; } }
+.csp-bot .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0 0.9rem 0.5rem; }
+.csp-bot .chips button { font: 600 0.78rem var(--font-body); color: var(--lean); background: rgba(34, 211, 238, 0.07); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.25rem 0.6rem; cursor: pointer; }
+.csp-bot form { display: flex; gap: 0.5rem; padding: 0.7rem 0.9rem 0.9rem; border-top: 1px solid var(--line); }
+.csp-bot input { flex: 1; min-width: 0; padding: 0.55rem 0.8rem; border-radius: 999px; border: 1px solid var(--line-strong); background: #02070c; color: var(--text); font: inherit; font-size: 0.94rem; }
+.csp-bot input:focus { outline: 0; border-color: var(--lean); }
+.csp-bot form button { border: 0; border-radius: 999px; padding: 0 1rem; background: var(--lean); color: #03202a; font: 700 0.9rem var(--font-display); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .theme-csp .divider .d-a::before, .theme-csp .divider .packet, .theme-csp .divider .d-b, .theme-csp .divider .d-c, .theme-csp .page-head h1::after { animation: none; } }
+@media print { .csp-net, .csp-ring, .csp-done-btn, .csp-bot-fab, .csp-bot { display: none !important; } .theme-csp { background: none; } }

@@ -18,6 +18,7 @@
     "units/02-selection-and-iteration/handouts/reuse-and-attribution-guide.md",
     "units/03-lists-and-procedures/handouts/library-checklist.md"
   ],
+  "theme": "csp",
   "lean": "--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #22d3ee, #3b82f6);",
   "icons": {"tools": "terminal", "labs": "terminal"},
   "eyebrow": "Student site · Digital Technology pathway, course 1",
