@@ -10,13 +10,12 @@
 //     mode: "lines",                             // "lines" (scan lines) or "dots" (point grid)
 //     shape: "face",                             // "face" or function (u, v) -> depth 0..0.7 (u, v in -1..1 around the center)
 //     size: 0.42,                                // shape half-height as a share of the screen height
-//     eyes: [[-0.29, -0.13], [0.29, -0.13]],     // glowing points on the shape ([] for none)
+//     eyes: [],                                  // optional glowing points on the shape, e.g. [[-0.29, -0.13], [0.29, -0.13]]
 //     colors: ["#22d3ee", "#6366f1", "#e0fbff"], // line color left, right, eye glow
 //     lines: 4.5,                                // px between scan lines (smaller = denser)
 //     intensity: 1,                              // 0.4 subtle .. 1.5 strong
 //     trigger: "loop",                           // "loop" | "hover" | "view" (once, scrolled in) | "manual"
 //     hoverTarget: null,                         // element for "hover" (default host)
-//     follow: true,                              // the shape turns a little toward the pointer
 //     rest: 0.07                                 // faint scan lines always on the screen at the same spacing (0 = none)
 //   });
 //
@@ -63,10 +62,10 @@
     if (!host || !window.HTMLCanvasElement || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return NOOP;
     var mode = o.mode === "dots" ? "dots" : "lines";
     var shape = typeof o.shape === "function" ? o.shape : faceDepth;
-    var eyes = o.eyes || (typeof o.shape === "function" ? [] : [[-0.29, -0.13], [0.29, -0.13]]);
+    var eyes = o.eyes || [];
     var col = (o.colors || ["#22d3ee", "#6366f1", "#e0fbff"]).map(hex);
     var K = o.intensity == null ? 1 : o.intensity, GAP = o.lines || 4.5, SIZE = o.size || 0.42;
-    var trigger = o.trigger || "loop", follow = o.follow !== false, REST = o.rest == null ? 0.07 : o.rest;
+    var trigger = o.trigger || "loop", REST = o.rest == null ? 0.07 : o.rest;
     var rectFn = o.rect || function (w, h) { return { x: 0, y: 0, w: w, h: h }; };
 
     if (!document.getElementById("px-ghost-css")) { var st = document.createElement("style"); st.id = "px-ghost-css"; st.textContent = GLITCH_CSS; document.head.appendChild(st); }
@@ -76,8 +75,8 @@
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
     host.appendChild(c);
     var g = c.getContext("2d"), W, H, R, S, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var COLS, ROWS, Z, SH, mouse = { x: 0, y: 0 }, yaw = 0, pitch = 0, vis = true, alive = true;
-    var tl = 0, goal = 0, loopT = 0, jit = [], TL_END = 5.6;
+    var COLS, ROWS, Z, SH, vis = true, alive = true;
+    var tl = 0, goal = 0, loopT = 0, jit = [], TL_END = 4.6;
 
     function build() {
       W = host.clientWidth; H = host.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -104,8 +103,6 @@
       }
     }
     build(); window.addEventListener("resize", build);
-    function onMove(ev) { var b = host.getBoundingClientRect(); mouse.x = (ev.clientX - b.left) / W - 0.5; mouse.y = (ev.clientY - b.top) / H - 0.5; }
-    window.addEventListener("mousemove", onMove);
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis && trigger === "view") goal = 1; }, { threshold: 0.35 }) : null;
     if (io) io.observe(host); else if (trigger === "view") goal = 1;
     var ht = o.hoverTarget || host;
@@ -119,12 +116,11 @@
       if (!vis || document.hidden) return;
       if (trigger === "loop") { loopT = (loopT + dt) % 20; goal = loopT > 3 && loopT < 14 ? 1 : 0; } // 3 s calm on load, then the show
       tl = Math.max(0, Math.min(TL_END, tl + dt * (goal ? 1 : -1.25)));
-      // stage 1 glitch 0-1.2 s, stage 2 lines sweep in 1.0-2.6 s, stage 3 face 2.6-5.6 s (all reversible)
-      var gl = tl > 0 && tl < 1.3 ? Math.sin(Math.PI * tl / 1.3) : 0;
-      var LP = ease((tl - 1.0) / 1.6), E = ease((tl - 2.6) / 3), fade = LP;
+      // stage 1 glitch burst 0-0.4 s, stage 2 lines brighten 0.3-1.6 s, stage 3 face 1.6-4.6 s (all reversible)
+      var gl = tl > 0 && tl < 0.4 ? Math.sin(Math.PI * tl / 0.4) : 0;
+      var LP = ease((tl - 0.3) / 1.3), E = ease((tl - 1.6) / 3), fade = LP;
       if (gl > 0.15) host.setAttribute("data-ghost", "glitch"); else host.removeAttribute("data-ghost");
       host.style.setProperty("--ghost", Math.min(1, LP * 0.7 + E * 0.3).toFixed(3));
-      if (follow) { yaw += ((mouse.x * 0.5 + Math.sin(now / 2600) * 0.06) - yaw) * 0.04; pitch += ((mouse.y * 0.3 + Math.sin(now / 3700) * 0.03) - pitch) * 0.04; }
       g.clearRect(0, 0, W, H);
       if (gl > 0.02) {                                         // stage 1: glitch bars and noise over the screen
         for (var gi = 0; gi < 10 * gl; gi++) {
@@ -147,12 +143,9 @@
         g.globalAlpha = 1;
       }
       if (fade < 0.01) return;
-      var glitch = Math.max(gl, (1 - E) * 0.5), cx = R.x + R.w / 2, cy0 = R.y + R.h / 2, F = 1100, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      function proj(px, py, z) {
-        var zz = z * S * 1.5 * E * K, x = px - cx, y = py - cy0 - zz * 0.45;   // lift by depth so the relief reads head-on
-        var x2 = x * cyw + zz * syw, z2 = -x * syw + zz * cyw, y2 = y * cp - z2 * sp, z3 = y * sp + z2 * cp, k = F / (F - z3);
-        return [cx + x2 * k, cy0 + y2 * k];
-      }
+      var glitch = gl, cx = R.x + R.w / 2, cy0 = R.y + R.h / 2;
+      // the screen never moves: every line keeps its row and x, only lifts by the shape's depth
+      function proj(px, py, z) { return [px, py - z * S * 0.9 * E * K]; }
       g.save(); g.beginPath(); g.rect(R.x, R.y, R.w, R.h); g.clip();
       var r, i, base = 0.22 * K, front = LP * ROWS * 1.08;
       for (r = 0; r < ROWS; r++) {
@@ -199,7 +192,7 @@
     requestAnimationFrame(frame);
     return {
       show: function () { goal = 1; }, hide: function () { goal = 0; },
-      destroy: function () { alive = false; window.removeEventListener("resize", build); window.removeEventListener("mousemove", onMove); if (io) io.disconnect(); host.style.removeProperty("--ghost"); c.remove(); }
+      destroy: function () { alive = false; window.removeEventListener("resize", build); if (io) io.disconnect(); host.style.removeProperty("--ghost"); c.remove(); }
     };
   };
 })();
