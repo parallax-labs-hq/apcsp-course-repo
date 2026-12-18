@@ -17,7 +17,11 @@
     {"n":13,"src":"/assets/art/ghost-lab-13.webp","frames":10,"desc":"Clip 4, straight, mesh","grid":9,"depth":0.23,"throat":1.8},
     {"n":14,"src":"/assets/art/ghost-lab-14.webp","frames":11,"desc":"Clip 4 plus its late wide scream","grid":9,"depth":0.24,"throat":2.2},
     {"n":15,"src":"/assets/art/ghost-lab-15.webp","frames":15,"desc":"Clip 4 into original peak, heavy slime","grid":9,"depth":0.25,"throat":2.0},
-    {"n":16,"src":"/assets/art/ghost-lab-16.webp","frames":24,"desc":"Mix of all: clip 4 calm, clip 3 build, clip 2 peak, slower","grid":9,"depth":0.25,"throat":2.2,"build":3.5}];
+    {"n":16,"src":"/assets/art/ghost-lab-16.webp","frames":24,"desc":"Mix of all: clip 4 calm, clip 3 build, clip 2 peak, slower","grid":9,"depth":0.25,"throat":2.2,"build":3.5},
+    {"n":17,"src":"/assets/art/ghost-lab-17.webp","frames":28,"desc":"Blend of 5, 9, 11, 13: clips 2-4 averaged, 28 frames","grid":9,"depth":0.25,"throat":1.9,"build":3.0},
+    {"n":18,"src":"/assets/art/ghost-lab-18.webp","frames":72,"desc":"Same blend, 72 frames (every video frame)","grid":9,"depth":0.25,"throat":1.9,"build":3.0},
+    {"n":19,"src":"/assets/art/ghost-lab-17.webp","frames":28,"desc":"Blend, 28 frames + tween (in-betweens drawn live)","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true},
+    {"n":20,"src":"/assets/art/ghost-lab-18.webp","frames":72,"desc":"Blend, 72 frames + tween (smoothest)","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true}];
   var monitor = document.querySelector(".hero .console"); if (!monitor || !window.PxGhostMachine) return;
   var css = document.createElement("style");
   css.textContent = ".gl-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:18px;padding:12px 22px;border-radius:14px;background:rgba(8,10,24,.92);border:1px solid rgba(0,212,240,.5);box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:inherit;color:#e0fbff}" +
@@ -38,7 +42,7 @@
     i = (n + VERSIONS.length) % VERSIONS.length; var v = VERSIONS[i], my = ++token;
     clearTimeout(timer); if (gm) gm.destroy();
     bar.querySelector(".gl-num").textContent = "#" + v.n; tag.textContent = "#" + v.n;
-    bar.querySelector(".gl-desc").innerHTML = v.desc + "<small>" + (v.grid ? "mesh" : "lines only") + " &middot; depth " + v.depth + " &middot; throat " + v.throat + (v.build ? " &middot; scream " + v.build + " s" : "") + " &middot; " + (i + 1) + " of " + VERSIONS.length + "</small>";
+    bar.querySelector(".gl-desc").innerHTML = v.desc + "<small>" + (v.grid ? "mesh" : "lines only") + " &middot; depth " + v.depth + " &middot; throat " + v.throat + (v.build ? " &middot; scream " + v.build + " s" : "") + " &middot; " + v.frames + " frames" + (v.tween ? " + tween" : "") + " &middot; " + (i + 1) + " of " + VERSIONS.length + "</small>";
     history.replaceState(null, "", "?ghostlab=" + v.n);
     var img = new Image(); img.onload = function () {
       if (my !== token) return;
@@ -46,7 +50,7 @@
         host: monitor, layer: "over",
         rect: function (w, h, el) { var b = el.querySelector(".panel-bar"), top = b ? b.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
         mode: "lines",
-        sequence: { src: v.src, frames: v.frames, from: 0, use: v.frames, zero: 0.25, throat: v.throat, build: v.build || 2.5 },
+        sequence: { src: v.src, frames: v.frames, from: 0, use: v.frames, zero: 0.25, throat: v.throat, build: v.build || 2.5, tween: !!v.tween },
         depth: v.depth, colors: ["#00d4f0", "#5b4cff", "#e0fbff"], size: 0.44, lines: 4, grid: v.grid, intensity: 1,
         trigger: "manual",
         onEnd: function () { if (my === token && auto) timer = setTimeout(function () { play(i + 1); }, 1500); }

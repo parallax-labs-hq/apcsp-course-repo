@@ -11,7 +11,7 @@
 //     mode: "lines",                             // "lines" (scan lines) or "dots" (point grid)
 //     shape: "face",                             // "face", "none" (lines + glitch only) or function (u, v, m) -> depth 0..0.7
 //     maps: null,                                // or depth images [calm, scream] (white near, black far); they replace shape
-//     sequence: null,                            // or a depth film strip { src, frames, from, use, zero, throat, build } (build = seconds the scream takes, default 2.5) (plays frames from .. from+use-1 and back) (zero = the gray that means flat; darker dives in, x throat): frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
+//     sequence: null,                            // or a depth film strip { src, frames, from, use, zero, throat, build } (build = seconds the scream takes, default 2.5; tween: true blends between frames instead of stepping) (plays frames from .. from+use-1 and back) (zero = the gray that means flat; darker dives in, x throat): frames stacked vertically; plays 0 -> use-1 (scream) and back to 0 (calm)
 //     grid: 0,                                   // px between vertical lines for a mesh look (0 = horizontal only)
 //     depth: 0.32,                               // how far a depth map lifts the lines (sequence/maps)
 //     onEnd: null,                               // called when a show finishes
@@ -75,7 +75,7 @@
     var mode = o.mode === "dots" ? "dots" : "lines";
     var ZERO = (o.sequence && o.sequence.zero) || 0, THROAT = (o.sequence && o.sequence.throat) || 1.5;   // strip encoding: ZERO = flat, darker = into the screen
     var MAPZ = o.depth || 0.32, shakeCols = 0, GRID = o.grid || 0;   // grid: px between vertical lines (0 = horizontal lines only)
-    var maps = o.maps || null, mapData = [], seq = o.sequence || null, seqCache = [], seqK = -1;               // depth maps: [calm, scream] image URLs, white = near, black = far
+    var maps = o.maps || null, mapData = [], seq = o.sequence || null, seqCache = [], seqK = -1, seqTZ = null, seqTS = null;               // depth maps: [calm, scream] image URLs, white = near, black = far
     var shape = typeof o.shape === "function" ? o.shape : o.shape === "none" ? function () { return 0; } : faceDepth;
     function mapDepth(k) {                                  // sample a loaded depth map, fitted to the shape box
       var d = mapData[k] || mapData[0];
@@ -192,8 +192,17 @@
         E = T < 0 ? 0 : T < 8.1 + SD ? ease((T - 1.8) / 2.5) : 1 - ease((T - 8.1 - SD) / 1.2);
         if (mapData.length) {
           var use = seq.use || mapData.length, ph = T < 4.3 ? 0 : T < 4.3 + SB ? (T - 4.3) / SB : T < 7.6 + SD ? 1 - (T - 6.8 - SD) / 0.8 : 0;
-          var kk = (seq.from || 0) + Math.round(ease(ph) * (use - 1));
-          if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
+          var fk = (seq.from || 0) + ease(ph) * (use - 1), kk = Math.round(fk);
+          if (seq.tween) {                                   // tween: blend the two nearest frames instead of snapping (smoother, same strip)
+            var k0 = Math.floor(fk), k1 = Math.min(k0 + 1, (seq.from || 0) + use - 1), tw = Math.round((fk - k0) * 16) / 16, tkey = k0 + tw;
+            if (tw === 0 || k1 === k0) { if (tkey !== seqK) { seqK = tkey; var s0 = seqField(k0); Z = s0.Z; SH = s0.SH; } }
+            else if (tkey !== seqK) {
+              seqK = tkey; var fa = seqField(k0), fb = seqField(k1), nz = fa.Z.length;
+              if (!seqTZ || seqTZ.length !== nz) { seqTZ = new Float32Array(nz); seqTS = new Float32Array(nz); }
+              for (var ti = 0; ti < nz; ti++) { seqTZ[ti] = fa.Z[ti] + (fb.Z[ti] - fa.Z[ti]) * tw; seqTS[ti] = fa.SH[ti] + (fb.SH[ti] - fa.SH[ti]) * tw; }
+              Z = seqTZ; SH = seqTS;
+            }
+          } else if (kk !== seqK) { seqK = kk; var sf = seqField(kk); Z = sf.Z; SH = sf.SH; }
           if (T < 0) for (var pre = seq.from || 0; pre < (seq.from || 0) + use; pre++) if (!seqCache[pre]) { seqField(pre); break; }   // warm the cache while idle
         }
       } else {
