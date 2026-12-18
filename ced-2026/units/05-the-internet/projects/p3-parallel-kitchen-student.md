@@ -49,6 +49,14 @@ stats: ["3 | class periods", "1 | sandwich assembly line", "1 | speedup calculat
 
 Timing table, speedup chart, worked problems, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Timing and speedup | Missing | Times recorded, speedup wrong (crew ÷ sequential) | Correct speedups for every run | Explains why speedup flattens, with numbers |
+| Bottleneck | Not found | Named without evidence | Found from times and fixed in a redesign | Predicts the redesign's time before running it |
+| Timing problems | 0–1 right | 2 right | All 3 right with work shown | Explains the limit in problem 3 |
+
 ## Standards
 
 College Board topic 4.3 (parallel and distributed computing); practices 1, 4. AP Classroom topic questions: 4.3.

@@ -58,6 +58,14 @@ stats: ["5 | class periods", "24 | bits per pixel", "16,777,216 | possible color
 
 Program, gallery card, overflow demo, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Representation | Picture not stored as data | Stored, but bits or counts wrong | List of lists, correct binary display and bit count | Explains the palette's own cost in bits |
+| Bit budget and overflow | Missing | One of the two | Reduced palette with bits saved, and an overflow demo | Explains what was lost and why the counter wraps |
+| Debrief | Missing | No evidence | Answers backed by program output | Connects to real limits (sensors, image files) |
+
 ## Standards
 
 College Board topic 2.1 (binary numbers), with 3.10 (lists); practices 2, 4. AP Classroom topic questions: 2.1.

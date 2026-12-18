@@ -55,6 +55,14 @@ stats: ["3 | class periods", "5 | client requests", "1 | heuristic", "1 | consul
 
 Classification table, heuristic code and comparison, consulting report, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Classification | 2 or fewer right | 3–4 right, weak reasons | All 5 right with reasons | Reasons use step counts (n log n, n!, halting) |
+| Heuristic | Not working | Works, no comparison | Heuristic and exact both printed and compared | Explains when the heuristic does badly, or improves it |
+| Consulting report | Missing | Jargon or wrong promises | Honest, plain answer to every client | Offers each client a practical alternative |
+
 ## Standards
 
 College Board topics 3.17 (algorithmic efficiency), 3.18 (undecidable problems); practices 1, 5. AP Classroom topic questions: 3.17, 3.18.

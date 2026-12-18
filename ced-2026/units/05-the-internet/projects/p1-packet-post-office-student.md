@@ -57,6 +57,14 @@ stats: ["5 | class periods", "1 | message split into packets", "4 | routers (peo
 
 Run notes, program, explanation, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Unplugged run | Not recorded | Arrival order only | Arrival order and lost-packet recovery recorded | Explains why packets took different routes |
+| Code | Doesn't run | Splits but can't reassemble shuffled packets | Splits and reassembles shuffled packets, reports missing | Handles duplicates, empty input and re-sends |
+| Explanation | Missing | Some terms misused | Uses all 7 terms correctly | Ties each term to a line of their code |
+
 ## Standards
 
 College Board topic 4.1 (the Internet); practices 1, 5. AP Classroom topic questions: 4.1.

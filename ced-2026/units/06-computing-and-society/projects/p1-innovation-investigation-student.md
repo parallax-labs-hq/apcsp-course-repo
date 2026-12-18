@@ -55,6 +55,14 @@ stats: ["5 | class periods", "1 | computing innovation", "3 | credible sources o
 
 The brief, the source list, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Effects | Fewer than 3 effects | Effects without evidence | Effects table with evidence, intended and unintended | Same effect shown helping one group and harming another |
+| Divide and bias | Missing | Named but not explained | Specific groups and where bias enters (data, design, testing) | Proposes a realistic fix and who should do it |
+| Sources | Fewer than 3 or not credible | 3 sources, no credibility notes | 3+ credible sources with notes | Explains how they confirmed a claim in 2 sources |
+
 ## Standards
 
 College Board topics 5.1 (beneficial and harmful effects), 5.2 (digital divide), 5.3 (computing bias); practices 5, 6. AP Classroom topic questions: 5.1, 5.2, 5.3.

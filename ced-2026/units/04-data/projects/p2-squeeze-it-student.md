@@ -58,6 +58,14 @@ stats: ["5 | class periods", "2 | compression methods", "1 | compressor you buil
 
 Code and tests, tables, memo, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Compression code | Doesn't work | Works on simple strings only | Round-trips on 10+ tests | Handles digits, multi-digit counts and empty input |
+| Evidence | No tables | One table | Ratio table and lossy table | Explains why data got bigger |
+| Memo | Missing | Recommendations without reasons | All 5 jobs with reasons | Reasons cite their own measurements |
+
 ## Standards
 
 College Board topic 2.2 (data compression), with 3.13 (procedures); practices 1, 2, 5. AP Classroom topic questions: 2.2.

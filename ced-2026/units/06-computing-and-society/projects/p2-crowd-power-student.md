@@ -49,6 +49,14 @@ stats: ["4 | class periods", "1 | crowdsourced data set", "1 | license you choos
 
 Ethics review, data summary code and chart, license note, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Ethics review | Missing | Collected before approval, or collects names | Approved review: consent, no PII, bad-entry plan | Explains a risk they chose not to take (like publishing comments) |
+| Data summary | Missing | Totals with no cleaning | Cleaned data, summary and chart | Reports what was rejected and why |
+| License and IP | Missing | License named, no reason | License chosen with a reason | Compares two licenses and explains the choice |
+
 ## Standards
 
 College Board topics 5.4 (crowdsourcing), 5.5 (legal and ethical concerns); practices 5, 6. AP Classroom topic questions: 5.4, 5.5.

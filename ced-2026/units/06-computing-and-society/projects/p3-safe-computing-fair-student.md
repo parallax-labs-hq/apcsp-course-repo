@@ -57,6 +57,14 @@ stats: ["5 | class periods", "1 | fair booth per team", "1 | cipher program", "1
 
 Demo program, handout, visitor questions, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Demo program | Doesn't run | Runs, no procedures or tests | Procedures with tests; never stores what visitors type | Includes the attack or shows why its own method is weak |
+| Handout | Missing | Copied text or no official links | Own words with official links | Visitors used it to answer a question at the booth |
+| Talk and visitors | Not run | Talk only | Talk and a question from each visitor | Answers show understanding beyond the script |
+
 ## Standards
 
 College Board topic 5.6 (safe computing); practices 2, 5, 6. AP Classroom topic questions: 5.6.

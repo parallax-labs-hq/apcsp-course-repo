@@ -51,6 +51,14 @@ Read the official Create task directions first: [AP CSP student handouts](https:
 
 Program, practice video, practice PPR, practice written responses, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Program requirements | 3 or fewer checklist lines met | 4–6 lines met | Every line met, with evidence | Every line met; tested with normal, edge and bad input |
+| Video and PPR | Missing | Present but breaks a rule (voice, comments, unreadable) | Meets every checklist line | Segments chosen to make the written response easy |
+| Written responses | Missing or off-topic | General answers, not about their code | Specific, complete, accurate for most prompts | Specific, complete, accurate for every prompt, within time |
+
 ## Standards
 
 All of Big Idea 3, with 1.2–1.4; practices 1–4. Create task practice.

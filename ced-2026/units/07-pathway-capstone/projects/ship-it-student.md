@@ -57,6 +57,15 @@ Each sprint starts with planning (cards on the board) and ends with a demo and a
 
 Program, board history, test plan, guides, client sign-off, retrospective, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Product | Doesn't run | Runs, misses the definition of done | Meets the definition of done with lists and procedures | Client relies on it after handoff |
+| Process | No board history | Board exists, sprints skipped | Three sprints with demos, user testing and retrospectives | Each sprint plan changed because of feedback, with evidence |
+| Handoff | Missing | User guide only | User guide, maintainer guide, test plan, client sign-off | Someone outside the team ran and changed it from the maintainer guide |
+| Privacy and impact | Stores real student data | Privacy mentioned, not checked | Privacy check passed; impact described | Impact measured (time saved, items found) |
+
 ## Standards
 
 Reviews all five big ideas: Creative Development, Data, Algorithms and Programming, Computer Systems and Networks, Impact of Computing.

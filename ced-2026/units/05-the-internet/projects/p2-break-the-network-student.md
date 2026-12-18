@@ -49,6 +49,14 @@ stats: ["4 | class periods", "8 | devices on the map", "1 | budget for links", "
 
 Designs, attack log, program, Debrief.
 
+## How you'll be scored
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Design | Not connected | Connected, has single points of failure | Within budget, survives any single cut | Also survives single router failures, with reasons for each extra link |
+| Program | Missing | `can_reach` works, no weak-spot check | Finds the same weak spots as the attack log | Checks links and routers, and two-cut combinations |
+| Debrief | Missing | No evidence | Uses attack log and program output | Reasons about cost vs risk with numbers |
+
 ## Standards
 
 College Board topic 4.2 (fault tolerance); practices 1, 2. AP Classroom topic questions: 4.2.
