@@ -6,8 +6,8 @@ The full AP CS Principles (AP CSP) course for the Digital Technology pathway (AP
 
 | | |
 |---|---|
-| **Course** | AP CS Principles. This year (2026–27): the current framework and the Create performance task, as a [project-based track](ced-2026/pacing.md). Next year: the redesigned course (College Board, effective fall 2027), ready in this repo. |
-| **This year's exam** | Create task due April 30, 2027; exam May 14, 2027 ([AP Exam page](course-guide/ap-exam.md)) |
+| **Course** | AP CS Principles, the redesigned course (College Board, effective fall 2027) with the AI Create Project. We first teach it in 2027–28. The 2026–27 project-based track for the current framework stays in the repo for reference. |
+| **Exam** | AI Create Project due April 30, 2028; exam in May 2028 ([AP Exam page](course-guide/ap-exam.md)) |
 | **Grade band** | 9–12 (usually taken in grade 9 or 10) |
 | **Length** | Full year, about 175 instructional days |
 | **Prerequisites** | None. Algebra 1 or concurrent enrollment helps. |
@@ -19,8 +19,8 @@ The full AP CS Principles (AP CSP) course for the Digital Technology pathway (AP
 
 | Track | Where | Status |
 |---|---|---|
-| **2026–27: current framework + Create performance task** | [`ced-2026/`](ced-2026/): 7 units, 24 team projects, Create task support, [pacing](ced-2026/pacing.md), [standards map](ced-2026/standards-map.md) | **Live on the student site** |
-| 2027–28: redesigned course + AI Create Project | `units/`, `projects/ai-create-project/`, `course-guide/` (below) | Ready for next year |
+| **2027–28: redesigned course + AI Create Project** | `units/`, `projects/ai-create-project/`, `course-guide/` (below) | **Live on the student site** (switched 2026-12-18: we teach AP CSP from 2027–28) |
+| 2026–27: current framework + Create performance task | [`ced-2026/`](ced-2026/): 7 units, 24 team projects, Create task support, [pacing](ced-2026/pacing.md), [standards map](ced-2026/standards-map.md) | Kept for reference; not on the student site |
 
 The student site shows whichever track `site-src/course.json` points at (`unitsDir`, `projects`, `pacing`). Switching is a settings change and a rebuild; nothing is deleted.
 

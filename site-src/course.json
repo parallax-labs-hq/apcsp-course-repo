@@ -5,13 +5,13 @@
   "curriculum": "https://parallax-labs.org/ai-edu/ap-csp-course/",
   "aiEd": "https://parallax-labs.org/ai-edu/",
   "velaCourse": null,
-  "unitsDir": "ced-2026/units",
+  "unitsDir": "units",
   "projects": [
-    "ced-2026/projects/create-task",
+    "projects/ai-create-project",
     "projects/bot-builder"
   ],
-  "pacing": "ced-2026/pacing.md",
-  "calendarEyebrow": "2026–27",
+  "pacing": "course-guide/pacing.md",
+  "calendarEyebrow": "2027–28",
   "handouts": [
     "units/01-purposeful-apps/handouts/ai-use-log.md",
     "units/02-selection-and-iteration/handouts/user-stories-and-test-plan.md",
@@ -22,7 +22,7 @@
   "lean": "--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);",
   "icons": {"tools": "terminal", "labs": "terminal"},
   "eyebrow": "Student site · Digital Technology pathway, course 1",
-  "lede": "Everything you need for AP CS Principles in one place: team projects for every unit, handouts, tools and the Create performance task. Learn Python, data, the Internet and the impact of computing by building real things for real users.",
+  "lede": "Everything you need for AP CS Principles in one place: lessons, labs and projects for every unit, handouts, tools and the AI Create Project. Learn Python, data, the Internet and AI by building real apps for real users, and learn to use AI responsibly.",
   "facts": [
     "Course",
     "Grade band",
@@ -77,7 +77,7 @@
   },
   "apExam": {
     "file": "course-guide/ap-exam.md",
-    "card": "Create task deadline, exam date, College Board links and how to get ready.",
-    "lede": "The Create task deadline, exam date, College Board resources and how to get ready."
+    "card": "AI Create Project deadline, the exam, College Board links and how to get ready.",
+    "lede": "The AI Create Project deadline, the exam, College Board resources and how to get ready."
   }
 }

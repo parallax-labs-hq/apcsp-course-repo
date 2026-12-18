@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Create Project · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/projects/ai-create-project/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="AI Create Project · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/projects/ai-create-project/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/project/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/project/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/" aria-current="page">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow">Project · AP Digital Portfolio</p>
+        <h1>AI Create Project</h1>
+        
+      </header>
+      <div class="project-head">
+      <ul class="stats"><li><b>1</b><span>AI app for real users</span></li><li><b>15</b><span>tests or more</span></li><li><b>Apr 30</b><span>submission deadline</span></li></ul>
+      <a class="button" href="/projects/ai-create-project/ai-create-project.pdf" download>Download the printable guide (PDF)</a>
+    </div>
+    <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Design, build and test an <strong>AI application</strong> that helps a real group of users. Its responses must be <strong>useful, safe and respectful</strong>.</p>
+<p>You&#39;re responsible for what your app shows people. Your checks, your tests and your fixes are the heart of this project.</p>
+</blockquote>
+<blockquote>
+<p><strong>Note</strong></p>
+<p>The College Board&#39;s official directions come first. Your teacher will link them. If anything in this guide disagrees with them, the official directions win.</p>
+</blockquote>
+<h2 id="what-youll-make"><a class="anchor" href="#what-youll-make" aria-hidden="true" tabindex="-1">#</a>What you&#39;ll make</h2>
+<ul>
+<li><strong>An AI app</strong> for a real group of users, described by role, that calls the classroom <code>ask_ai()</code> procedure with your own instructions.</li>
+<li><strong>A <a href="/projects/ai-create-project/test-log/">test log</a></strong> with at least 15 tests, including unsafe or unhelpful responses you found and fixed.</li>
+<li><strong>Your submission</strong> in the AP Digital Portfolio by <strong>April 30</strong>: your code, your AI-use and attribution log, your Credits, and anything else the official directions require.</li>
+</ul>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<p>Every AI Create Project must have these:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>A purpose.</strong> A real user need, described clearly.</li>
+<li><input disabled="" type="checkbox"> <strong>AI use.</strong> Your app calls <code>ask_ai()</code> with your own instructions: what it does and what it refuses.</li>
+<li><input disabled="" type="checkbox"> <strong>Program structure.</strong> At least one list your program uses, and at least one procedure you wrote, with a parameter and a return value, that uses selection and iteration.</li>
+<li><input disabled="" type="checkbox"> <strong>Input checks.</strong> Block personal information; handle empty or invalid input.</li>
+<li><input disabled="" type="checkbox"> <strong>Output checks.</strong> Handle empty, too-long, off-topic or inappropriate replies with a safe fallback.</li>
+<li><input disabled="" type="checkbox"> <strong>Testing.</strong> Your test log covers typical use, edge cases and attempts to make the app misbehave.</li>
+<li><input disabled="" type="checkbox"> <strong>Attribution.</strong> An <code># AI-assisted:</code> comment on every piece of AI-written code you kept, a complete AI-use log, and a Credits section.</li>
+</ul>
+<h2 id="your-choices"><a class="anchor" href="#your-choices" aria-hidden="true" tabindex="-1">#</a>Your choices</h2>
+<table>
+<thead>
+<tr>
+<th>You choose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Your users and their need</td>
+<td>Any real group, described by role, with a need AI can help with</td>
+</tr>
+<tr>
+<td>Automate or augment</td>
+<td>Whether your app does the task for the user or helps them do it (Lesson 1.5)</td>
+</tr>
+<tr>
+<td>Your AI connection</td>
+<td>The live option your district approved, or the mock <code>ask_ai()</code></td>
+</tr>
+</tbody></table>
+<h2 id="milestones"><a class="anchor" href="#milestones" aria-hidden="true" tabindex="-1">#</a>Milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Due</th>
+<th>What&#39;s done by then</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Proposal and user research</td>
+<td>Week 1</td>
+<td>Your users (by role), their need, two or more user stories, and why AI fits; teacher conference</td>
+</tr>
+<tr>
+<td>2 · Design</td>
+<td>Weeks 1–2</td>
+<td>Inputs and outputs; your app&#39;s instructions; input checks; output checks; a sketch of the screen or conversation; peer review</td>
+</tr>
+<tr>
+<td>3 · Build</td>
+<td>Weeks 2–3</td>
+<td>Working code with your list, your procedure and <code>ask_ai()</code>, built in small steps; code check-in</td>
+</tr>
+<tr>
+<td>4 · Test and fix</td>
+<td>Week 3</td>
+<td>Test log with 15 or more tests, including problems found and fixed; test log review</td>
+</tr>
+<tr>
+<td>5 · User test</td>
+<td>Weeks 3–4</td>
+<td>Two classmates have used the app as your users would; you have revised it</td>
+</tr>
+<tr>
+<td>6 · Submit</td>
+<td>April 30</td>
+<td>Everything submitted in the AP Digital Portfolio</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Your app uses only the school&#39;s approved AI connection, a local model, or the mock <code>ask_ai()</code>. You may use the district-provisioned coding assistant to help write code; credit every kept piece with an <code># AI-assisted:</code> comment and log it. Your design, your checks, your tests and your written explanations are your own work. Never put an access key in your code.</p>
+</blockquote>
+<h2 id="questions-to-plan-with"><a class="anchor" href="#questions-to-plan-with" aria-hidden="true" tabindex="-1">#</a>Questions to plan with</h2>
+<ol>
+<li>Who are your users, and what do they need that they can&#39;t easily get now?</li>
+<li>Why is AI the right tool here, and should your app automate the task or help the user do it?</li>
+<li>What should your app refuse to do, and what will it say instead?</li>
+<li>How might someone try to make your app misbehave, and how will your checks stop it?</li>
+<li>What is the smallest version that meets every requirement?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The classroom <a href="/unit-3/classroom-ai-module/"><code>ask_ai()</code> procedure</a></td>
+<td>Calling the AI with your instructions</td>
+</tr>
+<tr>
+<td>The <a href="/projects/ai-create-project/test-log/">test log</a></td>
+<td>Seven kinds of tests, from typical use to instruction override</td>
+</tr>
+<tr>
+<td>Your Unit 3 practice project</td>
+<td>The list, procedure and written-answer practice</td>
+</tr>
+<tr>
+<td>The Unit 2 <a href="/unit-2/handouts/reuse-and-attribution-guide/">reuse and attribution guide</a></td>
+<td>Writing your Credits section</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Because AI replies vary, run your important tests at least 3 times. A check that works once may not work every time.</p>
+</blockquote>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Your app never asks for or stores personal information, and it tells users not to share it. Test only with classmates, in class, and don&#39;t share the app outside class unless your teacher approves. Keep tests school-appropriate, and never type real personal information, even to test a block. If your app produces something harmful or upsetting, stop, save the prompt (not the output) for your teacher, and fix your checks.</p>
+</blockquote>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your app&#39;s code, with <code># AI-assisted:</code> comments and a Credits section.</li>
+<li><input disabled="" type="checkbox"> Your test log (15 or more tests, with fixes).</li>
+<li><input disabled="" type="checkbox"> Your AI-use and attribution log.</li>
+<li><input disabled="" type="checkbox"> Everything the official directions require, in the AP Digital Portfolio by April 30.</li>
+<li><input disabled="" type="checkbox"> Your written-response practice, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<p>These match the kinds of questions you&#39;ll answer about your project on the AP Exam. Your teacher will update them when the official question types are released.</p>
+<ol>
+<li>Describe your app&#39;s purpose and users, and why AI is the right tool.</li>
+<li>How does your list manage complexity?</li>
+<li>How does your procedure work: its parameter, its return value, its selection and its iteration?</li>
+<li>Describe one unsafe or unhelpful response you found, and how you fixed it.</li>
+<li>How did you check and credit AI-written code?</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<p>Your AP score comes from the College Board&#39;s own scoring. This table scores the pathway&#39;s AI target, CSP-6, separately.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Building an AI app (CSP-6)</td>
+<td>Doesn&#39;t run, or the audience and purpose are unclear</td>
+<td>Runs for a named audience, but testing is limited or unsafe responses go unaddressed</td>
+<td>Serves a real audience; testing shows useful, safe and respectful responses, and you fixed the problems testing found</td>
+<td>Real-user feedback gathered; each change documented with how it improved usefulness or safety</td>
+</tr>
+</tbody></table>
+<p>Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">parallax-labs.org/ai-edu</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+  </footer>
+</body>
+</html>
