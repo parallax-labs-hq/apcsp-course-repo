@@ -9,7 +9,9 @@ The site uses the edited copies in `site-src/assets/art/`.
 | originals/apcsp-ap-exam-hall-02.png | site-src/assets/art/ap-exam.webp and card-ap-exam.webp (center-cropped to 16:9, resized to 1280x720, WebP q72) |
 | originals/apcsp-start-over-shoulder-04.png | site-src/assets/art/start.webp and card-start.webp (center-cropped to 16:9, resized to 1280x720, WebP q72) |
 | originals/apcsp-tools-coding-lab-07.png | site-src/assets/art/tools.webp and card-tools.webp (center-cropped to 16:9, resized to 1280x720, WebP q72) |
-| originals/apcsp-title-neural.png | site-src/assets/art/title.webp since 2026-12-17 21:39Z (navbar + hero; already transparent; cut to content, letter band scaled to 226 px on a 270 px canvas, no squeeze) |
+| originals/apcsp-title-chrome-circuit.png | site-src/assets/art/title.webp since 2026-12-18 (navbar + hero). Midjourney 4K upscale, chrome letters with circuit inlay. Recolored left to right to the official AP CSP gradient #00d4f0 (0%) -> #1aa8ff (50%) -> #5b4cff (100%) (Midjourney had it top to bottom), chrome kept silver; black keyed out to transparent (letters solid, glow from brightness); cut to the letters plus a glow margin with soft edges; letter band about 219 px on a 270 px canvas, 2477x270 WebP q82. Recipe csp_title.py in project files website/course-art/ |
+| originals/apcsp-title-chrome-veins.png | other Midjourney variant (vein inlay, nebula haze), not used |
+| originals/apcsp-title-neural.png | previous title.webp (2026-12-17 21:39Z to 2026-12-18) (navbar + hero; already transparent; cut to content, letter band scaled to 226 px on a 270 px canvas, no squeeze) |
 | originals/apcsp-title-cyan-old.png | previous title.webp (recolored Midjourney wordmark), kept |
 | originals/ghost-face-calm.png | site-src/assets/art/ghost-calm.webp (depth map for the Course monitor ghost: MiDaS small depth + head dome + shading detail, 512x512 grayscale) |
 | originals/ghost-face-scream.png | site-src/assets/art/ghost-scream.webp (same recipe, aligned to the calm head by width and top; mouth forced recessed) |

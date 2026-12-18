@@ -85,3 +85,7 @@
 
 @media (prefers-reduced-motion: reduce) { .theme-csp .divider .d-a::before, .theme-csp .divider .packet, .theme-csp .divider .d-b, .theme-csp .divider .d-c, .theme-csp .page-head h1::after { animation: none; } }
 @media print { .px-ghost-machine, .csp-ring, .csp-done-btn, .csp-bot-fab, .csp-bot { display: none !important; } .theme-csp { background: none; } }
+
+/* AP CSP title art (2026-12-18): the all-caps chrome title is wider than the old one,
+   so let the hero copy run wider to keep the letters about as tall as before. */
+.hero-title-art img { max-width: min(100%, 56rem); }
