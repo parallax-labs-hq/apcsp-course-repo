@@ -64,4 +64,4 @@ College Board topic 2.2 (data compression), with 3.13 (procedures); practices 1,
 
 ## Teacher notes
 
-- Sample code and memo guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-4/).
+- Sample code and memo guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#4.2).

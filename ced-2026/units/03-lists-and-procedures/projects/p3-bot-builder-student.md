@@ -30,6 +30,10 @@ Each teammate's procedure is a model for the Create task's **student-developed p
 2. Which procedure was hardest to connect to the others, and why?
 3. **Impact:** a random bot generator follows rules and chance; it doesn't learn. How is that different from an AI image generator, and why does the difference matter?
 
+## Teacher notes
+
+- Full answer key (walkthrough, sample answers, Debrief, scoring samples) on the [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#3.3); the solution code and Studio app are at [Bot Builder solution](https://instructor.parallax-labs.org/apcsp/bot-builder/). Sign-in required.
+
 ## Standards
 
 College Board topics 1.1 (collaboration), 3.10 (lists), 3.12 and 3.13 (procedures), 3.14 (libraries); practices 1, 2, 3.

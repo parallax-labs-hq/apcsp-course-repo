@@ -61,4 +61,4 @@ College Board topics 3.17 (algorithmic efficiency), 3.18 (undecidable problems);
 
 ## Teacher notes
 
-- The classification answer key and sample code: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-3/).
+- The classification answer key and sample code: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#3.5).

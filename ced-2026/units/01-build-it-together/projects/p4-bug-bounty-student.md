@@ -77,4 +77,4 @@ College Board topic 1.4 (identifying and correcting errors), with 3.3 and 3.4; p
 ## Teacher notes
 
 - Hold every team's secret bug list. Score finding, not planting.
-- Bug report template and a worked example: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-1/).
+- Bug report template and a worked example: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#1.4).

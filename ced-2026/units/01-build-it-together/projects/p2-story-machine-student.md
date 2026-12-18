@@ -82,4 +82,4 @@ College Board topics 1.2 (program function and purpose), 1.3 (program design and
 ## Teacher notes
 
 - If students can't interview real younger kids, set up a role-play: other teams act as 3rd graders using a persona card you write.
-- Sample solution and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-1/).
+- Sample solution and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#1.2).

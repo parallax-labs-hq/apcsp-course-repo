@@ -64,4 +64,4 @@ College Board topic 5.6 (safe computing); practices 2, 5, 6. AP Classroom topic 
 ## Teacher notes
 
 - This booth previews AP Cybersecurity, later in the pathway.
-- Sample cipher and password checker: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-6/).
+- Sample cipher and password checker: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#6.3).

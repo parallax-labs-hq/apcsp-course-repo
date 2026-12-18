@@ -78,4 +78,4 @@ College Board topics 3.2 (data abstraction), 3.10 (lists); practices 2, 3, 4. AP
 ## Teacher notes
 
 - Mini-lesson: indexes in Python vs the exam; trace a traversal both ways.
-- Sample solution and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-3/).
+- Sample solution and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#3.1).

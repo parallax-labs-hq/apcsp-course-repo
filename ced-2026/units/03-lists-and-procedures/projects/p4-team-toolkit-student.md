@@ -77,4 +77,4 @@ College Board topics 3.12 (calling procedures), 3.13 (developing procedures), 3.
 
 ## Teacher notes
 
-- Sample toolkit with docs and tests: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-3/).
+- Sample toolkit with docs and tests: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#3.4).

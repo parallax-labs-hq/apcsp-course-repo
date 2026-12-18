@@ -55,4 +55,4 @@ College Board topic 4.2 (fault tolerance); practices 1, 2. AP Classroom topic qu
 
 ## Teacher notes
 
-- Sample reachability program and a minimal fault-tolerant design: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-5/).
+- Sample reachability program and a minimal fault-tolerant design: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#5.2).

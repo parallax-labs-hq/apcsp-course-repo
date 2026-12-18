@@ -55,4 +55,4 @@ College Board topic 4.3 (parallel and distributed computing); practices 1, 4. AP
 
 ## Teacher notes
 
-- Answer key for the timing problems: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-5/).
+- Answer key for the timing problems: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#5.3).

@@ -95,4 +95,4 @@ College Board topics 1.1 (collaboration), 3.1 (variables and assignments), 3.4 (
 
 - Mini-lesson (20 min): input, variables, print, f-strings. Model a profile card for yourself live, including a typo error and fixing it.
 - Form teams of 3–4 by mixing experience levels. With 5 to 8 students total, run two teams that review each other on day 4.
-- Debrief answer guide and a sample program: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-1/).
+- Debrief answer guide and a sample program: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#1.1).

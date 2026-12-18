@@ -64,4 +64,4 @@ College Board topic 4.1 (the Internet); practices 1, 5. AP Classroom topic quest
 ## Teacher notes
 
 - Floor map with 4–6 router stations. This project previews AP Networking, the next course in the pathway.
-- Sample program and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-5/).
+- Sample program and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#5.1).

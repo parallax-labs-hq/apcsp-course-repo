@@ -77,4 +77,4 @@ College Board topics 3.8 (iteration), 3.9 (developing algorithms), 3.15 (random 
 ## Teacher notes
 
 - Mini-lesson: trace a `while` loop in a table, then a `REPEAT UNTIL` in pseudocode; stress that REPEAT UNTIL stops when its condition is true.
-- Sample arcade and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-2/).
+- Sample arcade and Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#2.2).

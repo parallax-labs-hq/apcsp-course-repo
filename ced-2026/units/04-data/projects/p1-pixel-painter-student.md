@@ -64,4 +64,4 @@ College Board topic 2.1 (binary numbers), with 3.10 (lists); practices 2, 4. AP 
 
 ## Teacher notes
 
-- Answer key for the conversions and bit counts, and a sample program: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-4/).
+- Answer key for the conversions and bit counts, and a sample program: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#4.1).

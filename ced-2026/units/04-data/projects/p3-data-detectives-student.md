@@ -86,4 +86,4 @@ College Board topics 2.3 (extracting information from data), 2.4 (using programs
 ## Teacher notes
 
 - Pre-approve 3–4 data sets if your filter blocks portals; download them to the class drive.
-- Worked example with a public data set: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-4/).
+- Worked example with a public data set: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#4.3).

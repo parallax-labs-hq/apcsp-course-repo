@@ -75,4 +75,4 @@ College Board topic 3.9 (developing algorithms), intro to 3.17 (algorithmic effi
 
 ## Teacher notes
 
-- Answer key with several valid solutions per challenge: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-2/).
+- Answer key with several valid solutions per challenge: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#2.4).

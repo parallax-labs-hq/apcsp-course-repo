@@ -56,4 +56,4 @@ College Board topics 5.4 (crowdsourcing), 5.5 (legal and ethical concerns); prac
 ## Teacher notes
 
 - Approve every ethics review before any data collection. Use a district-approved form tool set to collect no email addresses.
-- Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-6/).
+- Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#6.2).

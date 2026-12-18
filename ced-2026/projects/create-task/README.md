@@ -24,3 +24,4 @@ The official rules are the College Board's, and they always win. Everything here
 - Keep the 9 hours of class time visible on the class calendar, and hold a submission check day (students show the "Final" status on each component) before the class deadline.
 - Students work individually for this course's Create task, even though the course is team-based. If you allow partners, read the College Board's collaboration rules first and make sure every student's PPR meets them.
 - Students who struggle with idea choice: offer the idea bank in the student guide; the program should be small.
+- A full sample Create task (program, video description, PPR, work log) and sample written responses at each level are on the [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#ct) (sign-in required). Use it to calibrate yourself before the task; never show it to students during the task.

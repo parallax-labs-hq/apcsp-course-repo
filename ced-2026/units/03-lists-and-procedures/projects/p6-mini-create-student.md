@@ -58,4 +58,4 @@ All of Big Idea 3, with 1.2–1.4; practices 1–4. Create task practice.
 ## Teacher notes
 
 - Score with the Create task checklist and the public scoring guidelines and samples on AP Central's [past exam questions](https://apcentral.collegeboard.org/courses/ap-computer-science-principles/exam/past-exam-questions) page.
-- Sample mini programs and feedback examples: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-3/).
+- Sample mini programs and feedback examples: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#3.6).

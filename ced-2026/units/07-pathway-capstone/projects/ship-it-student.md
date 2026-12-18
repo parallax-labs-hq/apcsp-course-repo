@@ -64,4 +64,4 @@ Reviews all five big ideas: Creative Development, Data, Algorithms and Programmi
 ## Teacher notes
 
 - Line up 3–4 willing clients before the exam. Keep projects small enough to finish in 18 days.
-- Example client briefs: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-7/).
+- Example client briefs: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#7).

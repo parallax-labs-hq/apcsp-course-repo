@@ -62,4 +62,4 @@ College Board topics 5.1 (beneficial and harmful effects), 5.2 (digital divide),
 ## Teacher notes
 
 - Exam-style practice: the multiple-choice section includes questions about a reading passage on a computing innovation. Have teams write and swap questions in that style.
-- Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-6/).
+- Debrief guide: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#6.1).

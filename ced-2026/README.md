@@ -45,6 +45,6 @@ Key public pages:
 
 ## Instructor resources
 
-Answer keys, sample solutions and Debrief answer guides are on the [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/) (sign-in required). They are never in this public repo.
+Answer keys (one per project, with walkthroughs, tested code and scoring samples at each rubric level, plus a full Create task sample) are on the [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/) (sign-in required). They are never in this public repo.
 
 *Framework checked against the College Board's public AP CSP pages on 2026-12-15.*

@@ -78,4 +78,4 @@ College Board topics 1.3 (design and development), 1.4 (identifying and correcti
 ## Teacher notes
 
 - Mini-lesson: `//` and `%` with clock arithmetic. Then trace one exam-style pseudocode expression with MOD.
-- Answer key for the test values and a sample kiosk: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-1/).
+- Answer key for the test values and a sample kiosk: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#1.3).

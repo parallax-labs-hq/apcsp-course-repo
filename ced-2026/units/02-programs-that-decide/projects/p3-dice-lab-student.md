@@ -80,4 +80,4 @@ College Board topics 3.15 (random values), 3.16 (simulations); practices 2, 5. A
 
 ## Teacher notes
 
-- Bring physical dice. The exact answer (the game is not fair) and sample code: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-2/).
+- Bring physical dice. The exact answer (the game is not fair) and sample code: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#2.3).

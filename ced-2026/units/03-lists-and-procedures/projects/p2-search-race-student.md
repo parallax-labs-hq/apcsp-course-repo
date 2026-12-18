@@ -71,4 +71,4 @@ College Board topics 3.11 (binary search), 3.17 (algorithmic efficiency); practi
 
 ## Teacher notes
 
-- Numbered index cards for day 1. Sample code and expected step counts: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/unit-3/).
+- Numbered index cards for day 1. Sample code and expected step counts: [instructor site](https://instructor.parallax-labs.org/apcsp/ced-2026/#3.2).
