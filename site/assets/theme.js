@@ -24,8 +24,7 @@
         layer: "over",
         rect: function (w, h, el) { var bar = el.querySelector(".panel-bar"), top = bar ? bar.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
         mode: /ghost=dots/.test(location.search) ? "dots" : "lines",
-        sequence: { src: "/assets/art/ghost-scream-blend.webp", frames: 28, use: 28, zero: 0.25, throat: 1.9, build: 3.0, tween: true },
-        depth: 0.25, // ghost lab #19 (parallax's pick 2026-12-18): blend of clips 2-4, 28 depth frames, tweened
+        shape: "none",   // parallax 2026-12-18: ghost face dropped, scan lines + glitch only (face work kept: ?ghostlab, ghost-scream-blend.webp)
         colors: ["#00d4f0", "#5b4cff", "#e0fbff"],
         size: 0.44,
         lines: 4,
