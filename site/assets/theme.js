@@ -19,6 +19,16 @@
     mbScript.onload = function () { var ml = document.createElement("script"); ml.src = "/assets/matrix-lab.js"; document.head.appendChild(ml); };
     document.head.appendChild(mbScript);
   }
+  if (hero && !reduce && !matrixLab) {                       // matrix blend LIVE (parallax 2026-12-18, version #1 rain): 5 s after load, then every 45 s while the tab is in view; click the Course monitor to play it now
+    var mbLive = document.createElement("script"); mbLive.src = "/assets/matrix-blend.js";
+    mbLive.onload = function () {
+      var mbx = window.PxMatrixBlend({ order: "rain", cell: 10, depth: 3 }), busy = false;
+      function go() { if (busy || document.hidden) return; busy = true; mbx.play(); setTimeout(function () { busy = false; }, 6000); }
+      setTimeout(go, 5000); setInterval(go, 45000);
+      if (monitor) { monitor.style.cursor = "pointer"; monitor.addEventListener("click", go); }
+    };
+    document.head.appendChild(mbLive);
+  }
   if (monitor && !reduce && !matrixLab) {
     var gmScript = document.createElement("script");
     gmScript.src = "/assets/ghost-machine.js";
