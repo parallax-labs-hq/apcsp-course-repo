@@ -59,6 +59,10 @@ Prepare a set of **AI-written test cases** for program 1, including two with wro
 2. Did the AI find the bug faster than you? Did it ever "fix" something that wasn't broken?
 3. What should you always do before trusting an AI fix?
 
-## Assessment
+## How you'll be scored
 
-The record sheets are CSP-3 evidence (finding and fixing errors in AI-generated code and test cases). The rubric is applied in the paired build project, and this lab is practice for it.
+This lab is practice for the paired build project, where CSP-3 is scored. Your record sheets show how close you are. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Code with and without AI (CSP-3) | Relies on AI-generated code without testing it, or cannot complete the task without AI. | Completes the task with and without AI but misses errors in AI code or credits AI help incompletely. | Writes working code with and without AI, finds and fixes errors in AI-generated code and test cases, and documents and credits all AI help. | Explains when AI help sped the work up and when it slowed it down, and adjusts how they use it as a result. |

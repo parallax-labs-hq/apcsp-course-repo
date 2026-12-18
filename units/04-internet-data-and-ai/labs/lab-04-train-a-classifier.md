@@ -54,6 +54,10 @@ Model 1 accuracy: ____ / 15  Model 2 accuracy: ____ / 15
 2. Why might the same item get different confidence scores?
 3. A recycling company wants to use your model. What would you tell them it can and can't do?
 
-## Assessment
+## How you'll be scored
 
-Score the record and explanations with the **CSP-1 rubric**. **Proficient:** explains how training data shapes the model, why a probabilistic system's outputs vary, and one strength and one limit of rule-based vs. trained systems. **Advanced:** the Day 2 prediction is specific, tested, and the surprise is explained.
+Your record and explanations are scored on this row. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| How AI models are built (CSP-1) | Describes AI as "smart" or "thinking" with no reference to data. | Says AI learns from data but can't connect a change in data to a change in results, or confuses rule-based and trained systems. | Explains how training data shapes a model, why a probabilistic system can give different outputs for the same input, and one strength and one limit of rule-based vs. trained systems. | Predicts how a specific change to training data or settings will change results, tests the prediction and explains any surprise. |

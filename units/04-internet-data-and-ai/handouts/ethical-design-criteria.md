@@ -28,3 +28,11 @@ Rate each criterion **Strong / Mixed / Weak / Not enough evidence**, and give ev
 One change that would most improve this system, and why:
 
 ______________________________________________________________
+
+## How you'll be scored
+
+Your evaluation is scored on this row (Lesson 4.9 adds the computing-careers part). Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Ethics and effects of AI (CSP-7) | Gives opinions about AI with no criteria or evidence. | Applies some ethical criteria, or names effects on society, but not both. | Evaluates a real AI system against ethical design criteria and explains its effects on society, the economy or culture, including on computing careers. | Weighs effects for different groups of people and proposes a design change or policy that would reduce harm. |

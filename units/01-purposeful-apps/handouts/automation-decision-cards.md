@@ -30,3 +30,11 @@ C. **Job applications:** a company receives 1,000 job applications. Should AI de
 | A | | | |
 | B | | | |
 | C | | | |
+
+## How you'll be scored
+
+Your Day 2 scenario task is scored on this row. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Choosing the level of automation (CSP-4) | Uses AI for every task, or for none, without reasoning. | Chooses a level of automation but the reason ignores the cost of errors. | Chooses automation, augmentation or no AI for a task, justifies it by the consequences of errors, and keeps a human in the loop where it matters. | Designs a workflow that changes the level of AI involvement step by step, with checkpoints where a person decides. |

@@ -83,6 +83,11 @@ main()
 2. Why can't you rely on the `instructions` alone to keep the app safe?
 3. If the teacher switched `ask_ai()` from mock to live, what in your code would change? Why?
 
-## Assessment
+## How you'll be scored
 
-The test log and the debrief answers are formative evidence for CSP-6, which is assessed in the AI Create Project. The input check is CSP-5 evidence.
+This lab is practice. Your test log and debrief answers are early evidence for CSP-6, which is scored in the AI Create Project. Your input check is CSP-5 evidence. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Build an AI application (CSP-6) | Application does not run, or its audience and purpose are unclear. | Application runs for a named audience, but testing is limited or unsafe responses go unaddressed. | Application serves a real audience; testing shows useful, safe and respectful responses, and the student fixed problems found in testing. | Gathers feedback from real users, iterates and documents how each change improved usefulness or safety. |
+| Privacy when using AI (CSP-5) | Enters personal or classmates' information into AI tools. | Knows personal data should stay out but cannot explain what the tool may do with it. | Explains what an AI tool may store or use, applies the district policy and writes prompts that contain no personal information. | Compares the data practices of two AI tool types (for example, cloud vs. local model) and recommends one for a task, with reasons. |

@@ -47,6 +47,10 @@ Read the made-up case: *a school district is testing a speech-to-text tool so st
 | Overall accuracy | | |
 | Training images per class | | |
 
-## Assessment
+## How you'll be scored
 
-Score Parts A and B together with the **CSP-2 rubric**. **Proficient:** traces a specific accuracy or bias problem to a training-data decision, names who is affected, and explains how a diverse team could have caught it. **Advanced:** designs and tests a fix (Part B) and reports whether it worked.
+Parts A and B are scored together on this row. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Data, accuracy and bias (CSP-2) | Does not connect training data to unfair or inaccurate results. | Names bias as a risk but cannot trace it to a specific data decision. | Traces a specific accuracy, privacy or bias problem to a training-data decision, names who is affected and explains how a diverse team could have caught it. | Designs and tests a fix (new data, a different labeling rule, a review step) and reports whether it worked. |

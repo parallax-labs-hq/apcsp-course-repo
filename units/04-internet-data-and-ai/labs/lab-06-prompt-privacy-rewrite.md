@@ -41,6 +41,10 @@ Students find out what happens to data they give an AI tool, then rewrite prompt
 3. **Test (10 min):** send three of your rewritten prompts. Did you still get useful help? If not, what general detail could you add that still isn't personal?
 4. **Reflect (5 min):** which prompts should never go to an AI tool at all, even rewritten? (Hint: 4.) What would you do instead?
 
-## Assessment
+## How you'll be scored
 
-Score the terms answers, rewrites and reflection with the **CSP-5 rubric**. **Proficient:** explains what the tool may store or use, applies the district policy and writes prompts with no personal information. **Advanced:** compares the data practices of two AI tool types (for example, a cloud chat assistant vs. a local model) and recommends one for a task.
+Your terms answers, rewrites and reflection are scored on this row. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| Privacy when using AI (CSP-5) | Enters personal or classmates' information into AI tools. | Knows personal data should stay out but cannot explain what the tool may do with it. | Explains what an AI tool may store or use, applies the district policy and writes prompts that contain no personal information. | Compares the data practices of two AI tool types (for example, cloud vs. local model) and recommends one for a task, with reasons. |

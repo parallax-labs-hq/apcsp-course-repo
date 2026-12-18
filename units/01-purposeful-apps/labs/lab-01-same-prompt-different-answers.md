@@ -55,6 +55,12 @@ Add one AI-use log entry for the lab.
 2. Prompt D: who should make that decision, and what role could AI play? Connect this to the human decisions in Lesson 1.4.
 3. What did you check, and how?
 
-## Assessment
+## How you'll be scored
 
-The record table and debrief answers are formative evidence for CSP-1 (probabilistic outputs), CSP-4 (choosing a level) and CSP-5 (following the data rules). They're scored on those rubrics in later tasks.
+This lab is practice: it isn't scored. Your record table and debrief answers are early evidence for the three AI targets below, which are scored in other tasks (the Lesson 1.5 scenario task for CSP-4, Lab 4 for CSP-1, Lab 6 for CSP-5). Aim for Proficient. Full rubrics: [AI target rubrics](https://ai-ed.omegabluecs.com/rubrics-ap-csp/).
+
+| | Beginning | Developing | Proficient | Advanced |
+|---|---|---|---|---|
+| How AI models are built (CSP-1) | Describes AI as "smart" or "thinking" with no reference to data. | Says AI learns from data but can't connect a change in data to a change in results, or confuses rule-based and trained systems. | Explains how training data shapes a model, why a probabilistic system can give different outputs for the same input, and one strength and one limit of rule-based vs. trained systems. | Predicts how a specific change to training data or settings will change results, tests the prediction and explains any surprise. |
+| Choosing the level of automation (CSP-4) | Uses AI for every task, or for none, without reasoning. | Chooses a level of automation but the reason ignores the cost of errors. | Chooses automation, augmentation or no AI for a task, justifies it by the consequences of errors, and keeps a human in the loop where it matters. | Designs a workflow that changes the level of AI involvement step by step, with checkpoints where a person decides. |
+| Privacy when using AI (CSP-5) | Enters personal or classmates' information into AI tools. | Knows personal data should stay out but cannot explain what the tool may do with it. | Explains what an AI tool may store or use, applies the district policy and writes prompts that contain no personal information. | Compares the data practices of two AI tool types (for example, cloud vs. local model) and recommends one for a task, with reasons. |
