@@ -13,7 +13,13 @@
 
   // ---------- Ghost in the machine: the course monitor's scan lines stretch like plastic as a face pushes through (ghost-machine.js, reusable) ----------
   var monitor = hero && hero.querySelector(".console");
-  if (monitor && !reduce) {
+  var matrixLab = /[?&]matrixlab/.test(location.search);   // ?matrixlab = parallax's review page for the matrix blend (whole UI to 3D cyan 0s and 1s, then back); not live yet
+  if (matrixLab) {
+    var mbScript = document.createElement("script"); mbScript.src = "/assets/matrix-blend.js";
+    mbScript.onload = function () { var ml = document.createElement("script"); ml.src = "/assets/matrix-lab.js"; document.head.appendChild(ml); };
+    document.head.appendChild(mbScript);
+  }
+  if (monitor && !reduce && !matrixLab) {
     var gmScript = document.createElement("script");
     gmScript.src = "/assets/ghost-machine.js";
     var lab = /[?&]ghostlab/.test(location.search);   // ?ghostlab = parallax's review page: 16 numbered ghost versions, one after another
