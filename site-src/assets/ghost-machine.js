@@ -52,12 +52,30 @@
     z += 0.04 * Math.exp(-Math.pow((v - 0.85) / 0.08, 2)) * (Math.abs(u) < 0.25 ? 1 : 0);             // chin
     return Math.max(0, z * (1 - Math.pow(r2, 6)));
   }
-  function blur(a, cols, rows, rad) {                 // separable box blur, run twice ~ gaussian
+  function blur(a, cols, rows, rad) {                 // separable box blur, run twice ~ gaussian (running sums: cost does not grow with rad)
     if (rad < 1) return a;
-    var out = a.slice(), tmp = new Float32Array(a.length), pass, r, i, s, n, k;
+    var out = a.slice(), tmp = new Float32Array(a.length), pass, r, i, s, n, lo, hi;
     for (pass = 0; pass < 2; pass++) {
-      for (r = 0; r < rows; r++) for (i = 0; i < cols; i++) { s = 0; n = 0; for (k = -rad; k <= rad; k++) { var j = i + k; if (j >= 0 && j < cols) { s += out[r * cols + j]; n++; } } tmp[r * cols + i] = s / n; }
-      for (i = 0; i < cols; i++) for (r = 0; r < rows; r++) { s = 0; n = 0; for (k = -rad; k <= rad; k++) { var q = r + k; if (q >= 0 && q < rows) { s += tmp[q * cols + i]; n++; } } out[r * cols + i] = s / n; }
+      for (r = 0; r < rows; r++) {
+        var o = r * cols; s = 0; n = 0;
+        for (i = 0; i <= Math.min(rad, cols - 1); i++) { s += out[o + i]; n++; }
+        for (i = 0; i < cols; i++) {
+          tmp[o + i] = s / n;
+          hi = i + rad + 1; lo = i - rad;
+          if (hi < cols) { s += out[o + hi]; n++; }
+          if (lo >= 0) { s -= out[o + lo]; n--; }
+        }
+      }
+      for (i = 0; i < cols; i++) {
+        s = 0; n = 0;
+        for (r = 0; r <= Math.min(rad, rows - 1); r++) { s += tmp[r * cols + i]; n++; }
+        for (r = 0; r < rows; r++) {
+          out[r * cols + i] = s / n;
+          hi = r + rad + 1; lo = r - rad;
+          if (hi < rows) { s += tmp[hi * cols + i]; n++; }
+          if (lo >= 0) { s -= tmp[lo * cols + i]; n--; }
+        }
+      }
     }
     return out;
   }
@@ -248,6 +266,7 @@
       function proj(px, py, z) { return [px, py - z * S * 0.9 * E * K]; }
       g.save(); g.beginPath(); g.rect(R.x, R.y, R.w, R.h); g.clip();
       var r, i, base = 0.22 * K, front = LP * ROWS * 1.08;
+      var STEP = Math.max(3, Math.round(COLS / 80));   // color stops every few points (fewer on big screens; gradients are the slow part)
       for (r = 0; r < ROWS; r++) {
         var py = R.y + (R.h * r) / (ROWS - 1);
         var rowA = Math.max(0, Math.min(1, (front - r) / 3)); if (rowA <= 0) continue;   // stage 2: lines sweep in from the top
@@ -260,7 +279,7 @@
           for (i = 0; i < COLS; i++) {
             var si = Math.max(0, Math.min(COLS - 1, i - shakeCols)), z = Z[r * COLS + si], P = proj(R.x + (R.w * i) / (COLS - 1) + dj, py, z);
             if (i === 0) { g.moveTo(P[0], P[1]); P0 = P; } else g.lineTo(P[0], P[1]);
-            if (i % 3 === 0 || i === COLS - 1) stops.push([P[0], i / (COLS - 1), z, SH[r * COLS + si]]);
+            if (i % STEP === 0 || i === COLS - 1) stops.push([P[0], i / (COLS - 1), z, SH[r * COLS + si]]);
             P1 = P;
           }
           var grad = g.createLinearGradient(P0[0], 0, P1[0], 0), span = P1[0] - P0[0] || 1, lastT = 0;
@@ -289,7 +308,7 @@
           for (var vr = 0; vr < ROWS; vr++) {
             var vpy = R.y + (R.h * vr) / (ROWS - 1), vz = Z[vr * COLS + cs], Q2 = proj(vx2, vpy, vz);
             if (vr === 0) g.moveTo(Q2[0], Q2[1]); else g.lineTo(Q2[0], Q2[1]);
-            if (vr % 3 === 0 || vr === ROWS - 1) {
+            if (vr % STEP === 0 || vr === ROWS - 1) {
               var va2 = fade * (base * 0.8 + E * K * (vz > 0.01 ? (0.1 + SH[vr * COLS + cs] * 0.6) * Math.min(1, vz * 6) : 0));
               vg.addColorStop(vr / (ROWS - 1), "rgba(" + mcol + "," + Math.min(1, va2).toFixed(3) + ")");
             }

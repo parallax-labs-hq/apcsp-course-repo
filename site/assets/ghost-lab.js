@@ -21,7 +21,9 @@
     {"n":17,"src":"/assets/art/ghost-lab-17.webp","frames":28,"desc":"Blend of 5, 9, 11, 13: clips 2-4 averaged, 28 frames","grid":9,"depth":0.25,"throat":1.9,"build":3.0},
     {"n":18,"src":"/assets/art/ghost-lab-18.webp","frames":72,"desc":"Same blend, 72 frames (every video frame)","grid":9,"depth":0.25,"throat":1.9,"build":3.0},
     {"n":19,"src":"/assets/art/ghost-lab-17.webp","frames":28,"desc":"Blend, 28 frames + tween (in-betweens drawn live)","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true},
-    {"n":20,"src":"/assets/art/ghost-lab-18.webp","frames":72,"desc":"Blend, 72 frames + tween (smoothest)","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true}];
+    {"n":20,"src":"/assets/art/ghost-lab-18.webp","frames":72,"desc":"Blend, 72 frames + tween (smoothest)","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true},
+    {"n":21,"src":"/assets/art/ghost-lab-17.webp","frames":28,"desc":"#19 across the whole screen, page dims behind it","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true,"full":0.8},
+    {"n":22,"src":"/assets/art/ghost-lab-17.webp","frames":28,"desc":"#19 across the whole screen, page stays lit","grid":9,"depth":0.25,"throat":1.9,"build":3.0,"tween":true,"full":0.25}];
   var monitor = document.querySelector(".hero .console"); if (!monitor || !window.PxGhostMachine) return;
   var css = document.createElement("style");
   css.textContent = ".gl-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:18px;padding:12px 22px;border-radius:14px;background:rgba(8,10,24,.92);border:1px solid rgba(0,212,240,.5);box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:inherit;color:#e0fbff}" +
@@ -36,22 +38,29 @@
   if (getComputedStyle(monitor).position === "static") monitor.style.position = "relative";
   var tag = document.createElement("div"); tag.className = "gl-tag"; monitor.appendChild(tag);
   var m = /[?&]ghostlab=(\d+)/.exec(location.search), i = m ? Math.max(0, Math.min(VERSIONS.length - 1, +m[1] - 1)) : 0;
-  var auto = true, gm = null, timer = 0, token = 0;
+  var auto = true, gm = null, timer = 0, token = 0, full = null;
   function label() { bar.querySelector('[data-a="auto"]').textContent = auto ? "Pause auto" : "Auto play"; }
   function play(n) {
     i = (n + VERSIONS.length) % VERSIONS.length; var v = VERSIONS[i], my = ++token;
     clearTimeout(timer); if (gm) gm.destroy();
     bar.querySelector(".gl-num").textContent = "#" + v.n; tag.textContent = "#" + v.n;
-    bar.querySelector(".gl-desc").innerHTML = v.desc + "<small>" + (v.grid ? "mesh" : "lines only") + " &middot; depth " + v.depth + " &middot; throat " + v.throat + (v.build ? " &middot; scream " + v.build + " s" : "") + " &middot; " + v.frames + " frames" + (v.tween ? " + tween" : "") + " &middot; " + (i + 1) + " of " + VERSIONS.length + "</small>";
+    bar.querySelector(".gl-desc").innerHTML = v.desc + "<small>" + (v.full ? "full screen &middot; " : "") + (v.grid ? "mesh" : "lines only") + " &middot; depth " + v.depth + " &middot; throat " + v.throat + (v.build ? " &middot; scream " + v.build + " s" : "") + " &middot; " + v.frames + " frames" + (v.tween ? " + tween" : "") + " &middot; " + (i + 1) + " of " + VERSIONS.length + "</small>";
     history.replaceState(null, "", "?ghostlab=" + v.n);
+    if (full) { full.remove(); full = null; }
+    var host = monitor;
+    if (v.full) {   // whole-screen test: a fixed layer over the page; the page dims behind it by v.full while the ghost shows
+      full = document.createElement("div");
+      full.style.cssText = "position:fixed;inset:0;z-index:9000;pointer-events:none;background:rgba(4,6,18,calc(var(--ghost,0)*" + v.full + "))";
+      document.body.appendChild(full); host = full;
+    }
     var img = new Image(); img.onload = function () {
       if (my !== token) return;
       gm = window.PxGhostMachine({
-        host: monitor, layer: "over",
-        rect: function (w, h, el) { var b = el.querySelector(".panel-bar"), top = b ? b.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
+        host: host, layer: "over",
+        rect: v.full ? function (w, h) { return { x: 0, y: 0, w: w, h: h }; } : function (w, h, el) { var b = el.querySelector(".panel-bar"), top = b ? b.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
         mode: "lines",
         sequence: { src: v.src, frames: v.frames, from: 0, use: v.frames, zero: 0.25, throat: v.throat, build: v.build || 2.5, tween: !!v.tween },
-        depth: v.depth, colors: ["#00d4f0", "#5b4cff", "#e0fbff"], size: 0.44, lines: 4, grid: v.grid, intensity: 1,
+        depth: v.depth, colors: ["#00d4f0", "#5b4cff", "#e0fbff"], size: v.full ? 0.38 : 0.44, lines: v.full ? 7 : 4, grid: v.full ? 14 : v.grid, intensity: 1,
         trigger: "manual",
         onEnd: function () { if (my === token && auto) timer = setTimeout(function () { play(i + 1); }, 1500); }
       });
