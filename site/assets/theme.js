@@ -19,7 +19,7 @@
     mbScript.onload = function () { var ml = document.createElement("script"); ml.src = "/assets/matrix-lab.js"; document.head.appendChild(ml); };
     document.head.appendChild(mbScript);
   }
-  if (hero && !reduce && !matrixLab) {                       // matrix blend LIVE (parallax 2026-12-18, version #1 rain): 5 s after load, then every 45 s while the tab is in view; click the Course monitor to play it now
+  if (hero && !reduce && !matrixLab && !/[?&]ghostlab/.test(location.search)) {                       // matrix blend LIVE (parallax 2026-12-18, version #1 rain): 5 s after load, then every 45 s while the tab is in view; click the Course monitor to play it now
     var mbLive = document.createElement("script"); mbLive.src = "/assets/matrix-blend.js";
     mbLive.onload = function () {
       var mbx = window.PxMatrixBlend({ order: "rain", cell: 10, depth: 3 }), busy = false;
@@ -29,26 +29,11 @@
     };
     document.head.appendChild(mbLive);
   }
-  if (monitor && !reduce && !matrixLab) {
+  if (monitor && !reduce && !matrixLab && /[?&]ghostlab/.test(location.search)) {   // parallax 2026-12-18: wireframe/scan lines off the live Course monitor; ghost-machine.js only loads for ?ghostlab
     var gmScript = document.createElement("script");
     gmScript.src = "/assets/ghost-machine.js";
     var lab = /[?&]ghostlab/.test(location.search);   // ?ghostlab = parallax's review page: 16 numbered ghost versions, one after another
     if (lab) gmScript.addEventListener("load", function () { var ls = document.createElement("script"); ls.src = "/assets/ghost-lab.js"; document.head.appendChild(ls); });
-    else gmScript.onload = function () {
-      window.PxGhostMachine({
-        host: monitor,
-        layer: "over",
-        rect: function (w, h, el) { var bar = el.querySelector(".panel-bar"), top = bar ? bar.offsetHeight : 0; return { x: 0, y: top, w: w, h: h - top }; },
-        mode: /ghost=dots/.test(location.search) ? "dots" : "lines",
-        shape: "none",   // parallax 2026-12-18: ghost face dropped, scan lines + glitch only (face work kept: ?ghostlab, ghost-scream-blend.webp)
-        colors: ["#00d4f0", "#5b4cff", "#e0fbff"],
-        size: 0.44,
-        lines: 4,
-        grid: /lines=h/.test(location.search) ? 0 : 9,   // mesh (vertical + horizontal); ?lines=h previews horizontal only
-        intensity: 1,
-        trigger: "loop"
-      });
-    };
     document.head.appendChild(gmScript);
   }
 
