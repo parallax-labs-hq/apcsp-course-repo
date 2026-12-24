@@ -738,6 +738,13 @@ if (COURSE.apExam) {
   });
 }
 
+// A unit that grows from one project to several gives its projects new addresses.
+// course.json "redirects" ({ "/old/": "/new/" }) keeps the old links working.
+for (const [from, to] of Object.entries(COURSE.redirects || {})) {
+  mkdirSync(join(OUT, from), { recursive: true });
+  writeFileSync(join(OUT, from, "index.html"), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"></head><body><p>This page moved to <a href="${to}">${to}</a>.</p></body></html>\n`);
+}
+
 // 404
 {
   page({ url: "/404-page/", title: "Page not found", body: `<p>That page isn't here. Try the <a href="/">course home</a> or the search box.</p>`, search: null });

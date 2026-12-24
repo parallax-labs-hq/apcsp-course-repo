@@ -1,0 +1,62 @@
+trip,day,weather,route,departs,minutes_late,riders
+1,Mon,clear,Eastside,07:10,3,124
+2,Mon,clear,Eastside,12:10,1,51
+3,Mon,clear,Eastside,17:10,2,120
+4,Mon,clear,pier 9,08:30,21,59
+5,Mon,clear,Foundry,08:00,2,76
+6,Tue,clear,Eastside,07:10,1,120
+7,Tue,clear,Eastside,12:10,2,45
+8,Tue,clear,Eastside,17:10,2,126
+9,Tue,clear,Pier 9,08:30,13,63
+10,Tue,clear,Foundry,08:00,0,93
+11,Wed,fog,Eastside,07:10,10,109
+12,Wed,fog,EASTSIDE ,12:10,2,48
+13,Wed,fog,Eastside,17:10,13,119
+14,Wed,fog,Pier 9,08:30,3,56
+15,Wed,fog,Foundry,08:00,4,79
+16,Thu,fog,Eastside,07:10,1,110
+17,Thu,fog,Eastside,12:10,1,
+18,Thu,fog,Eastside,17:10,15,111
+19,Thu,fog,Pier 9,08:30,8,47
+20,Thu,fog,Foundry,08:00,2,73
+21,Fri,clear,Eastside,07:10,9,123
+22,Fri,clear,Eastside,12:10,1,48
+23,Fri,Clear ,Eastside,17:10,3,129
+24,Fri,clear,Pier 9,08:30,14,53
+25,Fri,clear,Foundry,08:00,1,78
+26,Mon,clear,Eastside,07:10,2,114
+27,Mon,clear,Eastside,12:10,1,42
+28,Mon,clear,Eastside,17:10,2,125
+29,Mon,clear,Pier 9,08:30,0,66
+30,Mon,clear,Foundry,08:00,2,85
+31,Tue,clear,Eastside,07:10,2,123
+32,Tue,clear,Eastside,12:10,1,49
+33,Tue,clear,Eastside,17:10,3,122
+34,Tue,clear,Pier 9,08:30,-8,65
+35,Tue,clear,Foundry,08:00,3,77
+36,Wed,fog,Eastside,07:10,20,115
+37,Wed,fog,Eastside,12:10,23,49
+38,Wed,fog,Eastside,17:10,18,124
+39,Wed,fog,Pier 9,08:30,4,57
+40,Wed,fog,Foundry,08:00,19,70
+41,Thu,clear,Eastside,07:10,3,126
+42,Thu,clear,Eastside,12:10,17,1240
+43,Thu,clear,Eastside,17:10,4,129
+44,Thu,clear,Pier 9,08:30,3,53
+45,Thu,clear,Foundry,08:00,3,91
+46,Fri,fog,Eastside,07:10,2,111
+46,Fri,fog,Eastside,07:10,2,111
+47,Fri,fog,Eastside,12:10,3,44
+48,Fri,fog,Eastside,17:10,22,125
+49,Fri,fog,Pier 9,08:30,13,53
+50,Fri,fog,Foundry,08:00,1,87
+51,Mon,fog,Eastside,07:10,3,103
+52,Mon,fog,Eastside,12:10,2,44
+53,Mon,fog,Eastside,17:10,1,118
+54,Mon,fog,Pier 9,08:30,0,60
+55,Mon,fog,Foundry,08:00,0,78
+56,Tue,clear,Eastside,07:10,3,113
+57,Tue,clear,Eastside,12:10,3,43
+58,Tue,clear,Eastside,17:10,1,117
+59,Tue,clear,Pier 9,08:30,3,55
+60,Tue,clear,Foundry,08:00,2,89

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatekeepers (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-2/gatekeepers/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Gatekeepers (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-2/gatekeepers/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/" aria-current="page">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-2/">Unit 2</a> · Unit 2 team project · write the rules, swap, build, break</p>
+        <h1>Gatekeepers (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>5</b><span>client rules</span></li><li><b>12</b><span>tests or more</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Turn a client&#39;s messy rules into a <strong>spec so clear that another team can build it without asking you a question</strong>. Then swap: they build your gate, you build theirs, and everyone tests what they get back.</p>
+<p>Most software fails before anyone writes code. Somebody wrote &quot;under 12&quot; and somebody else read &quot;12 and under.&quot;</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> Pier 9 Arena in Kestrel Bay, a made-up city, is hosting the Harbor Cup esports final. Coach Dee Ramos sent these gate rules from a phone, in a hurry:</p>
+<blockquote>
+<ol>
+<li>Players wear a badge and come in from 8:00. Fans need a ticket and come in from 10:00.</li>
+<li>Kids under 12 need an adult.</li>
+<li>No big bags unless staff checked them.</li>
+<li>Nobody new gets in after 8 at night. Except players.</li>
+<li>If it&#39;s a no, tell them why.</li>
+</ol>
+</blockquote>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>A sign says &quot;Must be this tall to ride,&quot; with a line. If you&#39;re exactly as tall as the line, can you ride?</li>
+<li>Write the rule &quot;you need a ticket and you can&#39;t have a big bag&quot; as a Python Boolean expression.</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do <code>and</code>, <code>or</code> and <code>not</code> turn a rule in English into one that a computer can follow?</li>
+<li>Does the <strong>order</strong> of your <code>if</code> and <code>elif</code> checks change what the user sees?</li>
+<li>Who gets <strong>left out</strong> by a rule that looks fair on paper?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>A spec</strong> says what the program must do for every input, without saying how to code it.</li>
+<li><strong>A decision table</strong> has one row for each case: the inputs on the left, the exact output on the right.</li>
+<li><strong>Boundary cases</strong> sit right on the edge of a rule: exactly 10:00, exactly 12 years old. Test each edge and both sides of it.</li>
+<li><strong>Times as numbers:</strong> use the 24-hour clock, so 10:00 is <code>1000</code> and 8 at night is <code>2000</code>.</li>
+<li>An <code>if</code> / <code>elif</code> chain stops at the first true condition. Separate <code>if</code> statements are all checked.</li>
+<li>Official help: <a href="https://docs.python.org/3/tutorial/controlflow.html#if-statements" rel="noopener">if statements</a>, <a href="https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not" rel="noopener">Boolean operations</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>List every question the rules don&#39;t answer. Send up to 5 to Coach Ramos (your teacher). Decide the rest yourselves and write down why.</td>
+<td>At least 4 unclear spots found</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write the spec: inputs, outputs, decision table. Write 12 or more tests and <strong>keep them secret</strong>. Swap specs.</td>
+<td>The other team has your spec only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Build the other team&#39;s gate from their spec. <strong>No talking about the rules:</strong> put questions in writing, and they fix the spec, not just answer you.</td>
+<td>Questions log</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Test the gate they built for you. For each failure decide: was it the <strong>code</strong> or the <strong>spec</strong>? Fix and rerun. Debrief.</td>
+<td>Results table</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Write the spec and tests without AI. On Day 4 you may give the coding assistant <strong>your spec only</strong> and ask it to build the gate. Run your tests on its version too: did it guess at an unclear spot instead of asking? Credit and log it. <strong>No-AI path:</strong> skip this, or trade specs with a third team.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>A spec with inputs, exact outputs and a decision table that covers every rule.</li>
+<li>A list of at least 4 unclear spots and what you decided.</li>
+<li>At least 12 tests with expected results, covering every rule and every boundary.</li>
+<li>A working gate built from the other team&#39;s spec, using <code>if</code>, <code>elif</code> or nested <code>if</code>, Boolean operators, and a loop that asks again after a bad role.</li>
+<li>A results table that blames each failure on the code or on the spec.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your specs and tests.</li>
+<li>A fan has no ticket <strong>and</strong> a big bag. What does your gate say? Is that the most helpful message?</li>
+<li><strong>Fairness:</strong> find one person who should get in but whom these rules turn away. Rewrite the rule and add a test for it.</li>
+<li>Your gate checks one person and stops. What would it need to handle a whole line of people?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your spec (first and final versions), your unclear-spots list and your tests.</li>
+<li><input disabled="" type="checkbox"> The gate your team built, with credits.</li>
+<li><input disabled="" type="checkbox"> The results table.</li>
+<li><input disabled="" type="checkbox"> Your own paragraph: pick one Boolean expression from your gate and explain every part. Name one input that makes it true and one that makes it false.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The spec</td>
+<td>Repeats the client&#39;s rules</td>
+<td>Adds detail, but a builder still has to guess</td>
+<td>Every rule, output and boundary is stated; 4 or more unclear spots settled with reasons</td>
+<td>The other team built it with no rule questions, or each question led to a better spec</td>
+</tr>
+<tr>
+<td>The gate</td>
+<td>Doesn&#39;t run</td>
+<td>Runs, but breaks a rule in the spec</td>
+<td>Follows the spec for every rule, with clear reasons for each &quot;no&quot;</td>
+<td>Checks are ordered so the user gets the most useful reason, and the team can defend the order</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Few tests, or no expected results</td>
+<td>Typical cases only</td>
+<td>12 or more tests on every rule and both sides of every boundary</td>
+<td>Tests uncover a real failure, traced correctly to code or spec, then fixed and rerun</td>
+</tr>
+<tr>
+<td>Fairness and explaining (scored for each person)</td>
+<td>Missing</td>
+<td>Says a rule is unfair without saying to whom</td>
+<td>Names who is left out, rewrites the rule and tests it; explains a Boolean expression correctly</td>
+<td>Also explains what the fairer rule costs the client</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 2.1, 2.2, 2.3, 2.6; practices 1.A, 2.A, 3.D, 3.F, 4.A, 5.B. AI target if you use the Day 4 option: CSP-3.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

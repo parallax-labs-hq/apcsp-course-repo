@@ -34,7 +34,12 @@
 | [Lab 4 · Train a classifier](labs/lab-04-train-a-classifier.md) | 4.5, 4.7 | CSP-1 (assessed) | 2 |
 | [Lab 5 · Data audit](labs/lab-05-data-audit.md) | 4.7 | CSP-2 (assessed) | 2 |
 | [Lab 6 · Prompt privacy rewrite](labs/lab-06-prompt-privacy-rewrite.md) | 4.3 | CSP-5 (assessed) | 1 |
+| [Team project · Storm Routes *(draft)*](projects/1-storm-routes-student.md) | 4.1, 4.2 | — | 4 |
+| [Team project · Ferry Data Desk *(draft)*](projects/2-ferry-data-desk-student.md) | 4.3, 4.4 | — | 5 |
+| [Team project · Model on the Stand *(draft)*](projects/3-model-on-the-stand-student.md) | 4.5–4.7 | CSP-1, CSP-2, CSP-4, CSP-7 (practice) | 5 |
 | Review and Unit 4 Progress Check | 4.1–4.7 | — | 2 |
+
+Team projects marked *(draft)* are optional choices, not extra required days. Each one can stand in for lesson days; [pacing](../../course-guide/pacing.md#team-projects-for-teachers-to-choose-from-draft) shows which.
 
 Suggested order: 4.1 → 4.2 → 4.3 → Lab 6 → 4.4 → 4.5 → 4.6 → Lab 4 → 4.7 → Lab 5 → 4.8 → 4.9 → review.
 

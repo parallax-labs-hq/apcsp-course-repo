@@ -33,7 +33,11 @@
 |---|---|---|---|
 | [Lab 1 · Same prompt, different answers](labs/lab-01-same-prompt-different-answers.md) | 1.3; practices 3.F, 5.E | CSP-1, CSP-4, CSP-5 | 2 |
 | [Project · A mini app for a real user](projects/mini-app-for-a-real-user.md) | 1.1–1.7 | CSP-3 (assessed) | 5 |
+| [Team project · Harbor Cup Kit *(draft)*](projects/1-harbor-cup-kit-student.md) | 1.1, 1.2, 1.5–1.7 | — | 4 |
+| [Team project · Lantern Code *(draft)*](projects/2-lantern-code-student.md) | 1.2, 1.4, 1.7 | — | 3 |
 | Review and Unit 1 Progress Check | 1.1–1.7 | — | 2 |
+
+Team projects marked *(draft)* are optional choices, not extra required days. Each one can stand in for lesson days; [pacing](../../course-guide/pacing.md#team-projects-for-teachers-to-choose-from-draft) shows which.
 
 ## Handouts
 

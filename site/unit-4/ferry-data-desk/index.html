@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferry Data Desk (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-4/ferry-data-desk/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Ferry Data Desk (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-4/ferry-data-desk/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/" aria-current="page">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-4/">Unit 4</a> · Unit 4 team project · check the headline</p>
+        <h1>Ferry Data Desk (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>5</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>61</b><span>rows of messy data</span></li><li><b>1</b><span>headline to check</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>A news site says one ferry route is the worst in the city. You have the raw data. <strong>Clean it, question it, and publish the truth</strong>, including what the data can&#39;t tell anyone.</p>
+<p>A true number can still make a false headline.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The story:</strong> The Daily Gull, the news site in made-up Kestrel Bay, ran this: <strong>&quot;EASTSIDE FERRY IS CITY&#39;S LATEST: More late trips than any other route!&quot;</strong> Eastside riders are angry. The ferry office is embarrassed. Both sides want someone to check.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>A student who plays 30 games loses 10. A student who plays 5 games loses 4. Who had more losses? Who had the worse season?</li>
+<li>You see a row that says a ferry left &quot;−8 minutes late.&quot; What are three things that might have happened?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How can <strong>cleaning</strong> decisions change an answer?</li>
+<li>When should you compare <strong>counts</strong>, and when should you compare <strong>rates</strong>?</li>
+<li>What can your data <strong>not</strong> tell you, even when your code is perfect?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li>Download <a href="/files/units/04-internet-data-and-ai/projects/files/ferry_log.csv">ferry_log.csv</a>: 12 made-up weekdays of trips. The columns are <code>trip</code>, <code>day</code>, <code>weather</code>, <code>route</code>, <code>departs</code>, <code>minutes_late</code> and <code>riders</code>.</li>
+<li>The ferry office calls a trip <strong>late</strong> when it leaves <strong>more than 5</strong> minutes late. Each boat holds <strong>150</strong> people.</li>
+<li><strong>Read it in:</strong> <code>csv.DictReader</code> gives one dictionary for each row, so <code>row[&quot;route&quot;]</code> is the route. Everything arrives as text: use <code>int()</code> for numbers.</li>
+<li><strong>Clean text:</strong> <code>.strip()</code> removes extra spaces and <code>.title()</code> fixes capitals.</li>
+<li><strong>Rate</strong> = how many were late ÷ how many there were.</li>
+<li><strong>Metadata</strong> is data about data, such as when and where a fare card was tapped. It can say more about a person than you&#39;d expect.</li>
+<li>Official help: <a href="https://docs.python.org/3/library/csv.html#csv.DictReader" rel="noopener">csv</a>, <a href="https://docs.python.org/3/library/stdtypes.html#string-methods" rel="noopener">string methods</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Read all 61 rows by eye. Hunt for problems. Decide what to do with each kind and write it in a cleaning log.</td>
+<td>Cleaning log with reasons</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write a procedure that cleans the rows. Print how many you read, fixed and skipped.</td>
+<td>Matches your log</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Test the headline: late trips for each route as a count <strong>and</strong> a rate. Then ask one question of your own. Check each answer by hand on 10 rows.</td>
+<td>Two answers, hand-checked</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Look for a <strong>second explanation</strong>: does weather matter? Draw one honest chart. Do the fare-card task below.</td>
+<td>Chart with labels and a zero baseline</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Publish: a new headline, 100 words, the chart, and a &quot;What we don&#39;t know&quot; box. Another team fact-checks it. Debrief.</td>
+<td>Fact-check form signed</td>
+</tr>
+</tbody></table>
+<p><strong>The fare-card task:</strong> the ferry office offers to publish its tap log, &quot;with names removed.&quot; Here is one card:</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Time</th>
+<th>Stop</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4471</td>
+<td>Mon 6:58 AM</td>
+<td>Eastside</td>
+</tr>
+<tr>
+<td>4471</td>
+<td>Mon 5:02 PM</td>
+<td>Old Ferry Terminal</td>
+</tr>
+<tr>
+<td>4471</td>
+<td>Tue 6:57 AM</td>
+<td>Eastside</td>
+</tr>
+<tr>
+<td>4471</td>
+<td>Tue 12:04 PM</td>
+<td>Old Ferry Terminal</td>
+</tr>
+<tr>
+<td>4471</td>
+<td>Tue 12:31 PM</td>
+<td>Harbor Point Clinic stop</td>
+</tr>
+<tr>
+<td>4471</td>
+<td>Wed 6:59 AM</td>
+<td>Eastside</td>
+</tr>
+</tbody></table>
+<p>What could a stranger work out about this person? Write the office a two-sentence answer: publish it, change it first, or don&#39;t publish it.</p>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Clean the data and answer the headline question without AI. For your own question, you may ask the coding assistant for help. Give it the column names, not the whole file, check its answer by hand on 10 rows, credit it and log it. <strong>No-AI path:</strong> ask another team to review your code.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>A cleaning log that lists every problem row and what you did.</li>
+<li>A program with a list, a loop that filters, and procedures that return counts or averages.</li>
+<li>Late trips by route as a count and a rate, and by weather.</li>
+<li>One labeled chart, on paper or in an approved spreadsheet.</li>
+<li>An article with a &quot;What we don&#39;t know&quot; box, and an answer to the fare-card task.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your program.</li>
+<li>The Daily Gull&#39;s sentence was true. What made the headline misleading?</li>
+<li><strong>Impact:</strong> suppose the city had cut Eastside trips because of that headline. Who would it have hurt?</li>
+<li>A computer could use this log to <strong>predict</strong> tomorrow&#39;s late trips. What would it get wrong if it had only ever seen clear days?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The cleaning log, the program and its output.</li>
+<li><input disabled="" type="checkbox"> The article, chart and fact-check form.</li>
+<li><input disabled="" type="checkbox"> The fare-card answer.</li>
+<li><input disabled="" type="checkbox"> Your own paragraph: one conclusion the data supports and one it doesn&#39;t, each with a number.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cleaning</td>
+<td>Problems missed</td>
+<td>Problems fixed without reasons, or bad rows guessed at</td>
+<td>Every kind of problem found, with a reason for fixing or skipping each</td>
+<td>Shows whether a different cleaning choice would change the answer</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>Program doesn&#39;t run</td>
+<td>Counts only, or answers not checked by hand</td>
+<td>Counts and rates by route and by weather, checked by hand</td>
+<td>Explains how weather and route mix together, and what small numbers can&#39;t prove</td>
+</tr>
+<tr>
+<td>Telling the truth</td>
+<td>Repeats or reverses the headline without evidence</td>
+<td>Correct, but limits are missing or the chart misleads</td>
+<td>Fair headline, honest chart and real limits</td>
+<td>A reader who disagrees could check every claim from the article</td>
+</tr>
+<tr>
+<td>Privacy (scored for each person)</td>
+<td>Missing</td>
+<td>&quot;It&#39;s fine, names are removed&quot; or &quot;never share data&quot;</td>
+<td>Says what the taps reveal and gives a workable answer</td>
+<td>Suggests a version that&#39;s still useful, and explains what is lost</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 4.3, 4.4, with 3.1 and 3.2; practices 1.B, 2.B, 3.F, 4.A, 5.A, 5.B.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

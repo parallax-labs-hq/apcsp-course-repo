@@ -57,6 +57,21 @@ This page shows where each College Board topic and each AI target is taught. Top
 | 5.4 Emerging Technology | [Lesson 5.4 · Emerging technology](../units/05-computing-technologies/lesson-04-emerging-technology.md) |
 | 5.5 Career Exploration | [Lesson 5.5 · Career exploration and the pathway](../units/05-computing-technologies/lesson-05-career-exploration.md) |
 
+### Team projects (draft)
+
+| Project | Unit | College Board topics |
+|---|---|---|
+| [Harbor Cup Kit](../units/01-purposeful-apps/projects/1-harbor-cup-kit-student.md) | 1 | 1.1, 1.2, 1.5–1.7 |
+| [Lantern Code](../units/01-purposeful-apps/projects/2-lantern-code-student.md) | 1 | 1.2, 1.4, 1.7 |
+| [Gatekeepers](../units/02-selection-and-iteration/projects/1-gatekeepers-student.md) | 2 | 2.1–2.3, 2.6 |
+| [Line Lab](../units/02-selection-and-iteration/projects/2-line-lab-student.md) | 2 | 2.3–2.6, 1.7 |
+| [Lost and Found](../units/03-lists-and-procedures/projects/1-lost-and-found-student.md) | 3 | 3.1, 3.2 |
+| [Guardrails](../units/03-lists-and-procedures/projects/2-guardrails-student.md) | 3 | 3.1–3.3, 1.3 |
+| [Storm Routes](../units/04-internet-data-and-ai/projects/1-storm-routes-student.md) | 4 | 4.1, 4.2 |
+| [Ferry Data Desk](../units/04-internet-data-and-ai/projects/2-ferry-data-desk-student.md) | 4 | 4.3, 4.4 |
+| [Model on the Stand](../units/04-internet-data-and-ai/projects/3-model-on-the-stand-student.md) | 4 | 4.5–4.7 |
+| [Repair Café](../units/05-computing-technologies/projects/1-repair-cafe-student.md) | 5 | 5.1–5.3 |
+
 ### AI Create Project
 
 The [AI Create Project](../projects/ai-create-project/) (mid March to April 30) draws on Units 1–4 and assesses CSP-6.

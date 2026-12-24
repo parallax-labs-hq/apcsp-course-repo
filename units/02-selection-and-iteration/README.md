@@ -30,7 +30,11 @@
 |---|---|---|---|
 | [Lab 2 · Debug the AI](labs/lab-02-debug-the-ai.md) | 2.6; practices 3.D, 3.F | CSP-3 | 2 |
 | [Project · Paired build: without AI, then with AI](projects/paired-build-with-and-without-ai.md) | 2.1–2.6 | CSP-3, CSP-4 (both assessed) | 5 |
+| [Team project · Gatekeepers *(draft)*](projects/1-gatekeepers-student.md) | 2.1–2.3, 2.6 | CSP-3 (option) | 4 |
+| [Team project · Line Lab *(draft)*](projects/2-line-lab-student.md) | 2.3–2.6, 1.7 | — | 4 |
 | Review and Unit 2 Progress Check | 2.1–2.6 | — | 2 |
+
+Team projects marked *(draft)* are optional choices, not extra required days. Each one can stand in for lesson days; [pacing](../../course-guide/pacing.md#team-projects-for-teachers-to-choose-from-draft) shows which.
 
 ## Handouts
 

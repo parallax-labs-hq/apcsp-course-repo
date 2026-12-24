@@ -23,6 +23,14 @@
 | 5.4 | [Emerging technology](lesson-04-emerging-technology.md) | 5.4 (5.4.A) | 5.A | CSP-7 | 3 |
 | 5.5 | [Career exploration and the pathway](lesson-05-career-exploration.md) | 5.5 (5.5.A) | 5.A | CSP-7 (EXT) | 3 |
 
+## Projects
+
+| Item | Covers | AI targets | Days |
+|---|---|---|---|
+| [Team project · Repair Café *(draft)*](projects/1-repair-cafe-student.md) | 5.1–5.3 | CSP-4 (practice) | 4 |
+
+Team projects marked *(draft)* are optional choices, not extra required days. Each one can stand in for lesson days; [pacing](../../course-guide/pacing.md#team-projects-for-teachers-to-choose-from-draft) shows which.
+
 ## Handouts
 
 - [Troubleshooting log](handouts/troubleshooting-log.md) (Lesson 5.3; used again in AP Networking)

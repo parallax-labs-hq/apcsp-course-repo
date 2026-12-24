@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Code (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-1/lantern-code/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Lantern Code (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-1/lantern-code/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/" aria-current="page">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-1/">Unit 1</a> · Unit 1 team project · bits you can see across a room</p>
+        <h1>Lantern Code (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>3</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>16</b><span>messages in 4 bits</span></li><li><b>1</b><span>light</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Invent a <strong>code made of light flashes</strong> that lets a ferry talk to a dock with no radio and no Internet. Then send real messages across the room to a team that has only your code book.</p>
+<p>Bits don&#39;t mean anything by themselves. They mean what both sides agreed they mean.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> the Old Ferry Terminal in Kestrel Bay, a made-up harbor city. In thick fog the radios fail, so the crew wants a backup signal. Ms. Zara Quill, an engineering teacher who loves technology a little too much, proposed a 40-page light language with 900 messages. The crew asked for one card they can use with cold hands.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>How many different signals can you send with one light that is either on or off? With two flashes in a row?</li>
+<li>Your friend writes <code>101</code>. How do you know if it means &quot;one hundred one&quot; or five?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do bits stand for <strong>numbers</strong>, and how can the same bits stand for a <strong>message</strong>?</li>
+<li>How many messages fit in a fixed number of bits, and what does one more bit buy you?</li>
+<li>What goes wrong when a system <strong>runs out of bits</strong>, or stores a number that bits can&#39;t hold exactly?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li>With <em>n</em> bits you get 2ⁿ patterns. Python writes that as <code>2 ** n</code>.</li>
+<li><strong>Number to bits:</strong> <code>format(11, &quot;04b&quot;)</code> gives <code>1011</code>, always 4 digits long. <strong>Bits to number:</strong> <code>int(&quot;1011&quot;, 2)</code> gives <code>11</code>.</li>
+<li><strong>Fixed length matters.</strong> If every pattern has the same length, the receiver knows where one message ends and the next begins.</li>
+<li><strong>Overflow</strong> is what happens when a counter needs more bits than it has. <strong>Round-off</strong> is what happens when a decimal can&#39;t be stored exactly.</li>
+<li><strong>A check bit</strong> is one extra bit that helps the receiver notice a mistake. One way: choose it so the total number of 1s is always even.</li>
+<li>Official help: <a href="https://docs.python.org/3/library/functions.html#format" rel="noopener">format()</a>, <a href="https://docs.python.org/3/library/functions.html#int" rel="noopener">int()</a>, <a href="https://docs.python.org/3/tutorial/floatingpoint.html" rel="noopener">why decimals round off</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Pick the 10 messages the crew needs most. Decide how many bits, how long a flash lasts, and how a message starts. Write the one-page code book.</td>
+<td>Someone outside your team can read it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write a short Python helper that turns a message number into flashes and back. Practice, then send 5 messages to another team that has <strong>only your code book</strong>. Record every flash they wrote down.</td>
+<td>Send log: sent, received, right or wrong</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add a check bit and send 5 more, with one flash wrong on purpose. Test the limits (below). Debrief.</td>
+<td>Did they catch the wrong one?</td>
+</tr>
+</tbody></table>
+<p><strong>Test the limits:</strong> (a) The crew asks for 7 more messages. Do they fit? (b) A 4-bit passenger counter shows 15 and one more person boards. What does it show? Prove it in Python with <code>%</code>. (c) Add <code>0.1 + 0.1 + 0.1</code> for three small fuel top-ups. Is the total exactly 0.3?</p>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Use a phone light, a flashlight or cards held up (white is 1, dark is 0). Keep flashes slow, no faster than one per second: fast flashing can trigger seizures in some people. If anyone in the room is sensitive to flashing light, use the cards.</p>
+</blockquote>
+<p><strong>AI in this project:</strong> none is needed, and none is used.</p>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>A one-page code book: at least 10 messages, all the same length, with a start signal.</li>
+<li>A helper program that goes both ways.</li>
+<li>A send log with at least 10 messages and your error rate.</li>
+<li>Answers to the three limit tests, with program output.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your code book, log and program.</li>
+<li>Your check bit caught one wrong flash. Would it catch <strong>two</strong> wrong flashes? Test it, then explain.</li>
+<li><strong>Impact:</strong> who on the crew might not be able to use a light code? What would you add for them?</li>
+<li>Your light has no idea whether the dock was even watching. How could the sender find out that a message arrived?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The code book, helper program and send log.</li>
+<li><input disabled="" type="checkbox"> The limit tests.</li>
+<li><input disabled="" type="checkbox"> Your own paragraph: decode a pattern your teacher gives you, showing your work by hand.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The code</td>
+<td>Patterns repeat or are missing</td>
+<td>10 messages, but lengths differ or there&#39;s no start signal</td>
+<td>10 or more messages, one fixed length, a clear start signal; bit count explained with 2ⁿ</td>
+<td>Bits chosen with growth in mind, with the cost of each extra bit explained</td>
+</tr>
+<tr>
+<td>Helper program</td>
+<td>Doesn&#39;t run</td>
+<td>Works one way only</td>
+<td>Turns numbers into patterns and back correctly</td>
+<td>Also makes and checks the check bit</td>
+</tr>
+<tr>
+<td>Testing with people</td>
+<td>No log</td>
+<td>Fewer than 10 messages, or errors not recorded</td>
+<td>10 or more messages logged, error rate worked out, one change made because of it</td>
+<td>Finds an error the check bit misses and explains why</td>
+</tr>
+<tr>
+<td>Limits of bits</td>
+<td>Missing</td>
+<td>Names overflow or round-off without evidence</td>
+<td>Shows both with program output and explains why each happens</td>
+<td>Connects each one to a real system it could harm</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 1.2, 1.4, 1.7; practices 1.A, 2.A, 3.F, 4.D.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

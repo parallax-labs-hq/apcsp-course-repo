@@ -18,6 +18,11 @@
     "units/02-selection-and-iteration/handouts/reuse-and-attribution-guide.md",
     "units/03-lists-and-procedures/handouts/library-checklist.md"
   ],
+  "redirects": {
+    "/unit-1/project/": "/unit-1/mini-app-for-a-real-user/",
+    "/unit-2/project/": "/unit-2/paired-build-with-and-without-ai/",
+    "/unit-3/project/": "/unit-3/practice-project/"
+  },
   "theme": "csp",
   "lean": "--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);",
   "icons": {"tools": "terminal", "labs": "terminal"},

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost and Found (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-3/lost-and-found/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Lost and Found (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-3/lost-and-found/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/" aria-current="page">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-3/">Unit 3</a> · Unit 3 team project · four procedures that must fit together</p>
+        <h1>Lost and Found (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>4</b><span>teammates, 4 procedures</span></li><li><b>4</b><span>matching lists</span></li><li><b>12</b><span>tests or more</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Build the program that runs an arena&#39;s <strong>lost-and-found desk</strong>. Each teammate writes one procedure from a written agreement, without seeing the others&#39; code. On Day 3 you plug them together.</p>
+<p>If the agreement is good, they fit the first time. If it isn&#39;t, you&#39;ll find out fast.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> the lost-and-found desk at Pier 9 Arena in made-up Kestrel Bay. After the last tournament it held 31 hoodies, 11 of them black. Mr. Gary Pendergast, a history teacher, has now claimed the wrong hoodie twice.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>You have a list of 5 items and you remove the one at index 1. What is at index 1 now?</li>
+<li>What&#39;s the difference between a procedure that <strong>prints</strong> an answer and one that <strong>returns</strong> it?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do lists keep a program manageable when there are 5 items, or 5,000?</li>
+<li>What must a <strong>procedure&#39;s description</strong> say so a teammate can use it without reading the code?</li>
+<li>What should a lost-and-found desk <strong>not</strong> store?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>Matching lists:</strong> <code>items[2]</code>, <code>colors[2]</code>, <code>places[2]</code> and <code>details[2]</code> all describe the same object. Add to one, add to all. Remove from one, remove from all.</li>
+<li><strong>An agreement for a procedure</strong> gives its name, its parameters, what it returns, and what happens in odd cases, such as nothing found.</li>
+<li><strong>A stand-in</strong> is a tiny fake version that returns a fixed answer, so teammates can use your procedure before you finish it: <code>def count_by_place(place): return 2</code>.</li>
+<li><strong>Return a list of spots</strong> (indexes) rather than printing, so other code can use the answer.</li>
+<li>Official help: <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists" rel="noopener">lists</a>, <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions" rel="noopener">defining functions</a>.</li>
+</ul>
+<h2 id="the-four-procedures"><a class="anchor" href="#the-four-procedures" aria-hidden="true" tabindex="-1">#</a>The four procedures</h2>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Its job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>add_item(item, color, place, detail)</code></td>
+<td>Adds one object to all four lists; returns how many the desk now has</td>
+</tr>
+<tr>
+<td><code>find_items(word, color)</code></td>
+<td>Returns the spots that match; a blank color matches any color</td>
+</tr>
+<tr>
+<td><code>count_by_place(place)</code></td>
+<td>Returns how many objects were found at one place</td>
+</tr>
+<tr>
+<td><code>claim_item(spot)</code></td>
+<td>Removes one object from all four lists; returns <code>True</code>, or <code>False</code> for a spot that doesn&#39;t exist</td>
+</tr>
+</tbody></table>
+<p>The <code>detail</code> is private: something only the owner would know, such as &quot;whale tag on the zipper.&quot; Staff can see it. Visitors never do.</p>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Finish the agreement: capital letters? extra spaces? nothing found? a negative spot? Write 3 tests for <strong>each</strong> procedure. Write the stand-ins.</td>
+<td>The menu runs on stand-ins alone</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Build your procedure and pass its tests on your own.</td>
+<td>3 or more tests pass</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Replace the stand-ins one at a time, testing after each. Build the menu together.</td>
+<td>Join log</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Another team brings 5 lost objects (on cards) and one false claim. Fix, retest, Debrief.</td>
+<td>Did the false claim fail?</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Write the agreement, your tests and your procedure without AI. On Day 3 you may ask the coding assistant to review <strong>one</strong> procedure and suggest a test you missed. Check it, credit it, log it. <strong>No-AI path:</strong> a teammate does the review.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>Four matching lists that stay the same length, whatever the user does.</li>
+<li>Four procedures that follow the agreement, each with a docstring. At least two <strong>return</strong> a value the menu uses in a decision or a loop.</li>
+<li>At least 12 tests, including an empty desk, no match, a spot that&#39;s too big and a negative spot.</li>
+<li>A claim step that asks for the private detail without showing it.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your program.</li>
+<li>Remove an item from three of the four lists. What does the program show next? Why is that worse than a crash?</li>
+<li><strong>Privacy:</strong> the arena wants to add a &quot;name and phone number&quot; list so it can call people. What would you say, and what could it do instead?</li>
+<li>Your search looks at every item, one by one. When would that become too slow?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The agreement, the program and the tests.</li>
+<li><input disabled="" type="checkbox"> The join log.</li>
+<li><input disabled="" type="checkbox"> Your own half page: your procedure, its parameters, what it returns, how it uses selection and iteration, and two calls with different results.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lists</td>
+<td>Lists missing or not used</td>
+<td>Lists used, but they can fall out of step</td>
+<td>All four stay matched through every add and claim</td>
+<td>Explains or builds a better way to keep one object&#39;s facts together</td>
+</tr>
+<tr>
+<td>Procedures and fit</td>
+<td>Procedures missing</td>
+<td>They run, but ignore the agreement or print instead of return</td>
+<td>All four follow the agreement, return values and work in the menu</td>
+<td>They fit with no changes on Day 3, or the agreement was improved and the reason logged</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>No tests</td>
+<td>Typical cases only</td>
+<td>12 or more tests, including empty, missing, too-big and negative</td>
+<td>Finds a list-matching mistake through a test and explains it</td>
+</tr>
+<tr>
+<td>Explaining your part (scored for each person)</td>
+<td>Missing</td>
+<td>Describes the job, not the code</td>
+<td>Explains parameters, return value, selection and iteration, with two different calls</td>
+<td>Explains how the program would be written without the procedure, and what that would cost</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 3.1, 3.2, with 2.6 and 4.3 (privacy preview); practices 2.B, 2.C, 3.B, 3.C, 3.E, 5.B.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair Café (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-5/project/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Repair Café (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-5/project/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/" aria-current="page">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-5/">Unit 5</a> · Unit 5 team project · hide a fault, find a fault, save a computer</p>
+        <h1>Repair Café (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>2</b><span>faults to write</span></li><li><b>3</b><span>computers to judge</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Write two computer mysteries for another team to solve, then solve theirs with <strong>as few tests as you can</strong>. Finish by deciding which of three old computers to repair, upgrade or recycle.</p>
+<p>Anyone can swap parts until something works. A technician finds out what&#39;s wrong first.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> The Tinker Yard, a community workshop in made-up Kestrel Bay, runs a free Repair Café on Saturdays. Mr. Gary Pendergast, a history teacher, is first in line. He says his laptop is haunted. Ms. Zara Quill, an engineering teacher, is behind him, offering to rebuild it from scratch.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>A lamp won&#39;t turn on. List three possible causes. Which would you check first, and why?</li>
+<li>What is lost when a computer loses power suddenly, and what isn&#39;t?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do the <strong>hardware</strong>, the <strong>operating system</strong> and the <strong>apps</strong> depend on each other?</li>
+<li>Why change only <strong>one thing at a time</strong>?</li>
+<li>How do you decide whether an old computer is worth <strong>saving</strong>?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>The method:</strong> symptoms, possible causes, one test, result, repeat. Then confirm the fix and write it down.</li>
+<li><strong>Layers:</strong> device, network, settings, app. A good first test rules out a whole layer.</li>
+<li><strong>A good test</strong> can prove you wrong. &quot;Does the problem happen in another app too?&quot; splits the possibilities in half.</li>
+<li>Use the <a href="/unit-5/handouts/troubleshooting-log/">troubleshooting log</a> for each case.</li>
+<li>Official help pages to judge and cite: <a href="https://support.microsoft.com/windows" rel="noopener">Windows support</a>, <a href="https://support.google.com/chromebook" rel="noopener">Chromebook help</a>, <a href="https://support.apple.com/mac" rel="noopener">Mac support</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Write two <strong>fault cards</strong> in different layers. The front has the customer&#39;s words. The secret side has the real cause and the result of at least 8 tests someone might try.</td>
+<td>Teacher checks that each card can be solved and is safe</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Repair round: one team is the customer, the other the technicians. Technicians ask for <strong>one test at a time</strong>, and the customer reads the result. Log every step. Swap, twice.</td>
+<td>Two finished logs, with test counts</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The three computers (below): repair, upgrade or recycle each one, within $120 total.</td>
+<td>Decision sheet</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Write a one-page help guide for your trickiest fault, for someone who is scared of computers. A person outside your team follows it. Debrief.</td>
+<td>They could follow it alone</td>
+</tr>
+</tbody></table>
+<p><strong>The three computers:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What&#39;s in it</th>
+<th>What&#39;s wrong</th>
+<th>Who wants it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td>4-core CPU, 4 GB memory, 500 GB hard drive</td>
+<td>Very slow to start and to switch apps</td>
+<td>A student who writes essays with many tabs open</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>2-core CPU, 2 GB memory that can&#39;t be upgraded; its operating system no longer gets updates</td>
+<td>Works, slowly</td>
+<td>The front desk, for online sign-ups with names and emails</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>6-core CPU, 16 GB memory, 256 GB solid-state drive</td>
+<td>The battery lasts 10 minutes; the case is cracked</td>
+<td>A musician who records at home, near an outlet</td>
+</tr>
+</tbody></table>
+<p><strong>Price list:</strong> 8 GB memory, $25. 500 GB solid-state drive, $40. Battery, $55. New case, $60. Your labor is free.</p>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Fault cards are <strong>paper only</strong>. Don&#39;t change settings on school computers, open a power supply or puncture a battery. Never write a &quot;fix&quot; that turns off security or runs commands someone found online.</p>
+</blockquote>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Write your fault cards without AI. On Day 4 you may give the chat assistant the <strong>symptoms only</strong> for one case and compare its advice with your log: was it right, safe and in a sensible order? Log it. <strong>No-AI path:</strong> compare your log with an official help page.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>Two fault cards in different layers, each with 8 or more test results that fit the real cause.</li>
+<li>Two finished troubleshooting logs that change one thing at a time.</li>
+<li>A decision for each of the three computers, with costs and a reason that names a part and what it does.</li>
+<li>What happens to the <strong>data</strong> on any computer you recycle or give away.</li>
+<li>A one-page help guide that a beginner has tested.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your logs and decisions.</li>
+<li>Which single test ruled out the most in your cases? Why?</li>
+<li><strong>Impact:</strong> old computers become waste. Which of your three decisions is best for the planet, and does that match what&#39;s best for the user?</li>
+<li>Two of these computers will join the Tinker Yard&#39;s network. What would you want to know about that network first?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The fault cards, logs and decision sheet.</li>
+<li><input disabled="" type="checkbox"> The help guide, with notes from the person who tested it.</li>
+<li><input disabled="" type="checkbox"> Your own paragraph: explain one fault by naming the layer, the part and how the test proved it.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fault cards</td>
+<td>Missing, or can&#39;t be solved</td>
+<td>Solvable, but some test results contradict the cause</td>
+<td>Two layers, 8 or more test results each, all consistent</td>
+<td>Includes a believable wrong turn that a careful technician can rule out</td>
+</tr>
+<tr>
+<td>Finding the fault</td>
+<td>Guesses at fixes</td>
+<td>Finds it, but changes several things at once or has log gaps</td>
+<td>One change at a time, logged, fix confirmed</td>
+<td>Each test is chosen to rule out the most, and the log says why</td>
+</tr>
+<tr>
+<td>Three computers</td>
+<td>Decisions without reasons</td>
+<td>Reasons don&#39;t match the parts or the budget</td>
+<td>Each decision fits the part, the user and the budget, with a plan for the data</td>
+<td>Compares two options for one computer, including waste and security</td>
+</tr>
+<tr>
+<td>Explaining it (scored for each person)</td>
+<td>Missing</td>
+<td>Names a part without its job</td>
+<td>Explains the fault through layer, part and proof, in plain words</td>
+<td>A beginner could use the explanation to avoid the problem next time</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 5.1, 5.2, 5.3 (optional unit, not on the AP Exam); practices 4.A, 4.D, 5.A. AI target practiced: CSP-4.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

@@ -29,7 +29,11 @@
 |---|---|---|---|
 | [Lab 3 · Calling an AI](labs/lab-03-calling-an-ai.md) | 3.2, 3.3; practices 2.C, 3.F, 4.C | CSP-6 (intro), CSP-5 (applied) | 3 |
 | [Project · Practice project to AI Create Project standards](projects/practice-project.md) | 3.1–3.3 | CSP-3 (assessed); CSP-6 (practice) | 6 |
+| [Team project · Lost and Found *(draft)*](projects/1-lost-and-found-student.md) | 3.1, 3.2 | — | 4 |
+| [Team project · Guardrails *(draft)*](projects/2-guardrails-student.md) | 3.1–3.3, 1.3 | CSP-4, CSP-5, CSP-6 (practice) | 4 |
 | Review and Unit 3 Progress Check | 3.1–3.3 | — | 2 |
+
+Team projects marked *(draft)* are optional choices, not extra required days. Each one can stand in for lesson days; [pacing](../../course-guide/pacing.md#team-projects-for-teachers-to-choose-from-draft) shows which.
 
 ## Handouts
 

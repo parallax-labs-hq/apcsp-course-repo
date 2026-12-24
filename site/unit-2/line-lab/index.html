@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line Lab (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-2/line-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Line Lab (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-2/line-lab/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/" aria-current="page">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-2/">Unit 2</a> · Unit 2 team project · run a thousand nights before lunch</p>
+        <h1>Line Lab (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>1,000</b><span>simulated nights</span></li><li><b>3</b><span>plans to compare</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Write a <strong>simulation</strong> of a snack line, run it for a thousand pretend nights, and tell the owner which plan to pay for.</p>
+<p>You can&#39;t hire a second worker &quot;just to see.&quot; You can try it in code for free.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> Rosa Vance, owner of the Glitch &amp; Grind gaming café in made-up Kestrel Bay, runs the snack stand during the Harbor Cup final. The two-hour rush is brutal, and people leave when the line passes 8. She has three plans:</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>How it serves</th>
+<th>Cost for the night</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>One counter: 1 customer every minute</td>
+<td>$0 extra</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Two counters: 2 customers every minute</td>
+<td>$90</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>One counter plus order-ahead: 3 customers every 2 minutes</td>
+<td>$50</td>
+</tr>
+</tbody></table>
+<p>In any minute, 0, 1, 2 or 3 new customers join the line, each equally likely.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>Think of a line you&#39;ve waited in that suddenly got long. What changed?</li>
+<li>On average, how many customers join each minute? Which plans can keep up?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do a <strong>loop</strong>, a <strong>condition</strong> and a <strong>random number</strong> work together to imitate something real?</li>
+<li>Why run it <strong>1,000 times</strong> instead of once?</li>
+<li>What did your simulation <strong>leave out</strong>, and could that change your advice?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>A simulation</strong> is a simple stand-in for something real. You choose what to keep and what to ignore.</li>
+<li><strong>Loop in a loop:</strong> the inside loop is one night, minute by minute. The outside loop repeats the night.</li>
+<li><strong>Keep the biggest so far:</strong> start <code>longest</code> at 0, and replace it whenever the line beats it.</li>
+<li><strong>Every other minute:</strong> <code>minute % 2 == 0</code> is true on even minutes.</li>
+<li><strong>Check it with cases you can do by hand</strong> before you trust it: nobody ever comes, or 3 people come every minute.</li>
+<li>Official help: <a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements" rel="noopener">for and range</a>, <a href="https://docs.python.org/3/library/random.html#random.randint" rel="noopener">random.randint</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Predict</strong> which plan wins. Act out 10 minutes with a die (1 or 2 is nobody, 3 is one, 4 is two, 5 or 6 is three) and keep a trace table.</td>
+<td>Trace table and prediction, dated</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Code one night: 120 minutes, plan A. Print the longest line and how many are still waiting.</td>
+<td>Passes both by-hand checks</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Repeat for 1,000 nights. Report the average longest line, the worst night, and the percent of nights the line stayed at 8 or under. Run all three plans, 3 times each.</td>
+<td>Results table</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Write Rosa a half-page recommendation. Trade it with another team, who tries to poke a hole in it. Debrief.</td>
+<td>Recommendation, with one reply to a critic</td>
+</tr>
+</tbody></table>
+<p>Look hard at the Day 1 die rule. Is it the same as &quot;0 to 3, equally likely&quot;? If not, fix it before you roll.</p>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Build the one-night version without AI. For Day 3, you may ask the coding assistant to help you repeat it for 1,000 nights. Rerun both by-hand checks on whatever it gives you, credit it and log it. <strong>No-AI path:</strong> write the outer loop yourselves; it&#39;s about six lines.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>A program with a loop inside a loop, selection and random numbers.</li>
+<li>A trace table for 10 minutes that matches what the code does.</li>
+<li>Two checks you can work out by hand, with the expected answers written first.</li>
+<li>Results for all three plans, each run at least 3 times.</li>
+<li>A recommendation that uses numbers <strong>and</strong> cost.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your runs.</li>
+<li>Was your Day 1 prediction right? What did the simulation show that you didn&#39;t expect?</li>
+<li><strong>Impact:</strong> Rosa uses your simulation to decide who works on Saturday. Who is affected if it&#39;s wrong?</li>
+<li>Your program remembers only one number, the longest line. What would you need to store to graph the line minute by minute?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The program, trace table, checks and results table.</li>
+<li><input disabled="" type="checkbox"> The recommendation and your reply to the critic.</li>
+<li><input disabled="" type="checkbox"> Your own paragraph: change one number in the program, predict what will happen, run it and explain the result.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The simulation</td>
+<td>Doesn&#39;t run</td>
+<td>Runs one night, or the line can go below zero</td>
+<td>Runs 1,000 nights correctly for all three plans</td>
+<td>Easy to change: one place for each setting, and a new plan tested</td>
+</tr>
+<tr>
+<td>Checking it</td>
+<td>No checks</td>
+<td>Checked only by &quot;it looks right&quot;</td>
+<td>Two by-hand cases with expected answers written first; trace table matches</td>
+<td>Finds a mistake through a check, and explains it</td>
+</tr>
+<tr>
+<td>The recommendation</td>
+<td>An opinion</td>
+<td>Uses numbers but ignores cost or bad nights</td>
+<td>Weighs the typical night, the worst night and the cost, and says what the simulation left out</td>
+<td>Shows how the advice would change if one assumption changed, with a run to prove it</td>
+</tr>
+<tr>
+<td>Explaining your part (scored for each person)</td>
+<td>Missing</td>
+<td>Describes the code in general</td>
+<td>Predicts, runs and explains a change to one number</td>
+<td>Explains why the result varies between runs, and by how much</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 2.3, 2.4, 2.5, 2.6, with 1.7 (random numbers); practices 1.D, 2.A, 3.A, 3.F.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

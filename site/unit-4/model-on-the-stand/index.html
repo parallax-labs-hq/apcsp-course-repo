@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model on the Stand (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-4/model-on-the-stand/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Model on the Stand (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-4/model-on-the-stand/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/" aria-current="page">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-4/">Unit 4</a> · Unit 4 team project · train it, test it, put it on trial</p>
+        <h1>Model on the Stand (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>5</b><span>class periods</span></li><li><b>4–5</b><span>teammates</span></li><li><b>40</b><span>visits to learn from</span></li><li><b>1</b><span>verdict</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Train a small prediction model for a clinic, discover what it learned, and then hold a <strong>hearing</strong>: should real people&#39;s appointments depend on it?</p>
+<p>It scores 90% on the data it learned from. That number is about to fall apart.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> Harbor Point Clinic in made-up Kestrel Bay. When a patient misses a visit, that time is wasted. The clinic wants a model that <strong>flags</strong> visits likely to be missed. A flagged slot gets double-booked, so if both people come, someone waits an extra hour.</p>
+<p>All of the data is made up. No row is a real person.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>You learned to tell whether a banana is ripe by looking at examples. What if every example had come from one tree?</li>
+<li>A model is right 70% of the time. What else would you want to know before you trusted it?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How does a model <strong>learn</strong> from data, and why test it on data it has never seen?</li>
+<li>How can a model be unfair to a group even if you never tell it <strong>which group anyone is in</strong>?</li>
+<li>Who should be <strong>responsible</strong> when a model&#39;s guess costs someone something?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>Your model is one cutoff:</strong> flag a visit when <code>travel_minutes</code> is above a number. <strong>Training</strong> means trying every cutoff and keeping the one that makes the fewest mistakes. Bigger models do the same thing with millions of numbers.</li>
+<li><strong>The files:</strong> <a href="/files/units/04-internet-data-and-ai/projects/files/clinic_old.csv">clinic_old.csv</a> (40 visits, to train on) and <a href="/files/units/04-internet-data-and-ai/projects/files/clinic_test.csv">clinic_test.csv</a> (30 later visits, to test on). Open the test file <strong>only</strong> to test. The columns are <code>visit</code>, <code>neighborhood</code>, <code>travel_minutes</code> (the usual trip to the clinic), <code>days_ahead</code> (how early the visit was booked) and <code>missed</code>.</li>
+<li>On Day 3 you also get <a href="/files/units/04-internet-data-and-ai/projects/files/clinic_new.csv">clinic_new.csv</a> (30 later visits, for training a fix).</li>
+<li><strong>A false alarm</strong> here is a person who kept their visit but was flagged. <strong>A miss</strong> is a skipped visit that nobody flagged.</li>
+<li><strong>A baseline</strong> is the simplest thing you could do instead. Here: flag nobody.</li>
+<li>Official help: <a href="https://docs.python.org/3/library/csv.html#csv.DictReader" rel="noopener">csv</a>. For the hearing: the <a href="/unit-4/handouts/ethical-design-criteria/">ethical design criteria</a> handout.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Write <code>count_correct(rows, column, cutoff)</code>, then <code>train(rows, column)</code>, which tries every cutoff from 0 to 60. Train on the old data.</td>
+<td>Cutoff and training score</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Test on the test file. Compare with flagging nobody. Count false alarms <strong>for each neighborhood</strong>.</td>
+<td>Results table</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Investigate: what was different when the old data was collected? (Ask the clinic; your teacher has one fact for you.) Pick a fix, <strong>predict</strong> the result, then train on the new data and test.</td>
+<td>Prediction, then result</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prepare the hearing. Roles: <strong>builder</strong>, <strong>clinic manager</strong>, <strong>patients&#39; advocate</strong>, <strong>auditor</strong>, and a <strong>judge</strong> from another team. Each brings one exhibit with a number in it.</td>
+<td>Exhibits ready</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The hearing: 2 minutes for each role, then questions. The judge writes a verdict: use it, use it with conditions, or don&#39;t use it. Debrief.</td>
+<td>Written verdict with reasons</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Write the training and testing code without AI, so you know exactly what your model does. While preparing the hearing, you may ask the chat assistant for questions a tough judge might ask. Pick the best ones and log it. <strong>No-AI path:</strong> ask another team.</p>
+</blockquote>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>This project talks about missed medical visits in a made-up clinic. Nobody has to share anything about their own health, travel or family.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>Training and testing code you wrote, using lists, loops and return values.</li>
+<li>A results table: training score, test score, the flag-nobody baseline, and false alarms by neighborhood, for the first model <strong>and</strong> your fix.</li>
+<li>One sentence tracing the unfair result back to a specific <strong>data decision</strong>.</li>
+<li>A written verdict that names who is responsible when the model is wrong, and how a patient can object.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your results.</li>
+<li>The model never saw the <code>neighborhood</code> column. How did it end up treating neighborhoods differently?</li>
+<li>Your fix scored well on 30 visits. What would you check before trusting it for a year?</li>
+<li><strong>Another choice:</strong> keep the model, but change what a flag <em>does</em>. Suggest one, and say who is better off.</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The code and the results table.</li>
+<li><input disabled="" type="checkbox"> Your exhibit from the hearing, and the verdict you received.</li>
+<li><input disabled="" type="checkbox"> Your own half page: automate, augment or no AI for this clinic? Use a number, name who pays for an error, and say where a person checks.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Training and testing</td>
+<td>Doesn&#39;t run, or tested on the training data</td>
+<td>Runs, but there&#39;s no baseline or the scores are mixed up</td>
+<td>Trained, tested on unseen data and compared with the baseline, all correct</td>
+<td>Explains why training and test scores differ so much</td>
+</tr>
+<tr>
+<td>Data, accuracy and bias</td>
+<td>Says the model is &quot;wrong&quot; or &quot;biased&quot; with no evidence</td>
+<td>Shows one group has more false alarms, but not why</td>
+<td>Traces the false alarms to how the old data was collected, names who is affected, and says who could have caught it</td>
+<td>Predicts what the fix will do, tests it, reports whether it worked, and names what&#39;s still wrong</td>
+</tr>
+<tr>
+<td>The hearing</td>
+<td>No exhibit</td>
+<td>Exhibit has no number, or the role ignores the evidence</td>
+<td>Each role makes a case from evidence, using the ethical design criteria</td>
+<td>Answers the other side&#39;s strongest point fairly</td>
+</tr>
+<tr>
+<td>Your judgment (scored for each person)</td>
+<td>An opinion</td>
+<td>Picks a level, but ignores the cost of errors</td>
+<td>Chooses a level, justified by who pays for an error, with a person checking where it matters</td>
+<td>Adds a rule for watching the model over time and switching it off</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 4.5, 4.6, 4.7, 1.3; practices 1.C, 2.B, 3.F, 5.A, 5.B, 5.C, 5.E. AI targets practiced: CSP-1, CSP-2, CSP-4, CSP-7.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

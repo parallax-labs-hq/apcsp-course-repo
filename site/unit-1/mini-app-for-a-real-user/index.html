@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini App, Real User · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-1/mini-app-for-a-real-user/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Mini App, Real User · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-1/mini-app-for-a-real-user/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/" aria-current="page">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-1/">Unit 1</a> · Unit 1 project</p>
+        <h1>Mini App, Real User</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>1</b><span>real user</span></li><li><b>2</b><span>features</span></li><li><b>5</b><span>test cases or more</span></li></ul>
+        <a class="button" href="/unit-1/mini-app-for-a-real-user/mini-app-for-a-real-user-student.pdf" download>Download the printable brief (PDF)</a>
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Build a small Python app that helps the person and solves the problem you described in Lesson 1.2. Hand in a <strong>working app</strong> with a short write-up.</p>
+<p>Build one feature <strong>without AI</strong> and one feature <strong>with a coding assistant</strong>, then test, credit and explain both. The point is to find out what AI help is really worth.</p>
+</blockquote>
+<h2 id="what-youll-make"><a class="anchor" href="#what-youll-make" aria-hidden="true" tabindex="-1">#</a>What you&#39;ll make</h2>
+<ul>
+<li><strong>A Python app</strong> that runs without errors and has a clear purpose for your user.</li>
+<li><strong>A test table</strong> with at least 5 test cases: inputs, expected output and actual output.</li>
+<li><strong>A write-up,</strong> one page or a 2-minute recording: what your app does and who it&#39;s for; how the feature without AI and the feature with AI compared (what was faster, what was wrong, what you fixed); and one error you found in AI-written code or tests, and how you fixed it.</li>
+</ul>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<p>Your app must have these:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>A purpose.</strong> It solves one problem for your user from Lesson 1.2.</li>
+<li><input disabled="" type="checkbox"> <strong>Input.</strong> At least two inputs with <code>input()</code>.</li>
+<li><input disabled="" type="checkbox"> <strong>Variables and strings.</strong> Values stored in variables, and at least one string operation.</li>
+<li><input disabled="" type="checkbox"> <strong>Math.</strong> At least one mathematical expression, and <code>random</code> if it fits your app.</li>
+<li><input disabled="" type="checkbox"> <strong>Output.</strong> Clear output that helps the user.</li>
+<li><input disabled="" type="checkbox"> <strong>Two features.</strong> Feature 1 built without AI; feature 2 built with a coding assistant.</li>
+<li><input disabled="" type="checkbox"> <strong>Credit.</strong> An <code># AI-assisted:</code> comment on every AI-suggested line you kept, with matching AI-use log entries.</li>
+</ul>
+<h2 id="your-choices"><a class="anchor" href="#your-choices" aria-hidden="true" tabindex="-1">#</a>Your choices</h2>
+<table>
+<thead>
+<tr>
+<th>You choose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Your user and problem</td>
+<td>From your Lesson 1.2 work, revised if you need to</td>
+</tr>
+<tr>
+<td>Which feature gets AI help</td>
+<td>Either feature, as long as it is small</td>
+</tr>
+<tr>
+<td>Write-up format</td>
+<td>One page, or a 2-minute recording</td>
+</tr>
+</tbody></table>
+<h2 id="milestones"><a class="anchor" href="#milestones" aria-hidden="true" tabindex="-1">#</a>Milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Due</th>
+<th>What&#39;s done by then</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Plan</td>
+<td>Day 1</td>
+<td>Revised purpose statement, list of inputs and outputs, flowchart; teacher sign-off</td>
+</tr>
+<tr>
+<td>2 · Feature 1</td>
+<td>Day 2</td>
+<td>Built without AI, with 3 test cases; a classmate has tested it</td>
+</tr>
+<tr>
+<td>3 · Feature 2</td>
+<td>Day 3</td>
+<td>Built with a coding assistant; every kept line checked and credited</td>
+</tr>
+<tr>
+<td>4 · User test</td>
+<td>Day 4</td>
+<td>Two classmates have used it as your user would; you have revised it</td>
+</tr>
+<tr>
+<td>5 · Submit</td>
+<td>Day 5</td>
+<td>Final code, test table and write-up</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Use only the district-provisioned coding assistant inside the approved editor, and only for feature 2. Prompts describe the feature, never real people. Credit every kept line with an <code># AI-assisted:</code> comment and log it in your <a href="/unit-1/handouts/ai-use-log/">AI-use log</a>. Code you can&#39;t explain doesn&#39;t go in your app. Working without AI? Build both features yourself, and review an AI-written version of one feature that your teacher gives you.</p>
+</blockquote>
+<h2 id="questions-to-plan-with"><a class="anchor" href="#questions-to-plan-with" aria-hidden="true" tabindex="-1">#</a>Questions to plan with</h2>
+<ol>
+<li>What does your user need to type in, and what do they need to see?</li>
+<li>What is the smallest app that would actually help them?</li>
+<li>Which feature is small enough to try with AI, so you can check every line?</li>
+<li>What inputs might break your app?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>input()</code> and <code>print()</code></td>
+<td>Getting input and showing output</td>
+</tr>
+<tr>
+<td><code>int()</code> and <code>float()</code></td>
+<td>Turning typed text into numbers</td>
+</tr>
+<tr>
+<td>f-strings, <code>.upper()</code>, <code>.title()</code>, <code>len()</code></td>
+<td>Working with strings</td>
+</tr>
+<tr>
+<td><code>random.randint()</code> and <code>random.choice()</code></td>
+<td>Chance, if your app needs it</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Your app must not ask for or store real personal information: no real names, ages, addresses or phone numbers. Use made-up examples in your code and your tests.</p>
+</blockquote>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your code, with <code># AI-assisted:</code> comments.</li>
+<li><input disabled="" type="checkbox"> Your test table (5 or more tests).</li>
+<li><input disabled="" type="checkbox"> Your write-up.</li>
+<li><input disabled="" type="checkbox"> Your AI-use log.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<ol>
+<li>Which feature was faster to build, and which was easier to explain? Why?</li>
+<li>Describe one thing the coding assistant got wrong. How did you catch it?</li>
+<li>What did your user test change in your app?</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App requirements</td>
+<td>Doesn&#39;t run</td>
+<td>Runs; some requirements missing</td>
+<td>Runs and meets every requirement</td>
+<td>Also handles bad input, or serves a second user</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>No tests</td>
+<td>A few tests</td>
+<td>5 or more tests with expected and actual output</td>
+<td>Tests include tricky inputs that led to fixes</td>
+</tr>
+<tr>
+<td>Coding with and without AI</td>
+<td>Relied on AI code without testing it</td>
+<td>Both features work, but AI errors missed or credit incomplete</td>
+<td>Working code with and without AI; an AI error found and fixed; all AI help credited</td>
+<td>Explains when AI sped the work up and when it slowed it down</td>
+</tr>
+<tr>
+<td>Write-up</td>
+<td>Missing</td>
+<td>General statements</td>
+<td>Answers every part with examples</td>
+<td>Specific, with what you would do differently</td>
+</tr>
+</tbody></table>
+<p>Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">parallax-labs.org/ai-edu</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

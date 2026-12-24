@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storm Routes (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-4/storm-routes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Storm Routes (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-4/storm-routes/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/" aria-current="page">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-4/">Unit 4</a> · Unit 4 team project · a network that survives the worst night</p>
+        <h1>Storm Routes (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>8</b><span>places to connect</span></li><li><b>$45k</b><span>budget</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Design a network that connects eight places in a harbor city and <strong>keeps working when any one link is cut</strong>, on a budget that doesn&#39;t quite feel like enough. Prove it with a program, then defend who got the backup links and who didn&#39;t.</p>
+<p>The Internet stays up because someone paid for a second path. Someone else decided who would wait.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> Kestrel Fiber, the Internet provider for made-up Kestrel Bay. Last winter one storm cut one cable, and the whole Eastside neighborhood was offline for two days.</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Place</th>
+<th>Letter</th>
+<th>Place</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>H</strong></td>
+<td>Kestrel Fiber&#39;s hub, the way out to the Internet</td>
+<td><strong>G</strong></td>
+<td>Gullwing Mall</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>The Foundry tech district</td>
+<td><strong>C</strong></td>
+<td>Harbor Point Clinic</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Pier 9 Arena</td>
+<td><strong>E</strong></td>
+<td>Eastside High School</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Old Ferry Terminal</td>
+<td><strong>S</strong></td>
+<td>Eastside Community Shelter</td>
+</tr>
+</tbody></table>
+<p><strong>Links you can buy</strong> (cost in thousands of dollars). Nothing else can be built.</p>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Cost</th>
+<th>Link</th>
+<th>Cost</th>
+<th>Link</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HF</td>
+<td>4</td>
+<td>PT</td>
+<td>3</td>
+<td>PE</td>
+<td>8</td>
+</tr>
+<tr>
+<td>HP</td>
+<td>5</td>
+<td>PC</td>
+<td>4</td>
+<td>ES</td>
+<td>3</td>
+</tr>
+<tr>
+<td>HT</td>
+<td>6</td>
+<td>TG</td>
+<td>7</td>
+<td>CS</td>
+<td>10</td>
+</tr>
+<tr>
+<td>FG</td>
+<td>3</td>
+<td>GC</td>
+<td>4</td>
+<td>TS</td>
+<td>12</td>
+</tr>
+<tr>
+<td>FC</td>
+<td>5</td>
+<td>CE</td>
+<td>9</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Budget: 45.</strong></p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>Draw 4 dots. What&#39;s the fewest lines that connect them all? What&#39;s the fewest that still connect them after you erase any one line?</li>
+<li>When you send a photo, does it all have to take the same path?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>How do <strong>packets</strong>, <strong>routing</strong> and <strong>redundancy</strong> keep a network working when part of it fails?</li>
+<li>What&#39;s the difference between <strong>bandwidth</strong> and <strong>latency</strong>, and which one does your design change?</li>
+<li>When there isn&#39;t enough money for everyone, <strong>who decides</strong> who gets the backup path?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li><strong>Redundancy</strong> means more than one path between two places. It costs money and buys <strong>fault tolerance</strong>.</li>
+<li><strong>Dynamic routing:</strong> when a path fails, routers send packets another way, if there is one.</li>
+<li><strong>Hops</strong> are the links a packet crosses. More hops usually means more latency.</li>
+<li>Download <a href="/files/units/04-internet-data-and-ai/projects/files/route_check.py">route_check.py</a>. Write your network as a list of links, such as <code>[&quot;HF&quot;, &quot;FG&quot;]</code>. Its procedures tell you which places can reach each other. Read its description first, as you would any library.</li>
+<li>Read more: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work" rel="noopener">how the Internet works (MDN)</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Draw the cheapest network that connects all eight. Cut each link by hand: who goes dark?</td>
+<td>Map 1, its cost, and a failure table</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write <code>plan_cost(links)</code> and a loop that removes each link in turn and prints who gets cut off. Use <code>route_check</code>.</td>
+<td>Program agrees with your hand table</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Redesign until no single cut takes anyone offline, within 45. Swap maps with another team: they get <strong>one</strong> cut and <strong>one</strong> dead router.</td>
+<td>Map 2 passes; attack results</td>
+</tr>
+<tr>
+<td>4</td>
+<td>City meeting: 2 minutes for each team to defend its plan. The others play residents, the clinic and the mall. Debrief.</td>
+<td>One change you&#39;d make after listening</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>Draw your maps and write your loop without AI. You may ask the coding assistant to explain an error message; log it. <strong>No-AI path:</strong> use the Python documentation or a teammate.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li>Two maps with costs: the cheapest one, and the one that survives any single cut.</li>
+<li>A program with a list of links, a loop that tests every single failure, and a cost procedure.</li>
+<li>A <strong>hop count</strong> from H to every place, before and after the worst cut.</li>
+<li>A half-page plan for the city: who is protected, what it cost, and who still loses out.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your maps and program.</li>
+<li>Which one failure hurts your final plan the most, even though everyone stays connected?</li>
+<li><strong>Access:</strong> the shelter uses the least data and costs the most to connect twice. A resident says, &quot;Spend that money downtown.&quot; Answer them.</li>
+<li>Your backup path keeps messages moving. Does it keep them <strong>private</strong>? What would?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Both maps, the program and its output.</li>
+<li><input disabled="" type="checkbox"> The hop table and the city plan.</li>
+<li><input disabled="" type="checkbox"> Your own paragraph: trace one packet from the shelter to the Internet before a cut and after it.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The design</td>
+<td>Doesn&#39;t connect all eight</td>
+<td>Connects all, but one cut takes someone offline, or it&#39;s over budget</td>
+<td>Survives any single cut within budget</td>
+<td>Also survives any single dead router, or is shown to be the cheapest the team could find by comparing several plans</td>
+</tr>
+<tr>
+<td>The program</td>
+<td>Doesn&#39;t run</td>
+<td>Tests some failures, or the cost is wrong</td>
+<td>Tests every single link and matches the hand check</td>
+<td>Also tests routers, and uses procedures so any plan can be tested</td>
+</tr>
+<tr>
+<td>How the Internet works (scored for each person)</td>
+<td>Missing</td>
+<td>Uses the words without connecting them to the map</td>
+<td>Traces a packet before and after a cut, using routing, redundancy and hops correctly</td>
+<td>Explains what the backup path costs in latency, and what happens to packets already on the way</td>
+</tr>
+<tr>
+<td>Who gets served</td>
+<td>Not mentioned</td>
+<td>Says access matters, without a decision</td>
+<td>Names who is protected, who isn&#39;t, and why, with costs</td>
+<td>Weighs two groups&#39; needs fairly and changes or defends the plan after the city meeting</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 4.1, 4.2, with 3.1 and 3.2; practices 1.A, 2.B, 3.F, 4.D, 5.A.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>

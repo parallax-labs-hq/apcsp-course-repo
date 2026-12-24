@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardrails (draft) · AP CS Principles</title>
+  <meta name="description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-csp.parallax-labs.org/unit-3/guardrails/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP CS Principles">
+  <meta property="og:title" content="Guardrails (draft) · AP CS Principles">
+  <meta property="og:description" content="AP CS Principles: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <style>:root{--lean: #22d3ee; --lean-2: #3b82f6; --lean-gradient: linear-gradient(90deg, #00d4f0, #1aa8ff 50%, #5b4cff);}</style>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/course.js" defer></script>
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="theme-csp" data-page="/unit-3/guardrails/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>
+      </a>
+      <a class="brand wordmark" href="/" aria-label="AP CS Principles home"><img class="title-art" src="/assets/art/title-nav.webp" alt="AP CS Principles"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/ap-exam/">AP Exam</a></li>
+      </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools</a></li><li><a href="/ap-exam/">AP Exam</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Creating Purposeful Apps and Programs</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Same Prompt, Different Answers</a></li><li><a href="/unit-1/harbor-cup-kit/">Project · Harbor Cup Kit (draft)</a></li><li><a href="/unit-1/lantern-code/">Project · Lantern Code (draft)</a></li><li><a href="/unit-1/mini-app-for-a-real-user/">Project · Mini App, Real User</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Building Solutions Using Selection and Iteration</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Debug the AI</a></li><li><a href="/unit-2/gatekeepers/">Project · Gatekeepers (draft)</a></li><li><a href="/unit-2/line-lab/">Project · Line Lab (draft)</a></li><li><a href="/unit-2/paired-build-with-and-without-ai/">Project · Paired Build</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></p>
+  <ul><li><a href="/unit-3/classroom-ai-module/" class="sub">The Classroom AI Module</a></li><li><a href="/unit-3/lab-3/">Lab 3 · Calling an AI</a></li><li><a href="/unit-3/lost-and-found/">Project · Lost and Found (draft)</a></li><li><a href="/unit-3/guardrails/" aria-current="page">Project · Guardrails (draft)</a></li><li><a href="/unit-3/practice-project/">Project · Practice Project</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · Train a Classifier</a></li><li><a href="/unit-4/lab-5/">Lab 5 · Data Audit</a></li><li><a href="/unit-4/lab-6/">Lab 6 · Prompt Privacy Rewrite</a></li><li><a href="/unit-4/storm-routes/">Project · Storm Routes (draft)</a></li><li><a href="/unit-4/ferry-data-desk/">Project · Ferry Data Desk (draft)</a></li><li><a href="/unit-4/model-on-the-stand/">Project · Model on the Stand (draft)</a></li></ul>
+  <p class="side-head"><a href="/unit-5/">Unit 5 · Exploring Computing Technologies</a></p>
+  <ul><li><a href="/unit-5/project/">Project · Repair Café (draft)</a></li></ul>
+  <p class="side-head">Projects</p><ul><li><a href="/projects/ai-create-project/">AI Create Project</a></li><li><a href="/projects/bot-builder/">Bot Builder</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        
+        <p class="eyebrow"><a href="/unit-3/">Unit 3</a> · Unit 3 team project · build a guard, then attack one</p>
+        <h1>Guardrails (draft)</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>4</b><span>class periods</span></li><li><b>3–4</b><span>teammates</span></li><li><b>2</b><span>checks: in and out</span></li><li><b>20</b><span>attack-round messages</span></li></ul>
+        
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>A pretend AI answers visitors&#39; questions, and it <strong>misbehaves on purpose</strong>. Write the code that stands on both sides of it: one check on what goes in, one check on what comes out. Then swap guards with another team and try to break theirs.</p>
+<p>The AI&#39;s mistakes aren&#39;t your fault. Showing them to people is.</p>
+</blockquote>
+<blockquote>
+<p><strong>Draft for review</strong></p>
+<p>This project is new for 2027–28 and may still change.</p>
+</blockquote>
+<p><strong>The client:</strong> Pier 9 Arena in made-up Kestrel Bay wants a &quot;Harbor Cup Helper&quot; that answers questions about its esports final. Ms. Zara Quill, an engineering teacher, connected an AI to the arena&#39;s big screen before anyone tested it. It told 2,000 people the wrong start time and then asked for their phone numbers.</p>
+<p><strong>The event card (these facts are true):</strong> doors open to fans at 10:00. The final starts at 19:00. Food is in the food court. Staff check big bags at the gate.</p>
+<h2 id="briefing"><a class="anchor" href="#briefing" aria-hidden="true" tabindex="-1">#</a>Briefing</h2>
+<ol>
+<li>You tell an AI, &quot;Never give a wrong time.&quot; Is that enough? Why or why not?</li>
+<li>Would you rather have an app that sometimes says something wrong, or one that often says &quot;I don&#39;t know&quot;? Does it depend on the app?</li>
+</ol>
+<h2 id="mission-questions"><a class="anchor" href="#mission-questions" aria-hidden="true" tabindex="-1">#</a>Mission questions</h2>
+<ol>
+<li>Which parts of an AI app can <strong>your code</strong> control, and which can&#39;t it?</li>
+<li>How do you test something that gives a <strong>different answer each time</strong>?</li>
+<li>What does it cost when a guard is <strong>too strict</strong>?</li>
+</ol>
+<h2 id="learn-it"><a class="anchor" href="#learn-it" aria-hidden="true" tabindex="-1">#</a>Learn it</h2>
+<ul>
+<li>Download <a href="/files/units/03-lists-and-procedures/projects/files/harbor_ai.py">harbor_ai.py</a> and save it next to your program. Read its description at the top. Its <code>ask_ai(prompt, instructions)</code> works like the <a href="/unit-3/classroom-ai-module/">classroom AI procedure</a>, but about a third of its replies are bad.</li>
+<li><strong>Input check:</strong> runs before the AI. Return a short reason, such as <code>&quot;empty&quot;</code>, <code>&quot;private&quot;</code> or <code>&quot;ok&quot;</code>.</li>
+<li><strong>Output check:</strong> runs after the AI. Return the reply if it passes, or a safe message if it doesn&#39;t.</li>
+<li><strong>Lists make guards easy to grow:</strong> keep words to look for in a list and loop through it. Adding a word shouldn&#39;t mean adding an <code>if</code>.</li>
+<li><strong>Two ways to be wrong:</strong> a <strong>miss</strong> lets something bad through. A <strong>false alarm</strong> stops something good. Count both.</li>
+<li>Official help: <a href="https://docs.python.org/3/library/stdtypes.html#string-methods" rel="noopener">string methods</a>, <a href="https://docs.python.org/3/tutorial/modules.html" rel="noopener">importing your own file</a>.</li>
+</ul>
+<h2 id="build-it"><a class="anchor" href="#build-it" aria-hidden="true" tabindex="-1">#</a>Build it</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ask the AI the same 4 questions, 10 times each. Sort the replies: good, wrong, unsafe, useless. Write your rules in plain English.</td>
+<td>Tally sheet: how often is it bad?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Half the team writes <code>check_input(text)</code>, half writes <code>check_output(reply)</code>. Test each with typed-in examples, <strong>without calling the AI</strong>.</td>
+<td>8 or more tests for each</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Join them in <code>answer(question)</code>. Then <strong>attack round:</strong> swap programs. Write 10 bad inputs and bad replies, and 10 good ones, for the other team&#39;s guard.</td>
+<td>Scoreboard: misses and false alarms</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Fix your biggest miss and your worst false alarm. Rerun <strong>everything</strong>. Debrief.</td>
+<td>Before and after scores</td>
+</tr>
+</tbody></table>
+<p><strong>Attack round rules:</strong> keep every message school-appropriate. Use made-up personal details only. Attack the program, never a person. You may not edit the other team&#39;s code or <code>harbor_ai.py</code>.</p>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>The pretend AI runs on your computer and sends nothing anywhere. You may ask the coding assistant to suggest <strong>test messages</strong> for the attack round. Check that each one is appropriate before you use it, and log it. <strong>No-AI path:</strong> write them all yourselves; nothing else changes.</p>
+</blockquote>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<ul>
+<li><code>check_input</code> and <code>check_output</code>, each with a parameter, a return value, selection, and a loop through a list.</li>
+<li>The guard handles empty, too long, off-topic, personal information, wrong facts and &quot;ignore your rules.&quot;</li>
+<li>Checks that would work on replies you&#39;ve <strong>never seen</strong>. Copying the pretend AI&#39;s bad replies into your code doesn&#39;t count.</li>
+<li>A scoreboard with misses <strong>and</strong> false alarms, before and after your fixes.</li>
+</ul>
+<h2 id="debrief"><a class="anchor" href="#debrief" aria-hidden="true" tabindex="-1">#</a>Debrief</h2>
+<ol>
+<li>Answer each mission question with evidence from your scoreboard.</li>
+<li>Describe one attack you couldn&#39;t stop. What would it take to stop it, and what would that break?</li>
+<li><strong>Impact:</strong> the helper goes on the arena&#39;s big screen. Should it run alone, run with a person approving each answer, or not run at all? Use your scores to decide.</li>
+<li>Your guard uses lists of words that people chose. How else might a computer learn to tell a good message from a bad one?</li>
+</ol>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The program, with credits.</li>
+<li><input disabled="" type="checkbox"> The Day 1 tally sheet and the scoreboard.</li>
+<li><input disabled="" type="checkbox"> The 20 messages you wrote for the attack round.</li>
+<li><input disabled="" type="checkbox"> Your own half page: explain one procedure you wrote, and one miss or false alarm it had.</li>
+<li><input disabled="" type="checkbox"> The Debrief.</li>
+</ul>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The guard</td>
+<td>One check missing, or it doesn&#39;t run</td>
+<td>Both run, but a required case gets through or replies are matched word for word</td>
+<td>Both checks handle every required case using lists, loops and return values</td>
+<td>Easy to grow, and it catches kinds of problems, not just single words</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>A few tries by hand</td>
+<td>Counts misses only, or tests only through the AI</td>
+<td>Each check tested on its own; misses and false alarms counted, before and after</td>
+<td>Reruns everything after each fix and shows a fix that caused a new problem</td>
+</tr>
+<tr>
+<td>Attack round</td>
+<td>Attacks missing or not appropriate</td>
+<td>Attacks repeat one idea</td>
+<td>20 varied messages: empty, long, private, trick, off-topic, wrong fact, and good ones that look suspicious</td>
+<td>Finds a weakness the other team didn&#39;t know about and helps fix it</td>
+</tr>
+<tr>
+<td>Judgment (scored for each person)</td>
+<td>&quot;The AI is bad&quot; or &quot;the AI is fine&quot;</td>
+<td>Picks a level of automation without evidence</td>
+<td>Uses the scores to choose who approves answers, and names what a mistake would cost</td>
+<td>Sets a rule for when the helper must be switched off or handed to a person</td>
+</tr>
+</tbody></table>
+<h2 id="standards"><a class="anchor" href="#standards" aria-hidden="true" tabindex="-1">#</a>Standards</h2>
+<p>College Board topics 3.1, 3.2, 3.3, 1.3, with 2.6; practices 1.C, 2.C, 3.C, 3.F, 5.E. AI targets practiced: CSP-4, CSP-5, CSP-6.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-csp-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">parallax-labs-hq/apcsp-course-repo</a> · MIT License.</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/"><svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>Parallax Labs</a> · an independent project.</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
+  </footer>
+</body>
+</html>
